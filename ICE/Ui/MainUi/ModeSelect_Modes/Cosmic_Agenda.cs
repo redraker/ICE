@@ -45,7 +45,7 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
         {
             if (ImGui.BeginTabBar("Agenda Mode: Tabs"))
             {
-                if (ImGui.BeginTabItem("Current Agenda"))
+                if (ImGui.BeginTabItem("현재 일정"))
                 {
                     float scale = ImGuiHelpers.GlobalScale;
 
@@ -63,29 +63,29 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
 
 
                     if (standard)
-                        modeType = "Standard";
+                        modeType = "표준";
                     else if (relicMode)
                     {
-                        modeType = "Relic Grind";
+                        modeType = "도구 강화 반복";
                         modeIcon = FontAwesomeIcon.ArrowUpRightDots;
                     }
                     else if (xpLeveling)
                     {
-                        modeType = "Leveling Grind";
+                        modeType = "레벨업 반복";
                         modeIcon = FontAwesomeIcon.Leaf;
                     }
                     else if (goldMode)
                     {
-                        modeType = "Gold Completion Grind";
+                        modeType = "골드 완료 반복";
                         modeIcon = FontAwesomeIcon.Trophy;
                     }
                     else if (agendaMode)
                     {
-                        modeType = "Cosmic Agenda";
+                        modeType = "코스믹 어젠다";
                         modeIcon = FontAwesomeIcon.ClipboardList;
                     }
 
-                    ImGuiEx.IconWithText(modeIcon, $"{modeType} Mode");
+                    ImGuiEx.IconWithText(modeIcon, $"{modeType} 모드");
 
                     ImGui.SameLine(0, 10 * scale);
 
@@ -95,7 +95,7 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                     float yOffset = (textHeight - buttonHeight) / 2f;
                     ImGui.SetCursorPosY(ImGui.GetCursorPosY() + yOffset);
 
-                    if (ImGuiEx.IconButtonWithText(FontAwesomeIcon.Play, "Mode Selection"))
+                    if (ImGuiEx.IconButtonWithText(FontAwesomeIcon.Play, "모드 선택"))
                     {
                         ImGui.OpenPopup("Mode Select | Select Mode Window");
                     }
@@ -121,8 +121,8 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                         {
                             if (table)
                             {
-                                ImGui.TableSetupColumn("Icon", ImGuiTableColumnFlags.WidthFixed, 24);
-                                ImGui.TableSetupColumn("Name", ImGuiTableColumnFlags.WidthStretch);
+                                ImGui.TableSetupColumn("아이콘", ImGuiTableColumnFlags.WidthFixed, 24);
+                                ImGui.TableSetupColumn("이름", ImGuiTableColumnFlags.WidthStretch);
 
                                 foreach (var jobId in JobOptions)
                                 {
@@ -187,7 +187,7 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                     ImGui.SameLine();
                     using (ImRaii.Disabled(SelectedOption == PlaylistOptions.None))
                     {
-                        if (ImGui.Button("Add to Cosmic Agenda"))
+                        if (ImGui.Button("코스믹 어젠다에 추가"))
                         {
                             var mode = ModeSelect.Standard;
                             if (SelectedOption is PlaylistOptions.SelectedRelicLv
@@ -216,18 +216,18 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                     var validAgenda = C.Cosmic_Agenda.Count() > 0;
                     using (ImRaii.Disabled(!validAgenda))
                     {
-                        if (ImGui.Button("Save to Favorites"))
+                        if (ImGui.Button("즐겨찾기에 저장"))
                         {
                             ImGui.OpenPopup("Agenda Info: Profile Save");
                         }
                     }
                     if (ImGui.BeginPopup("Agenda Info: Profile Save"))
                     {
-                        ImGui.InputText("Name", ref profileName);
+                        ImGui.InputText("이름", ref profileName);
                         ImGui.InputTextMultiline("Description", ref profileDescription);
                         using (ImRaii.Disabled(profileName == string.Empty))
                         {
-                            if (ImGui.Button("Save"))
+                            if (ImGui.Button("저장"))
                             {
                                 AgendaProfileInfo newProfile = new()
                                 {
@@ -253,12 +253,12 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                     ImGui.EndTabItem();
                 }
 
-                if (ImGui.BeginTabItem("Saved Agenda's"))
+                if (ImGui.BeginTabItem("저장된 아젠다"))
                 {
                     List<AgendaProfileInfo> listToRemove = new();
 
                     // Export button — copies to clipboard
-                    if (ImGui.Button("Export to Clipboard"))
+                    if (ImGui.Button("클립보드에 내보내기"))
                     {
                         ImGui.SetClipboardText(ExportProfile(SelectedAgenda));
                     }
@@ -269,7 +269,7 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                     ImGui.SetNextItemWidth(300);
                     ImGui.InputText("##ImportBox", ref _importBuffer, 5028);
                     ImGui.SameLine();
-                    if (ImGui.Button("Import"))
+                    if (ImGui.Button("가져오기"))
                     {
                         if (TryImportProfile(_importBuffer, out var imported))
                         {
@@ -318,13 +318,13 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                         if (ImGui.BeginChild("Agenda Viewer: Details", new(rightPanelWidth, childHeight), true))
                         {
                             var agenda = SelectedAgenda;
-                            ImGui.Text($"Profile Name: {agenda.Name}");
-                            ImGui.TextWrapped($"Description: {agenda.Description}");
+                            ImGui.Text($"프로필 이름: {agenda.Name}");
+                            ImGui.TextWrapped($"설명: {agenda.Description}");
 
                             bool held = ImGui.IsKeyDown(ImGuiKey.LeftShift) || ImGui.IsKeyDown(ImGuiKey.RightShift);
                             using (ImRaii.Disabled(!held))
                             {
-                                if (ImGui.Button("Apply to agenda"))
+                                if (ImGui.Button("아젠다에 적용"))
                                 {
                                     C.Cosmic_Agenda = agenda.MissionList.Select(a => a.Clone()).ToList();
                                     C.Save();
@@ -332,27 +332,27 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                             }
                             if (!held && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
                             {
-                                ImGui.SetTooltip("Hold shift to allow applying");
+                                ImGui.SetTooltip("Shift 키를 길게 눌러 적용 허용");
                             }
 
                             ImGui.SameLine();
                             bool cntrlHeld = ImGui.IsKeyDown(ImGuiKey.LeftCtrl) || ImGui.IsKeyDown(ImGuiKey.RightCtrl);
                             using (ImRaii.Disabled(!cntrlHeld))
                             {
-                                if (ImGui.Button("Delete Profile"))
+                                if (ImGui.Button("프로필 삭제"))
                                     listToRemove.Add(SelectedAgenda);
                             }
                             if (!cntrlHeld && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
                             {
-                                ImGui.SetTooltip("Hold Control to delete profile");
+                                ImGui.SetTooltip("Control 키를 길게 눌러 프로필 삭제");
                             }
 
                             if (ImGui.BeginTable("Agenda Missions Table: Favorites Info", 4, ImGuiTableFlags.Borders | ImGuiTableFlags.RowBg | ImGuiTableFlags.SizingFixedFit))
                             {
-                                ImGui.TableSetupColumn("Job");
-                                ImGui.TableSetupColumn("Agenda");
-                                ImGui.TableSetupColumn("Run Until..");
-                                ImGui.TableSetupColumn("Mode Select");
+                                ImGui.TableSetupColumn("직업");
+                                ImGui.TableSetupColumn("아젠다");
+                                ImGui.TableSetupColumn("실행할 때까지..");
+                                ImGui.TableSetupColumn("모드 선택");
 
                                 for (int i = 0; i < agenda.MissionList.Count; i++)
                                 {
@@ -404,7 +404,7 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                     }
                     else
                     {
-                        ImGui.TextWrapped("You currently don't have any profiles saved! Please either make one and save, or import if you would like to populate this listing");
+                        ImGui.TextWrapped("저장된 프로필이 없습니다! 하나를 만들어 저장하거나 가져오기를 통해 목록을 채우세요");
                     }
 
                     ImGui.EndTabItem();
@@ -418,12 +418,12 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
         {
             return mode switch
             {
-                ModeSelect.Standard => "Standard",
-                ModeSelect.RelicMode => "Relic Grind Mode",
-                ModeSelect.LevelMode => "Leveling Mode",
+                ModeSelect.Standard => "표준",
+                ModeSelect.RelicMode => "도구 강화 반복 모드",
+                ModeSelect.LevelMode => "레벨업 모드",
                 // ModeSelect.ScoreMode => "Scoring Mode",
-                ModeSelect.MissionGoldMode => "Gold Completion Mode",
-                ModeSelect.AgendaMode => "Cosmic Agenda Mode",
+                ModeSelect.MissionGoldMode => "골드 완료 모드",
+                ModeSelect.AgendaMode => "코스믹 어젠다 모드",
                 _ => $"??? {mode}"
             };
         }
@@ -445,12 +445,12 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                 if (PlaylistTable)
                 {
                     ImGui.TableSetupColumn("##Reorder");
-                    ImGui.TableSetupColumn("Job");
-                    ImGui.TableSetupColumn("Agenda");
-                    ImGui.TableSetupColumn("Run Until..");
-                    ImGui.TableSetupColumn("Mode Select");
-                    ImGui.TableSetupColumn("Remove");
-                    ImGui.TableSetupColumn("Progress", ImGuiTableColumnFlags.WidthStretch);
+                    ImGui.TableSetupColumn("직업");
+                    ImGui.TableSetupColumn("아젠다");
+                    ImGui.TableSetupColumn("실행할 때까지..");
+                    ImGui.TableSetupColumn("모드 선택");
+                    ImGui.TableSetupColumn("제거");
+                    ImGui.TableSetupColumn("진행 상황", ImGuiTableColumnFlags.WidthStretch);
 
                     ImGui.TableHeadersRow();
 
@@ -481,8 +481,8 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                         {
                             if (ImGui.BeginTable("JobTable", 2, ImGuiTableFlags.BordersInnerV))
                             {
-                                ImGui.TableSetupColumn("Icon", ImGuiTableColumnFlags.WidthFixed, 24);
-                                ImGui.TableSetupColumn("Name", ImGuiTableColumnFlags.WidthStretch);
+                                ImGui.TableSetupColumn("아이콘", ImGuiTableColumnFlags.WidthFixed, 24);
+                                ImGui.TableSetupColumn("이름", ImGuiTableColumnFlags.WidthStretch);
 
                                 foreach (var jobId in JobOptions)
                                 {
@@ -600,11 +600,11 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                                 var classScore = CosmicHelper.Cosmic_ClassInfo();
                                 if (classScore.TryGetValue(agendaInfo.SelectedJob, out var job))
                                 {
-                                    ImGui.SetTooltip($"Current Score: {job.Score:N0}");
+                                    ImGui.SetTooltip($"현재 점수: {job.Score:N0}");
                                 }
                                 else
                                 {
-                                    ImGui.SetTooltip($"No score can be loaded");
+                                    ImGui.SetTooltip($"점수를 불러올 수 없습니다");
                                 }
                             }
                         }
@@ -621,11 +621,11 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                                 var masteryScore = CosmicHelper.Cosmic_ClassInfo();
                                 if (masteryScore.TryGetValue(agendaInfo.SelectedJob, out var job))
                                 {
-                                    ImGui.SetTooltip($"Current Mastery: {job.Mastery:N0}");
+                                    ImGui.SetTooltip($"현재 숙련도: {job.Mastery:N0}");
                                 }
                                 else
                                 {
-                                    ImGui.SetTooltip("No Mastery info can be loaded");
+                                    ImGui.SetTooltip("숙련도 정보를 불러올 수 없습니다");
                                 }
                             }
                         }
@@ -670,9 +670,9 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
 
                                 if (standardCount == 0)
                                 {
-                                    var tooltip = "Hey! You seem to not have any standardard missions enabled on the planet/moon you're currently on.\n" +
-                                        "Please make sure to do so for this job if you don't want it to stall out when there is no timed/weather missions.\n" +
-                                        $"Currently enabled on {currentMoon.DisplayName}: {standardCount}";
+                                    var tooltip = "어! 현재 있는 행성/위성에 활성화된 표준 미션이 없습니다. \n" +
+                                        "시간 제한/날씨 미션이 없을 때 진행이 멈추는 것을 원하지 않는다면 이 직업에 대해 반드시 설정해 주세요. \n" +
+                                        $"현재 {currentMoon.DisplayName}에서 활성화됨: {standardCount}";
 
                                     ImGui.SameLine();
                                     ImGui.AlignTextToFramePadding();
@@ -770,8 +770,8 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                             if (ImGui.IsItemHovered())
                             {
                                 ImGui.BeginTooltip();
-                                ImGui.Text($"Current: {current:N0}");
-                                ImGui.Text($"Goal: {goal:N0}");
+                                ImGui.Text($"현재: {current:N0}");
+                                ImGui.Text($"목표: {goal:N0}");
                                 ImGui.EndTooltip();
                             }
                         }

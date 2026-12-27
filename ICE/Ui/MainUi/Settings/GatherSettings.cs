@@ -31,19 +31,19 @@ namespace ICE.Ui.MainUi.Settings
         private static string newProfileName = "";
         private static string[] MissionTypes = 
         [
-            "Limited Nodes", 
-            "Gather x Amount", 
-            "Time Attack", 
-            "Chained Scoring", 
-            "Boon Scoring", 
-            "Chain + Boon Scoring", 
-            "Dual Class",
-            "Greater Reach [Gather X]",
-            "Greater Reach [Boon]",
-            "Greater Reach [Chain]",
-            "Greater Reach [Boon + Chain]",
+            "제한 노드",
+            "채집 x 수량",
+            "타임 어택",
+            "체인 스코어링",
+            "추가 획득 점수",
+            "체인 + 추가 획득 점수",
+            "듀얼 클래스",
+            "그레이트 리치 [채집 X]",
+            "확장 범위 [추가 획득]",
+            "그레이트 리치 [체인]",
+            "확장 범위 [추가 획득 + 체인]",
         ];
-        private static readonly string[] RankLabels = ["All Missions", "D and above", "C and above", "B and above", "A and above", "EX and above", "EX+ only"];
+        private static readonly string[] RankLabels = ["전체 미션", "D 이상", "C 이상", "B 이상", "A 이상", "EX 이상", "EX+ 전용"];
         private static MissionKinds _selectedMission = MissionKinds.LimitedNodes;
 
         private static readonly string PROFILE_PREFIX = "IceGatherProfile_";
@@ -72,7 +72,7 @@ namespace ICE.Ui.MainUi.Settings
                 // Check for and remove the prefix
                 if (!importString.StartsWith(PROFILE_PREFIX))
                 {
-                    errorMessage = "Invalid import string: Missing prefix";
+                    errorMessage = "잘못된 가져오기 문자열: 접두사 누락";
                     return false;
                 }
 
@@ -84,7 +84,7 @@ namespace ICE.Ui.MainUi.Settings
                 var profile = JsonSerializer.Deserialize<GatherProfile>(json);
                 if (profile == null)
                 {
-                    errorMessage = "Failed to deserialize profile";
+                    errorMessage = "프로파일 역직렬화 실패";
                     return false;
                 }
 
@@ -103,12 +103,12 @@ namespace ICE.Ui.MainUi.Settings
             }
             catch (FormatException)
             {
-                errorMessage = "Invalid import string: Not valid base64";
+                errorMessage = "잘못된 가져오기 문자열: 유효하지 않은 base64";
                 return false;
             }
             catch (Exception ex)
             {
-                errorMessage = $"Import failed: {ex.Message}";
+                errorMessage = $"가져오기 실패: {ex.Message}";
                 return false;
             }
         }
@@ -120,7 +120,7 @@ namespace ICE.Ui.MainUi.Settings
             {
                 if (!importString.StartsWith(PROFILE_PREFIX))
                 {
-                    errorMessage = "Invalid import string: Missing prefix";
+                    errorMessage = "잘못된 가져오기 문자열: 접두사 누락";
                     return false;
                 }
 
@@ -131,7 +131,7 @@ namespace ICE.Ui.MainUi.Settings
                 var profile = JsonSerializer.Deserialize<GatherProfile>(json);
                 if (profile == null)
                 {
-                    errorMessage = "Failed to deserialize profile";
+                    errorMessage = "프로파일 역직렬화 실패";
                     return false;
                 }
 
@@ -161,12 +161,12 @@ namespace ICE.Ui.MainUi.Settings
             }
             catch (FormatException)
             {
-                errorMessage = "Invalid import string: Not valid base64";
+                errorMessage = "잘못된 가져오기 문자열: 유효하지 않은 base64";
                 return false;
             }
             catch (Exception ex)
             {
-                errorMessage = $"Import failed: {ex.Message}";
+                errorMessage = $"가져오기 실패: {ex.Message}";
                 return false;
             }
         }
@@ -177,7 +177,7 @@ namespace ICE.Ui.MainUi.Settings
             int maxGp = 1200;
 
             bool SelfSpiritbondGather = C.SelfSpiritbondGather;
-            if (ImGui.Checkbox("Extract Spiritbond on Gather", ref SelfSpiritbondGather))
+            if (ImGui.Checkbox("채집 시 영혼결합 추출", ref SelfSpiritbondGather))
             {
                 if (C.SelfSpiritbondGather != SelfSpiritbondGather)
                 {
@@ -185,21 +185,21 @@ namespace ICE.Ui.MainUi.Settings
                     C.Save();
                 }
             }
-            ImGuiEx.HelpMarker("Enabling this will make it to where pandora's cordial feature won't be auto-paused.");
+            ImGuiEx.HelpMarker("이 기능을 활성화하면 판도라의 코디알 기능이 자동 일시정지되지 않습니다.");
 
             bool AutoCordial = C.AutoCordial;
-            if (ImGui.Checkbox("Auto Cordial", ref AutoCordial))
+            if (ImGui.Checkbox("자동 코디알", ref AutoCordial))
             {
                 C.AutoCordial = AutoCordial;
                 C.Save();
             }
-            ImGuiEx.HelpMarker("Will only work while using ICE and not manual mode\n" +
-                               "Will also pause pandora cordial usage while on the moon");
-            if (ImGui.CollapsingHeader("Cordial Settings"))
+            ImGuiEx.HelpMarker("ICE 사용 중에만 작동하며 수동 모드에서는 작동하지 않습니다\n" +
+                               "달에 있을 때에도 판도라 코디알 사용을 일시정지합니다");
+            if (ImGui.CollapsingHeader("코디알 설정"))
             {
                 int cordialMinRank = C.CordialMinRank;
                 ImGui.SetNextItemWidth(150);
-                if (ImGui.Combo("Min mission rank for cordials", ref cordialMinRank, RankLabels, RankLabels.Length))
+                if (ImGui.Combo("코디알 사용 최소 미션 랭크", ref cordialMinRank, RankLabels, RankLabels.Length))
                 {
                     C.CordialMinRank = cordialMinRank;
                     C.Save();
@@ -209,45 +209,45 @@ namespace ICE.Ui.MainUi.Settings
                 bool PreventOvercap = C.PreventOvercap;
                 int CordialMinGp = C.CordialMinGp;
 
-                if (ImGui.Checkbox("Inverse Priority (Watered -> Regular -> Hi)", ref InverseCordialPrio))
+                if (ImGui.Checkbox("우선순위 역전 (물대기 -> 일반 -> 고급)", ref InverseCordialPrio))
                 {
                     C.inverseCordialPrio = InverseCordialPrio;
                     C.Save();
                 }
-                if (ImGui.Checkbox("Prevent Overcap", ref PreventOvercap))
+                if (ImGui.Checkbox("과잉 방지", ref PreventOvercap))
                 {
                     C.PreventOvercap = PreventOvercap;
                     C.Save();
                 }
                 ImGui.SetNextItemWidth(200);
-                if (ImGui.SliderInt("Use cordial when below the following GP", ref CordialMinGp, 0, maxGp))
+                if (ImGui.SliderInt("다음 GP 미만일 때 코디알 사용", ref CordialMinGp, 0, maxGp))
                 {
                     C.CordialMinGp = CordialMinGp;
                     C.SaveDebounced();
                 }
                 ImGui.SameLine();
-                ImGuiEx.HelpMarker("What's the minimum gp you can have before it uses a cordial.\n" +
-                                   "If set to 0, it'll never use a cordial even with it enabled (because... you'll never have 0 gp)");
+                ImGuiEx.HelpMarker("코디알을 사용하기 전까지 가질 수 있는 최소 GP는 얼마인가요?\n" +
+                                   "0으로 설정하면 활성화되어 있더라도 코디알을 절대 사용하지 않습니다 (0 GP를 가질 수 없기 때문이죠)");
             }
 
-            if (ImGui.CollapsingHeader("Food Settings"))
+            if (ImGui.CollapsingHeader("음식 설정"))
             {
                 int foodMinRank = C.FoodMinRank;
                 ImGui.SetNextItemWidth(150);
-                if (ImGui.Combo("Min mission rank for food", ref foodMinRank, RankLabels, RankLabels.Length))
+                if (ImGui.Combo("음식 사용 최소 미션 랭크", ref foodMinRank, RankLabels, RankLabels.Length))
                 {
                     C.FoodMinRank = foodMinRank;
                     C.Save();
                 }
 
                 bool useFood = C.UseGatheringFood;
-                if (ImGui.Checkbox("Use food on gathering missions", ref useFood))
+                if (ImGui.Checkbox("채집 미션에서 음식 사용", ref useFood))
                 {
                     C.UseGatheringFood = useFood;
                     C.Save();
                 }
 
-                if (ImGui.Button("Select Gathering Food"))
+                if (ImGui.Button("채집 음식 선택"))
                 {
                     foreach (var item in ConsumableInfo.GatherFood)
                     {
@@ -260,7 +260,7 @@ namespace ICE.Ui.MainUi.Settings
                 ImGui.SameLine();
                 if (C.GatheringFood == 0)
                 {
-                    ImGui.Text("No Food Selected");
+                    ImGui.Text("음식이 선택되지 않았습니다");
                 }
                 else
                 {
@@ -272,13 +272,13 @@ namespace ICE.Ui.MainUi.Settings
                 {
                     if (ImGui.BeginTable("Food Item Selection", 2, ImGuiTableFlags.RowBg))
                     {
-                        ImGui.TableSetupColumn("Food Item");
-                        ImGui.TableSetupColumn("Amount");
+                        ImGui.TableSetupColumn("음식 아이템");
+                        ImGui.TableSetupColumn("수량");
 
                         // First Column, pretty much giving an option for "None" if they want none
                         ImGui.TableNextRow();
                         ImGui.TableSetColumnIndex(0);
-                        if (ImGui.Selectable("Use no gathering food"))
+                        if (ImGui.Selectable("채집 음식 사용 안 함"))
                         {
                             C.GatheringFood = 0;
                             C.Save();
@@ -318,35 +318,35 @@ namespace ICE.Ui.MainUi.Settings
             }
 
             bool selfGather = C.Gather_NoNav;
-            if (ImGui.Checkbox("Disable Pathfinding Between Gathering Nodes", ref selfGather))
+            if (ImGui.Checkbox("채집 노드 간 경로 탐색 비활성화", ref selfGather))
             {
                 C.Gather_NoNav = selfGather;
                 C.SaveDebounced();
             }
             ImGui.SameLine();
             ImGui_Ice.IconWithTooltip(FontAwesomeIcon.QuestionCircle,
-                "This will disable the pathfinding between the nodes WHILE in the mission\n" +
-                "But still allow the automation of skills/gathering actions/desynth between missions\n" +
-                "This is VERY testing beta, so there might be issues\n" +
-                "I swear on cuthulu's name if you enable this then ask \"Why it don't work\"" +
-                "You'll be banned by the shadow realm");
+                "미션 진행 중 노드 간 경로 탐색을 비활성화합니다\n" +
+                "미션 간 스킬/채집 행동/분해 자동화는 여전히 허용합니다\n" +
+                "이것은 매우 실험적인 베타 버전이므로 문제가 있을 수 있습니다\n" +
+                "이것을 활성화한 후 \"왜 작동하지 않나요?\"라고 묻는다면 쿠스훌루의 이름으로 맹세합니다" +
+                "그림자 영역에서 BAN 처리됩니다.");
 
             ImGui.Separator();
 
             if (ImGui.BeginTable("Gathering Profile Settings", 2, ImGuiTableFlags.SizingFixedFit))
             {
-                ImGui.TableSetupColumn("Profile Selection");
-                ImGui.TableSetupColumn("Gathering Settings");
+                ImGui.TableSetupColumn("프로필 선택");
+                ImGui.TableSetupColumn("채집 설정");
 
                 // 1st Row, technically only really used for the gather profile name creator
                 ImGui.TableNextRow();
 
                 ImGui.TableSetColumnIndex(0);
                 ImGui.SetNextItemWidth(200);
-                ImGui.InputText("New Profile Name", ref newProfileName, 64);
+                ImGui.InputText("새 프로필 이름", ref newProfileName, 64);
                 using (ImRaii.Disabled(newProfileName == ""))
                 {
-                    if (ImGui.Button("Add Profile") && !string.IsNullOrWhiteSpace(newProfileName))
+                    if (ImGui.Button("프로필 추가") && !string.IsNullOrWhiteSpace(newProfileName))
                     {
                         var newId = C.GatherProfiles.Keys.Max() + 1;
                         C.GatherProfiles[newId] = new()
@@ -364,12 +364,12 @@ namespace ICE.Ui.MainUi.Settings
 
                 #region Profile Selection
 
-                ImGui.Text("Gather Profiles");
+                ImGui.Text("채집 프로필");
 
                 bool canDelete = C.GatherProfiles.Count > 1 && C.SelectedGatherIndex != 0;
                 using (ImRaii.Disabled(!canDelete))
                 {
-                    if (ImGui.Button("Delete Selected Profile"))
+                    if (ImGui.Button("선택된 프로필 삭제"))
                     {
                         int deletedId = C.SelectedGatherIndex;
 
@@ -423,9 +423,9 @@ namespace ICE.Ui.MainUi.Settings
                 }
 
                 var missionIndex = (int)_selectedMission;
-                if (ImGui.Combo("Mission Type", ref missionIndex, MissionTypes, MissionTypes.Length))
+                if (ImGui.Combo("미션 유형", ref missionIndex, MissionTypes, MissionTypes.Length))
                     _selectedMission = (MissionKinds)missionIndex;
-                if (ImGui.Button("Apply to Mission Types"))
+                if (ImGui.Button("미션 유형에 적용"))
                 {
                     foreach (var mission in C.MissionConfig)
                     {
@@ -454,13 +454,13 @@ namespace ICE.Ui.MainUi.Settings
 
                 int minGP = entry.MinimumGp;
                 ImGui.SetNextItemWidth(100);
-                if (ImGui.SliderInt("Minimum GP to start mission", ref minGP, -1, maxGp))
+                if (ImGui.SliderInt("미션 시작 최소 GP", ref minGP, -1, maxGp))
                 {
                     entry.MinimumGp = minGP;
                     C.SaveDebounced();
                 }
 
-                ImGui.Text("Where'd the dual craft amount go?");
+                ImGui.Text("듀얼 크래프트 수량이 어디로 갔나요?");
                 ImGui.SameLine();
                 ImGui.Dummy(new(5, 0));
                 ImGui.SameLine();
@@ -470,14 +470,14 @@ namespace ICE.Ui.MainUi.Settings
                     ImGui.SetNextWindowSize(new(400.0f, 0.0f)); // Fixed width, auto height
                     ImGui.BeginTooltip();
 
-                    ImGui.TextWrapped("Short answer: It's built in now\n" +
-                     "Long answer: Honestly, this was a cumbersome system in itself. And with square deciding to not continue on with dual crafting missions going into the 2nd moon, I figured it would be better to just tie it into the scoring system. You realistically only need:\n" +
-                     "Gold: 3 Items\n" +
-                     "Silver: 2 Items\n" +
-                     "Bronze: 1 Item\n" +
-                     "to be able to hit the threshold. And even then, if you manage to not hit it on the first attempt, it'll just keep gathering. Plus. This makes it to where I can not have to worry about profile managing on fishing for... 4 missions? Seemed minorly reduntant in my eyes.\n" +
-                     "So now how it'll work. Select the turnin option (Gold/Any both work the same) and it will now gather up to the necessary amount -> turnin when it's ready.\n" +
-                     "NOW NONE OF YOU CAN TELL IT TO CRAFT 27 ITEMS. STOP IT. IT SAID CRAFT (╯°Д°)╯︵/(.□ . \\)");
+                    ImGui.TextWrapped("짧은 답: 이제 내장되어 있습니다\n" +
+                     "긴 답: 솔직히 이 시스템 자체가 번거로웠습니다. 그리고 2번째 달로 넘어가면서 듀얼 크래프트 미션을 더 이상 진행하지 않기로 결정한 스쿼어에이스를 고려해, 점수 시스템에 통합하는 것이 더 낫다고 생각했습니다. 실제로 필요한 것은:\n" +
+                     "금: 3개\n" +
+                     "은: 2개\n" +
+                     "동: 1개\n" +
+                     "이 기준을 충족할 수 있도록 합니다. 그리고 첫 시도에 실패하더라도 계속 수집됩니다. 또한, 이로 인해 ... 4개의 미션에 대해 어선 프로파일 관리를 걱정할 필요가 없게 되었습니다. 제 눈에는 약간 중복되어 보였습니다.\n" +
+                     "이제 이렇게 작동합니다. 제출 옵션(금/모두 동일하게 작동)을 선택하면 필요한 양까지 수집한 뒤 준비가 되면 제출됩니다. \n" +
+                     "이제 아무도 27개를 제작하라고 말하지 마세요. 그만하세요. 제작이라고 했잖아요 (╯°Д°)╯︵/(.□ . \\\\)");
                     ImGui.EndTooltip();
                 }
 
@@ -485,7 +485,7 @@ namespace ICE.Ui.MainUi.Settings
 
                 #region Boon Increase 2
 
-                if (ImGui.CollapsingHeader("Pioneer's | Mountaineer's Gift II"))
+                if (ImGui.CollapsingHeader("선구자의 | 산악인의 선물 2"))
                 {
                     string buffName = "BoonIncrease2";
 
@@ -495,26 +495,26 @@ namespace ICE.Ui.MainUi.Settings
                     int minUseGp = entry.GatherBuffs.Buffs[buffName].MinGp;
                     int minActionGp = GatheringUtil.GathActionDict[buffName].RequiredGp;
                     int maxActionUsage = entry.GatherBuffs.Buffs[buffName].MaxUse;
-                    string ActionInfo = "Apply a 30% buff to your boon chance.";
+                    string ActionInfo = "추가 획득 확률에 30% 버프를 적용합니다.";
 
-                    ImGui.Text($"Action Info: ");
+                    ImGui.Text($"액션 정보: ");
                     ImGuiEx.HelpMarker(ActionInfo);
 
-                    if (ImGui.Checkbox("Enable", ref currentlyEnabled))
+                    if (ImGui.Checkbox("활성화", ref currentlyEnabled))
                     {
                         entry.GatherBuffs.Buffs[buffName].Enabled = currentlyEnabled;
                         C.Save();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.SliderInt("Minimum Gp for Usage", ref minUseGp, minActionGp, maxGp))
+                    if (ImGui.SliderInt("사용 최소 GP", ref minUseGp, minActionGp, maxGp))
                     {
                         entry.GatherBuffs.Buffs[buffName].MinGp = minUseGp;
                         C.SaveDebounced();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.InputInt("Max Use", ref maxActionUsage))
+                    if (ImGui.InputInt("최대 사용 횟수", ref maxActionUsage))
                     {
                         entry.GatherBuffs.Buffs[buffName].MaxUse = maxActionUsage;
                         C.SaveDebounced();
@@ -527,7 +527,7 @@ namespace ICE.Ui.MainUi.Settings
 
                 #region Boon Increase 1
 
-                if (ImGui.CollapsingHeader("Pioneer's | Mountaineer's Gift I"))
+                if (ImGui.CollapsingHeader("선구자의 | 산악인의 선물 1"))
                 {
                     string buffName = "BoonIncrease1";
 
@@ -537,32 +537,32 @@ namespace ICE.Ui.MainUi.Settings
                     int minUseGp = entry.GatherBuffs.Buffs[buffName].MinGp;
                     int minActionGp = GatheringUtil.GathActionDict[buffName].RequiredGp;
                     int maxActionUsage = entry.GatherBuffs.Buffs[buffName].MaxUse;
-                    string ActionInfo = "Apply a 10% buff to your boon chance.";
+                    string ActionInfo = "추가 획득 확률에 10% 버프를 적용합니다.";
 
-                    ImGui.Text($"Action Info: ");
+                    ImGui.Text($"액션 정보: ");
                     ImGuiEx.HelpMarker(ActionInfo);
 
-                    if (ImGui.Checkbox("Enable", ref currentlyEnabled))
+                    if (ImGui.Checkbox("활성화", ref currentlyEnabled))
                     {
                         entry.GatherBuffs.Buffs[buffName].Enabled = currentlyEnabled;
                         C.Save();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.SliderInt("Minimum Gp for Usage", ref minUseGp, minActionGp, maxGp))
+                    if (ImGui.SliderInt("사용 최소 GP", ref minUseGp, minActionGp, maxGp))
                     {
                         entry.GatherBuffs.Buffs[buffName].MinGp = minUseGp;
                         C.SaveDebounced();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.InputInt("Max Use", ref maxActionUsage))
+                    if (ImGui.InputInt("최대 사용 횟수", ref maxActionUsage))
                     {
                         entry.GatherBuffs.Buffs[buffName].MaxUse = maxActionUsage;
                         C.SaveDebounced();
                     }
-                    ImGuiEx.HelpMarker("Set to -1 to allow for infinite uses \n" +
-                                       "Set to 1-> X to set maximum amount of uses per mission");
+                    ImGuiEx.HelpMarker("무한 사용을 허용하려면 -1로 설정하세요 \n" +
+                                       "1-> X로 미션당 최대 사용 횟수 설정");
 
                     ImGui.PopID();
                 }
@@ -571,7 +571,7 @@ namespace ICE.Ui.MainUi.Settings
 
                 #region Nophica's / Nald'thal's Tidings
 
-                if (ImGui.CollapsingHeader("Nophica's / Nald'thal's Tidings Buff"))
+                if (ImGui.CollapsingHeader("노피카의 / 날드탈의 소식 버프"))
                 {
                     string buffName = "Tidings";
 
@@ -581,32 +581,32 @@ namespace ICE.Ui.MainUi.Settings
                     int minUseGp = entry.GatherBuffs.Buffs[buffName].MinGp;
                     int minActionGp = GatheringUtil.GathActionDict[buffName].RequiredGp;
                     int maxActionUsage = entry.GatherBuffs.Buffs[buffName].MaxUse;
-                    string ActionInfo = "Increases item yield from Gatherer's Boon by 1";
+                    string ActionInfo = "수집가의 추가 획득에서 아이템 획득량을 1 증가시킵니다";
 
-                    ImGui.Text($"Action Info: ");
+                    ImGui.Text($"액션 정보: ");
                     ImGuiEx.HelpMarker(ActionInfo);
 
-                    if (ImGui.Checkbox("Enable", ref currentlyEnabled))
+                    if (ImGui.Checkbox("활성화", ref currentlyEnabled))
                     {
                         entry.GatherBuffs.Buffs[buffName].Enabled = currentlyEnabled;
                         C.Save();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.SliderInt("Minimum Gp for Usage", ref minUseGp, minActionGp, maxGp))
+                    if (ImGui.SliderInt("사용 최소 GP", ref minUseGp, minActionGp, maxGp))
                     {
                         entry.GatherBuffs.Buffs[buffName].MinGp = minUseGp;
                         C.SaveDebounced();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.InputInt("Max Use", ref maxActionUsage))
+                    if (ImGui.InputInt("최대 사용 횟수", ref maxActionUsage))
                     {
                         entry.GatherBuffs.Buffs[buffName].MaxUse = maxActionUsage;
                         C.SaveDebounced();
                     }
-                    ImGuiEx.HelpMarker("Set to -1 to allow for infinite uses \n" +
-                                       "Set to 1-> X to set maximum amount of uses per mission");
+                    ImGuiEx.HelpMarker("무한 사용을 허용하려면 -1로 설정하세요 \n" +
+                                       "1-> X로 미션당 최대 사용 횟수 설정");
 
                     ImGui.PopID();
                 }
@@ -615,7 +615,7 @@ namespace ICE.Ui.MainUi.Settings
 
                 #region Blessed / Kings Yield II
 
-                if (ImGui.CollapsingHeader("Blessed / Kings Yield II"))
+                if (ImGui.CollapsingHeader("축복 / 왕의 수확 II"))
                 {
                     string buffName = "YieldII";
 
@@ -626,43 +626,43 @@ namespace ICE.Ui.MainUi.Settings
                     int minUsableDurability = entry.GatherBuffs.Buffs[buffName].MinUsableDurability;
                     int minActionGp = GatheringUtil.GathActionDict[buffName].RequiredGp;
                     int maxActionUsage = entry.GatherBuffs.Buffs[buffName].MaxUse;
-                    string ActionInfo = "Increases the number of items obtained when gathering by 2\n" +
-                                        "Will only apply when the gathering node has full durability";
+                    string ActionInfo = "채집 시 획득하는 아이템 수를 2개 증가시킵니다\n" +
+                                        "수확 노드의 내구도가 최대일 때만 적용됩니다";
 
-                    ImGui.Text($"Action Info: ");
+                    ImGui.Text($"액션 정보: ");
                     ImGuiEx.HelpMarker(ActionInfo);
 
-                    if (ImGui.Checkbox("Enable", ref currentlyEnabled))
+                    if (ImGui.Checkbox("활성화", ref currentlyEnabled))
                     {
                         entry.GatherBuffs.Buffs[buffName].Enabled = currentlyEnabled;
                         C.Save();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.SliderInt("Minimum Gp for Usage", ref minUseGp, minActionGp, maxGp))
+                    if (ImGui.SliderInt("사용 최소 GP", ref minUseGp, minActionGp, maxGp))
                     {
                         entry.GatherBuffs.Buffs[buffName].MinGp = minUseGp;
                         C.SaveDebounced();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.SliderInt("Node Durability For Usage", ref minUsableDurability, 0, 8))
+                    if (ImGui.SliderInt("사용을 위한 노드 내구도", ref minUsableDurability, 0, 8))
                     {
                         entry.GatherBuffs.Buffs[buffName].MinUsableDurability = minUsableDurability;
                         C.SaveDebounced();
                     }
                     ImGui_Ice.IconWithTooltip(Dalamud.Interface.FontAwesomeIcon.InfoCircle,
-                        "What's the minimum durability a node can have before this action is activated?\n" +
-                        "Mainly used for missions where you can chain durability refresh");
+                        "이 액션이 활성화되기 전 노드가 가질 수 있는 최소 내구도는 얼마인가요?\n" +
+                        "주로 내구도 회복을 연쇄적으로 사용할 수 있는 미션에 사용됩니다");
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.InputInt("Max Use", ref maxActionUsage))
+                    if (ImGui.InputInt("최대 사용 횟수", ref maxActionUsage))
                     {
                         entry.GatherBuffs.Buffs[buffName].MaxUse = maxActionUsage;
                         C.SaveDebounced();
                     }
-                    ImGuiEx.HelpMarker("Set to -1 to allow for infinite uses \n" +
-                                       "Set to 1-> X to set maximum amount of uses per mission");
+                    ImGuiEx.HelpMarker("무한 사용을 허용하려면 -1로 설정하세요 \n" +
+                                       "1-> X로 미션당 최대 사용 횟수 설정");
 
                     ImGui.PopID();
                 }
@@ -671,7 +671,7 @@ namespace ICE.Ui.MainUi.Settings
 
                 #region Blessed / Kings Yield I
 
-                if (ImGui.CollapsingHeader("Blessed / Kings Yield I"))
+                if (ImGui.CollapsingHeader("축복 / 왕의 수확 I"))
                 {
                     string buffName = "YieldI";
 
@@ -682,43 +682,43 @@ namespace ICE.Ui.MainUi.Settings
                     int minUsableDurability = entry.GatherBuffs.Buffs[buffName].MinUsableDurability;
                     int minActionGp = GatheringUtil.GathActionDict[buffName].RequiredGp;
                     int maxActionUsage = entry.GatherBuffs.Buffs[buffName].MaxUse;
-                    string ActionInfo = "Increases the number of items obtained when gathering by 1\n" +
-                                        "Will only apply when the gathering node has full durability";
+                    string ActionInfo = "채집 시 획득하는 아이템 수를 1개 증가시킵니다\n" +
+                                        "수확 노드의 내구도가 최대일 때만 적용됩니다";
 
-                    ImGui.Text($"Action Info: ");
+                    ImGui.Text($"액션 정보: ");
                     ImGuiEx.HelpMarker(ActionInfo);
 
-                    if (ImGui.Checkbox("Enable", ref currentlyEnabled))
+                    if (ImGui.Checkbox("활성화", ref currentlyEnabled))
                     {
                         entry.GatherBuffs.Buffs[buffName].Enabled = currentlyEnabled;
                         C.Save();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.SliderInt("Minimum Gp for Usage", ref minUseGp, minActionGp, maxGp))
+                    if (ImGui.SliderInt("사용 최소 GP", ref minUseGp, minActionGp, maxGp))
                     {
                         entry.GatherBuffs.Buffs[buffName].MinGp = minUseGp;
                         C.SaveDebounced();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.SliderInt("Node Durability For Usage", ref minUsableDurability, 0, 8))
+                    if (ImGui.SliderInt("사용을 위한 노드 내구도", ref minUsableDurability, 0, 8))
                     {
                         entry.GatherBuffs.Buffs[buffName].MinUsableDurability = minUsableDurability;
                         C.SaveDebounced();
                     }
                     ImGui_Ice.IconWithTooltip(Dalamud.Interface.FontAwesomeIcon.InfoCircle,
-                        "What's the minimum durability a node can have before this action is activated?\n" +
-                        "Mainly used for missions where you can chain durability refresh");
+                        "이 액션이 활성화되기 전 노드가 가질 수 있는 최소 내구도는 얼마인가요?\n" +
+                        "주로 내구도 회복을 연쇄적으로 사용할 수 있는 미션에 사용됩니다");
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.InputInt("Max Use", ref maxActionUsage))
+                    if (ImGui.InputInt("최대 사용 횟수", ref maxActionUsage))
                     {
                         entry.GatherBuffs.Buffs[buffName].MaxUse = maxActionUsage;
                         C.SaveDebounced();
                     }
-                    ImGuiEx.HelpMarker("Set to -1 to allow for infinite uses \n" +
-                                       "Set to 1-> X to set maximum amount of uses per mission");
+                    ImGuiEx.HelpMarker("무한 사용을 허용하려면 -1로 설정하세요 \n" +
+                                       "1-> X로 미션당 최대 사용 횟수 설정");
 
                     ImGui.PopID();
                 }
@@ -727,7 +727,7 @@ namespace ICE.Ui.MainUi.Settings
 
                 #region Bonus Integrity
 
-                if (ImGui.CollapsingHeader("Ageless Words / Solid Reason"))
+                if (ImGui.CollapsingHeader("연륜의 말 / 단단한 이유"))
                 {
                     string buffName = "BonusIntegrity";
 
@@ -738,40 +738,40 @@ namespace ICE.Ui.MainUi.Settings
                     int minUsableDurability = entry.GatherBuffs.Buffs[buffName].MinUsableDurability;
                     int minActionGp = GatheringUtil.GathActionDict[buffName].RequiredGp;
                     int maxActionUsage = entry.GatherBuffs.Buffs[buffName].MaxUse;
-                    string ActionInfo = "Increase the Integrity by 1\n" +
-                                        "50% chance to grant Eureka Moment";
+                    string ActionInfo = "내구도를 1 증가시킵니다\n" +
+                                        "50% 확률로 유레카 모멘트 부여";
 
-                    ImGui.Text($"Action Info: ");
+                    ImGui.Text($"액션 정보: ");
                     ImGuiEx.HelpMarker(ActionInfo);
 
-                    if (ImGui.Checkbox("Enable", ref currentlyEnabled))
+                    if (ImGui.Checkbox("활성화", ref currentlyEnabled))
                     {
                         entry.GatherBuffs.Buffs[buffName].Enabled = currentlyEnabled;
                         C.Save();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.SliderInt("Minimum Gp for Usage", ref minUseGp, minActionGp, maxGp))
+                    if (ImGui.SliderInt("사용 최소 GP", ref minUseGp, minActionGp, maxGp))
                     {
                         entry.GatherBuffs.Buffs[buffName].MinGp = minUseGp;
                         C.SaveDebounced();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.SliderInt("Minimum Node Durability for Usage", ref minUsableDurability, 0, 8))
+                    if (ImGui.SliderInt("사용을 위한 최소 노드 내구도", ref minUsableDurability, 0, 8))
                     {
                         entry.GatherBuffs.Buffs[buffName].MinUsableDurability = minUsableDurability;
                         C.SaveDebounced();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.InputInt("Max Use", ref maxActionUsage))
+                    if (ImGui.InputInt("최대 사용 횟수", ref maxActionUsage))
                     {
                         entry.GatherBuffs.Buffs[buffName].MaxUse = maxActionUsage;
                         C.SaveDebounced();
                     }
-                    ImGuiEx.HelpMarker("Set to -1 to allow for infinite uses \n" +
-                                       "Set to 1-> X to set maximum amount of uses per mission");
+                    ImGuiEx.HelpMarker("무한 사용을 허용하려면 -1로 설정하세요 \n" +
+                                       "1-> X로 미션당 최대 사용 횟수 설정");
 
                     ImGui.PopID();
                 }
@@ -780,7 +780,7 @@ namespace ICE.Ui.MainUi.Settings
 
                 #region Bountiful Yield II
 
-                if (ImGui.CollapsingHeader("Bountiful Yield II / Bountiful Harvest II"))
+                if (ImGui.CollapsingHeader("풍요로운 수확 II / 풍요로운 수확 II"))
                 {
                     string buffName = "BountifulYieldII";
 
@@ -790,35 +790,35 @@ namespace ICE.Ui.MainUi.Settings
                     int minUseGp = entry.GatherBuffs.Buffs[buffName].MinGp;
                     int minActionGp = GatheringUtil.GathActionDict[buffName].RequiredGp;
                     int maxActionUsage = entry.GatherBuffs.Buffs[buffName].MaxUse;
-                    string ActionInfo = "Increases the number of items obtained when gathering by 2\n" +
-                                        "Will only apply when the gathering node has full durability";
+                    string ActionInfo = "채집 시 획득하는 아이템 수를 2개 증가시킵니다\n" +
+                                        "수확 노드의 내구도가 최대일 때만 적용됩니다";
 
-                    ImGui.Text($"Action Info: ");
+                    ImGui.Text($"액션 정보: ");
                     ImGuiEx.HelpMarker(ActionInfo);
 
-                    if (ImGui.Checkbox("Enable", ref currentlyEnabled))
+                    if (ImGui.Checkbox("활성화", ref currentlyEnabled))
                     {
                         entry.GatherBuffs.Buffs[buffName].Enabled = currentlyEnabled;
                         C.Save();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.SliderInt("Minimum Gp for Usage", ref minUseGp, minActionGp, maxGp))
+                    if (ImGui.SliderInt("사용 최소 GP", ref minUseGp, minActionGp, maxGp))
                     {
                         entry.GatherBuffs.Buffs[buffName].MinGp = minUseGp;
                         C.SaveDebounced();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.InputInt("Max Use", ref maxActionUsage))
+                    if (ImGui.InputInt("최대 사용 횟수", ref maxActionUsage))
                     {
                         entry.GatherBuffs.Buffs[buffName].MaxUse = maxActionUsage;
                         C.SaveDebounced();
                     }
-                    ImGuiEx.HelpMarker("Set to -1 to allow for infinite uses \n" +
-                                       "Set to 1-> X to set maximum amount of uses per mission");
+                    ImGuiEx.HelpMarker("무한 사용을 허용하려면 -1로 설정하세요 \n" +
+                                       "1-> X로 미션당 최대 사용 횟수 설정");
 
-                    ImGui.Text("Minumum Items To Gather");
+                    ImGui.Text("최소 수집 아이템 수");
                     ImGui.SameLine();
                     int minItems = entry.GatherBuffs.BountifulMinItem;
                     if (ImGui.DragInt("##MinItemsGather", ref minItems, 1, 2, 4))
@@ -836,7 +836,7 @@ namespace ICE.Ui.MainUi.Settings
 
                 #region Field Mastery III
 
-                if (ImGui.CollapsingHeader("Field Mastery | Sharp Vision III"))
+                if (ImGui.CollapsingHeader("현장 숙련 | 예리한 시야 3"))
                 {
                     string buffName = "FieldMasteryIII";
 
@@ -846,34 +846,34 @@ namespace ICE.Ui.MainUi.Settings
                     int minUseGp = entry.GatherBuffs.Buffs[buffName].MinGp;
                     int minActionGp = GatheringUtil.GathActionDict[buffName].RequiredGp;
                     int maxActionUsage = entry.GatherBuffs.Buffs[buffName].MaxUse;
-                    string ActionInfo = "Increases the gather chance by 50%\n" +
-                                        "Please note: You can have multiple enabled, but only the one that will get you the closest to " +
-                                        "100% the cheapest will be applied";
+                    string ActionInfo = "채집 성공률을 50% 증가시킵니다\n" +
+                                        "참고: 여러 개를 활성화할 수 있지만, " +
+                                        "100%에 가장 가깝게 도달하는 가장 저렴한 것만 적용됩니다";
 
-                    ImGui.Text($"Action Info: ");
+                    ImGui.Text($"액션 정보: ");
                     ImGuiEx.HelpMarker(ActionInfo);
 
-                    if (ImGui.Checkbox("Enable", ref currentlyEnabled))
+                    if (ImGui.Checkbox("활성화", ref currentlyEnabled))
                     {
                         entry.GatherBuffs.Buffs[buffName].Enabled = currentlyEnabled;
                         C.Save();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.SliderInt("Minimum Gp for Usage", ref minUseGp, minActionGp, maxGp))
+                    if (ImGui.SliderInt("사용 최소 GP", ref minUseGp, minActionGp, maxGp))
                     {
                         entry.GatherBuffs.Buffs[buffName].MinGp = minUseGp;
                         C.SaveDebounced();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.InputInt("Max Use", ref maxActionUsage))
+                    if (ImGui.InputInt("최대 사용 횟수", ref maxActionUsage))
                     {
                         entry.GatherBuffs.Buffs[buffName].MaxUse = maxActionUsage;
                         C.SaveDebounced();
                     }
-                    ImGuiEx.HelpMarker("Set to -1 to allow for infinite uses \n" +
-                                       "Set to 1-> X to set maximum amount of uses per mission");
+                    ImGuiEx.HelpMarker("무한 사용을 허용하려면 -1로 설정하세요 \n" +
+                                       "1-> X로 미션당 최대 사용 횟수 설정");
 
                     ImGui.PopID();
                 }
@@ -882,7 +882,7 @@ namespace ICE.Ui.MainUi.Settings
 
                 #region Field Mastery II
 
-                if (ImGui.CollapsingHeader("Field Mastery | Sharp Vision II"))
+                if (ImGui.CollapsingHeader("현장 숙련 | 예리한 시야 2"))
                 {
                     string buffName = "FieldMasteryII";
 
@@ -892,34 +892,34 @@ namespace ICE.Ui.MainUi.Settings
                     int minUseGp = entry.GatherBuffs.Buffs[buffName].MinGp;
                     int minActionGp = GatheringUtil.GathActionDict[buffName].RequiredGp;
                     int maxActionUsage = entry.GatherBuffs.Buffs[buffName].MaxUse;
-                    string ActionInfo = "Increases the gather chance by 15%\n" +
-                                        "Please note: You can have multiple enabled, but only the one that will get you the closest to " +
-                                        "100% the cheapest will be applied";
+                    string ActionInfo = "채집 성공률을 15% 증가시킵니다\n" +
+                                        "참고: 여러 개를 활성화할 수 있지만, " +
+                                        "100%에 가장 가깝게 도달하는 가장 저렴한 것만 적용됩니다";
 
-                    ImGui.Text($"Action Info: ");
+                    ImGui.Text($"액션 정보: ");
                     ImGuiEx.HelpMarker(ActionInfo);
 
-                    if (ImGui.Checkbox("Enable", ref currentlyEnabled))
+                    if (ImGui.Checkbox("활성화", ref currentlyEnabled))
                     {
                         entry.GatherBuffs.Buffs[buffName].Enabled = currentlyEnabled;
                         C.Save();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.SliderInt("Minimum Gp for Usage", ref minUseGp, minActionGp, maxGp))
+                    if (ImGui.SliderInt("사용 최소 GP", ref minUseGp, minActionGp, maxGp))
                     {
                         entry.GatherBuffs.Buffs[buffName].MinGp = minUseGp;
                         C.SaveDebounced();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.InputInt("Max Use", ref maxActionUsage))
+                    if (ImGui.InputInt("최대 사용 횟수", ref maxActionUsage))
                     {
                         entry.GatherBuffs.Buffs[buffName].MaxUse = maxActionUsage;
                         C.SaveDebounced();
                     }
-                    ImGuiEx.HelpMarker("Set to -1 to allow for infinite uses \n" +
-                                       "Set to 1-> X to set maximum amount of uses per mission");
+                    ImGuiEx.HelpMarker("무한 사용을 허용하려면 -1로 설정하세요 \n" +
+                                       "1-> X로 미션당 최대 사용 횟수 설정");
 
                     ImGui.PopID();
                 }
@@ -928,7 +928,7 @@ namespace ICE.Ui.MainUi.Settings
 
                 #region Field Mastery I
 
-                if (ImGui.CollapsingHeader("Field Mastery | Sharp Vision I"))
+                if (ImGui.CollapsingHeader("현장 숙련 | 예리한 시야 I"))
                 {
                     string buffName = "FieldMasteryI";
 
@@ -938,34 +938,34 @@ namespace ICE.Ui.MainUi.Settings
                     int minUseGp = entry.GatherBuffs.Buffs[buffName].MinGp;
                     int minActionGp = GatheringUtil.GathActionDict[buffName].RequiredGp;
                     int maxActionUsage = entry.GatherBuffs.Buffs[buffName].MaxUse;
-                    string ActionInfo = "Increases the gather chance by 5%\n" +
-                                        "Please note: You can have multiple enabled, but only the one that will get you the closest to " +
-                                        "100% the cheapest will be applied";
+                    string ActionInfo = "채집 성공률을 5% 증가시킵니다\n" +
+                                        "참고: 여러 개를 활성화할 수 있지만, " +
+                                        "100%에 가장 가깝게 도달하는 가장 저렴한 것만 적용됩니다";
 
-                    ImGui.Text($"Action Info: ");
+                    ImGui.Text($"액션 정보: ");
                     ImGuiEx.HelpMarker(ActionInfo);
 
-                    if (ImGui.Checkbox("Enable", ref currentlyEnabled))
+                    if (ImGui.Checkbox("활성화", ref currentlyEnabled))
                     {
                         entry.GatherBuffs.Buffs[buffName].Enabled = currentlyEnabled;
                         C.Save();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.SliderInt("Minimum Gp for Usage", ref minUseGp, minActionGp, maxGp))
+                    if (ImGui.SliderInt("사용 최소 GP", ref minUseGp, minActionGp, maxGp))
                     {
                         entry.GatherBuffs.Buffs[buffName].MinGp = minUseGp;
                         C.SaveDebounced();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.InputInt("Max Use", ref maxActionUsage))
+                    if (ImGui.InputInt("최대 사용 횟수", ref maxActionUsage))
                     {
                         entry.GatherBuffs.Buffs[buffName].MaxUse = maxActionUsage;
                         C.SaveDebounced();
                     }
-                    ImGuiEx.HelpMarker("Set to -1 to allow for infinite uses \n" +
-                                       "Set to 1-> X to set maximum amount of uses per mission");
+                    ImGuiEx.HelpMarker("무한 사용을 허용하려면 -1로 설정하세요 \n" +
+                                       "1-> X로 미션당 최대 사용 횟수 설정");
 
                     ImGui.PopID();
                 }
@@ -974,7 +974,7 @@ namespace ICE.Ui.MainUi.Settings
 
                 #region Field Mastery [Temp]
 
-                if (ImGui.CollapsingHeader("Flora Mastery | Clear Vision [Temp]"))
+                if (ImGui.CollapsingHeader("식물 정복 | 맑은 시야 [임시]"))
                 {
                     string buffName = "FieldMasteryTemp";
 
@@ -984,33 +984,33 @@ namespace ICE.Ui.MainUi.Settings
                     int minUseGp = entry.GatherBuffs.Buffs[buffName].MinGp;
                     int minActionGp = GatheringUtil.GathActionDict[buffName].RequiredGp;
                     int maxActionUsage = entry.GatherBuffs.Buffs[buffName].MaxUse;
-                    string ActionInfo = "Increases the gather chance by 15%\n" +
-                                        "This can be applied with normal field mastery, but will only apply per hit";
+                    string ActionInfo = "채집 성공률을 15% 증가시킵니다\n" +
+                                        "일반 필드 마스터와 함께 적용할 수 있지만, 공격당 1회만 적용됩니다";
 
-                    ImGui.Text($"Action Info: ");
+                    ImGui.Text($"액션 정보: ");
                     ImGuiEx.HelpMarker(ActionInfo);
 
-                    if (ImGui.Checkbox("Enable", ref currentlyEnabled))
+                    if (ImGui.Checkbox("활성화", ref currentlyEnabled))
                     {
                         entry.GatherBuffs.Buffs[buffName].Enabled = currentlyEnabled;
                         C.Save();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.SliderInt("Minimum Gp for Usage", ref minUseGp, minActionGp, maxGp))
+                    if (ImGui.SliderInt("사용 최소 GP", ref minUseGp, minActionGp, maxGp))
                     {
                         entry.GatherBuffs.Buffs[buffName].MinGp = minUseGp;
                         C.SaveDebounced();
                     }
 
                     ImGui.SetNextItemWidth(200);
-                    if (ImGui.InputInt("Max Use", ref maxActionUsage))
+                    if (ImGui.InputInt("최대 사용 횟수", ref maxActionUsage))
                     {
                         entry.GatherBuffs.Buffs[buffName].MaxUse = maxActionUsage;
                         C.SaveDebounced();
                     }
-                    ImGuiEx.HelpMarker("Set to -1 to allow for infinite uses \n" +
-                                       "Set to 1-> X to set maximum amount of uses per mission");
+                    ImGuiEx.HelpMarker("무한 사용을 허용하려면 -1로 설정하세요 \n" +
+                                       "1-> X로 미션당 최대 사용 횟수 설정");
 
                     ImGui.PopID();
                 }
@@ -1025,13 +1025,13 @@ namespace ICE.Ui.MainUi.Settings
             }
 
             ImGui.Separator();
-            if (ImGui.Button("Copy Selected Profile"))
+            if (ImGui.Button("선택된 프로파일 복사"))
             {
                 string export = ExportGatherProfile(C.SelectedGatherIndex);
                 ImGui.SetClipboardText(export);
             }
 
-            if (ImGui.Button("Import Selected Profile"))
+            if (ImGui.Button("선택된 프로파일 가져오기"))
             {
                 string importProfile = ImGui.GetClipboardText();
                 string errorMessage = "";
@@ -1051,27 +1051,27 @@ namespace ICE.Ui.MainUi.Settings
 
             using (ImRaii.Disabled(!ImGui.IsKeyDown(ImGuiKey.LeftShift)))
             {
-                if (ImGui.Button("Setup Gathering Profiles"))
+                if (ImGui.Button("채집 프로필 설정"))
                 {
                     SetupAllProfiles();
 
                     C.Save();
                 }
             }
-            ImGuiEx.HelpMarker("PLEASE NOTE:\n" +
-                               "This will wipe out all your current profiles, and apply what I would suggest for each one.\n" +
-                               "For most of you this would be fine, this is really only here if you don't know what to apply for each one." +
-                               "If you're okay with this, hold left shift and apply");
+            ImGuiEx.HelpMarker("주의하세요:\n" +
+                               "이것은 현재 모든 프로파일을 지우고, 제가 각 프로파일에 권장하는 설정을 적용합니다.\n" +
+                               "대부분의 분들에게는 괜찮을 것입니다. 이것은 각 프로파일에 무엇을 적용해야 할지 모르는 경우를 위해 준비된 것입니다." +
+                               "이것이 괜찮다면 왼쪽 Shift 키를 누른 채 적용하세요");
 
             using (ImRaii.Disabled(!ImGui.IsKeyDown(ImGuiKey.LeftShift)))
             {
-                if (ImGui.Button("Reset Fishing Presets"))
+                if (ImGui.Button("낚시 프리셋 초기화"))
                 {
                     ResetAllFisherProfiles();
                 }
             }
-            ImGuiEx.HelpMarker("Will reset all fishing presets to their default internal settings\n" +
-                "Hold Left Shift to allow applying");
+            ImGuiEx.HelpMarker("모든 낚시 프리셋을 기본 내부 설정으로 초기화합니다\n" +
+                "적용을 허용하려면 왼쪽 Shift 키를 누르세요");
         }
 
         private static MissionKinds GetMissionKind(MissionAttributes attrs)

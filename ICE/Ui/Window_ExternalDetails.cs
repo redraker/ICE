@@ -17,43 +17,43 @@ namespace ICE.Ui
 
         public static List<string> JokeList = new()
         {
-            "What is a pirates favorite letter?\n" +
-            "You might thing it's R, but tis first love was the C\n" +
-            "(It helps if you verbally say it like a pirate)",
+            "해적의 가장 좋아하는 글자는 무엇일까요?\n" +
+            "R이라고 생각할 수 있지만, 첫사랑은 C였죠\n" +
+            "(해적처럼 소리 내어 말하면 도움이 됩니다)",
 
-            "You know, I was reading this book about anti-gravity recently,\n" +
-            "and honestly I'm having a hard time putting it down",
+            "요즘 중력 반전이라는 책을 읽고 있는데,\n" +
+            "솔직히 손에서 놓기 어렵네요",
 
-            "Why are tennis pros always hugging each other?\n" +
-            "Because they start their match at \"Love All\"",
+            "왜 테니스 프로들은 항상 서로 안을까요?\n" +
+            "그들은 경기를 '러브 올'로 시작하니까요",
 
-            "Why can't ghost have babies?\n" +
-            "Because they have hallow-eenies",
+            "유령은 왜 아이를 가질 수 없을까요?\n" +
+            "그들은 할로윈니(hallow-eenies)가 있으니까요",
 
-            "How do you save a drowning pirate?\n" +
-            "You give him Cprrrrrr",
+            "물에 빠진 해적을 어떻게 구할까요?\n" +
+            "그에게 Cprrrrrr를 주면 됩니다",
 
-            "What is a skeleton's favorite snack?\n" +
-            "Ribs! Spare Ribs!",
+            "골격체의 가장 좋아하는 간식은 무엇일까요?\n" +
+            "갈비! 스페어 리브!",
 
-            "Honestly, just wanted to say thank you for using my plugin, you're appreciated <3",
+            "솔직히, 제 플러그인을 사용해 주셔서 감사하다고 전하고 싶었습니다. 감사합니다 <3",
 
-            "Knock knock\n" +
-            "[This is where you say who's there]\n" +
-            "Lettuce\n" +
-            "[Lettuce who]\n" +
-            "Lettuce in",
+            "똑똑\n" +
+            "[여기서 누가 있는지 말해야 합니다]\n" +
+            "레터스\n" +
+            "[레터스 누구]\n" +
+            "레터스 인",
 
-            "What do you a dinosaur that only has one eye?" +
-            "A \"Doyouthinkheseemesaurs\"",
+            "한쪽 눈만 있는 공룡을 뭐라고 부를까요?" +
+            "\"도유씽크히즈미아\"",
 
-            "So... you're telling me a shrimp fried this rice?",
+            "그러니까... 새우가 이 밥을 볶았다는 건가요?",
 
-            "Thank you everyone who's helped make this possible.\n" +
-            "Strife special shoutout to you for doing what I didn't want to with fishing\n" +
-            "(Sorry for making you start big fish #NotSorry#MuchLove)\n" +
-            "Wah thank you for the UI, this is fucking beautiful as always\n" +
-            "Puni.sh in general for each one of your help my dumb questions"
+            "이 모든 것을 가능하게 해준 모든 분께 감사합니다.\n" +
+            "Strife에게 특별히 감사드립니다. 제가 원하지 않았던 낚시를 해 주셔서\n" +
+            "(큰 물고기 낚시를 시작하게 해서 죄송합니다 #NotSorry#MuchLove)\n" +
+            "Wah, UI를 만들어 주셔서 감사합니다. 항상처럼 정말 아름답네요\n" +
+            "Puni.sh에게도 감사합니다. 제 멍청한 질문들에 대한 도움에 대해"
         };
         public static int jokeId = 0;
 
@@ -91,7 +91,7 @@ namespace ICE.Ui
         {
             if (CosmicHelper.SheetMissionDict.TryGetValue(SelectedMission, out var sheetInfo))
             {
-                ImGui.Text($"Mission:");
+                ImGui.Text($"미션:");
                 ImGui.SameLine(0, 5);
                 ImGui.TextDisabled($"[{SelectedMission}]");
                 ImGui.SameLine(0, 5);
@@ -99,7 +99,7 @@ namespace ICE.Ui
 
                 if (ImGui.BeginTabBar("Mission Details Master Tabs"))
                 {
-                    if (ImGui.BeginTabItem("Details"))
+                    if (ImGui.BeginTabItem("상세 정보"))
                     {
                         MissionDetails(sheetInfo);
                         ImGui.EndTabItem();
@@ -107,7 +107,7 @@ namespace ICE.Ui
 
                     if (CosmicHelper.CrafterJobList.ContainsAny(sheetInfo.Jobs))
                     {
-                        if (ImGui.BeginTabItem("Craft Details"))
+                        if (ImGui.BeginTabItem("제작 상세 정보"))
                         {
                             CraftDetails(sheetInfo);
                             ImGui.EndTabItem();
@@ -117,7 +117,7 @@ namespace ICE.Ui
                     var statsFlag = _openStatsTab ? ImGuiTabItemFlags.SetSelected : ImGuiTabItemFlags.None;
                     _openStatsTab = false;
 
-                    if (ImGui.BeginTabItem("Completion Stats", statsFlag))
+                    if (ImGui.BeginTabItem("완료 통계", statsFlag))
                     {
                         StatInfo(sheetInfo);
                         ImGui.EndTabItem();
@@ -191,7 +191,7 @@ namespace ICE.Ui
                 {
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
-                    ImGui.Text($"Mission Exp[s]");
+                    ImGui.Text($"미션 경험치");
 
                     ImGui.TableNextColumn();
                     for (int i = 0; i < exps.Count; i++)
@@ -238,8 +238,8 @@ namespace ICE.Ui
 
             if (ImGui.BeginTable("Detailed Mission Info", 2, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.Borders))
             {
-                ImGui.TableSetupColumn("Name");
-                ImGui.TableSetupColumn("Info");
+                ImGui.TableSetupColumn("이름");
+                ImGui.TableSetupColumn("정보");
 
                 // Cosmocredits
                 ItemInfo(45690, mission.CosmoCredit);
@@ -262,33 +262,33 @@ namespace ICE.Ui
 
                 RelicInfo();
 
-                ScoreInfo(TurninState.Gold, "Class Score", mission.ClassScore);
+                ScoreInfo(TurninState.Gold, "클래스 점수", mission.ClassScore);
 
                 ImGui.TableNextRow();
                 ImGui.TableSetColumnIndex(0);
                 ImGui.AlignTextToFramePadding();
-                ImGui.Text($"Job(s)");
+                ImGui.Text($"직업");
 
                 ImGui.TableNextColumn();
-                ImGui_Ice.DrawJobIconButton("Jobs", mission.Jobs);
+                ImGui_Ice.DrawJobIconButton("직업", mission.Jobs);
 
                 ImGui.TableNextRow();
                 ImGui.TableSetColumnIndex(0);
                 ImGui.AlignTextToFramePadding();
-                ImGui.Text($"Completed:");
+                ImGui.Text($"완료:");
 
                 ImGui.TableNextColumn();
                 ImGui_Ice.CompletionStatusIcon(mission);
 
-                ScoreInfo(TurninState.Bronze, "Bronze Requirement", mission.BronzeScore);
-                ScoreInfo(TurninState.Silver, "Silver Requirement", mission.SilverScore);
-                ScoreInfo(TurninState.Gold, "Gold Requirement", mission.GoldScore);
+                ScoreInfo(TurninState.Bronze, "브론즈 요건", mission.BronzeScore);
+                ScoreInfo(TurninState.Silver, "실버 요건", mission.SilverScore);
+                ScoreInfo(TurninState.Gold, "골드 요건", mission.GoldScore);
 
                 if (mission.MarkerId != 0)
                 {
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
-                    ImGui.Text("Gathering Zone");
+                    ImGui.Text("채집 구역");
 
                     ImGui.TableNextColumn();
 
@@ -305,7 +305,7 @@ namespace ICE.Ui
                 {
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
-                    ImGui.Text("Critical Area");
+                    ImGui.Text("크리티컬 지역");
 
                     ImGui.TableNextColumn();
                     ImGuiEx.Icon(FontAwesomeIcon.Flag);
@@ -319,13 +319,13 @@ namespace ICE.Ui
                 {
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
-                    ImGui.Text("Mission Skill");
+                    ImGui.Text("미션 스킬");
 
                     ImGui.TableNextColumn();
                     ImGui_Ice.ImageButtonWithText(mission.TemporaryAction.Icon.GetWrapOrEmpty(), $"{mission.TemporaryAction.Name}", "tempAction", size);
                     if (ImGui.IsItemHovered() && mission.TemporaryAction.UseAmount != 0)
                     {
-                        ImGui.SetTooltip($"Max Use: {mission.TemporaryAction.UseAmount}");
+                        ImGui.SetTooltip($"최대 사용: {mission.TemporaryAction.UseAmount}");
                     }
                 }
 
@@ -334,7 +334,7 @@ namespace ICE.Ui
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
                     ImGui.AlignTextToFramePadding();
-                    ImGui.Text("Supplied Items");
+                    ImGui.Text("공급 아이템");
 
                     ImGui.TableNextColumn();
                     for (int i = 0; i < mission.Supplies.Count(); i++)
@@ -344,8 +344,8 @@ namespace ICE.Ui
                         if (ImGui.IsItemHovered())
                         {
                             ImGui.BeginTooltip();
-                            ImGui.Text($"ItemId: {supply.ItemId}");
-                            ImGui.Text($"Name: {supply.Name}");
+                            ImGui.Text($"아이템 ID: {supply.ItemId}");
+                            ImGui.Text($"이름: {supply.Name}");
                             ImGui.EndTooltip();
                         }
                         if (i+1 < mission.Supplies.Count())
@@ -360,7 +360,7 @@ namespace ICE.Ui
                 ImGui.TableNextRow();
                 ImGui.TableSetColumnIndex(0);
                 ImGui.AlignTextToFramePadding();
-                ImGui.Text($"Notes [Hover over]");
+                ImGui.Text($"메모 [호버하여 보기]");
 
                 ImGui.TableNextColumn();
                 var HasSPM = mission.BestSPM.SPM > 0;
@@ -373,7 +373,7 @@ namespace ICE.Ui
                     if (ImGui.IsItemHovered())
                     {
                         ImGui.BeginTooltip();
-                        ImGui.Text($"Average SPM: {mission.BestSPM.SPM:N2}");
+                        ImGui.Text($"평균 SPM: {mission.BestSPM.SPM:N2}");
                         ImGui.Text($"{mission.BestSPM.NoteInfo}");
                         ImGui.EndTooltip();
                     }
@@ -389,7 +389,7 @@ namespace ICE.Ui
                         ImGui.BeginTooltip();
                         if (mission.SequenceMissions_Next.Count() > 0)
                         {
-                            ImGui.Text("Next Sequence:");
+                            ImGui.Text("다음 시퀀스:");
                             foreach (var missionSeq in mission.SequenceMissions_Next)
                             {
                                 var seqInfo = CosmicHelper.SheetMissionDict[missionSeq];
@@ -398,7 +398,7 @@ namespace ICE.Ui
                         }
                         if (mission.SequenceMissions_Previous.Count() > 0)
                         {
-                            ImGui.Text("Previous Sequence:");
+                            ImGui.Text("이전 시퀀스:");
                             foreach (var missionSeq in mission.SequenceMissions_Previous)
                             {
                                 var seqInfo = CosmicHelper.SheetMissionDict[missionSeq];
@@ -425,7 +425,7 @@ namespace ICE.Ui
                     if (ImGui.IsItemHovered())
                     {
                         ImGui.BeginTooltip();
-                        ImGui.Text("The following missions are required to have gold before you can do this one");
+                        ImGui.Text("이 미션을 수행하려면 다음 미션에서 골드 등급을 획득해야 합니다");
                         foreach (var missionUnlock in mission.MissionUnlock)
                         {
                             ImGui_Ice.CompletionStatusIcon(CosmicHelper.SheetMissionDict[missionUnlock]);
@@ -440,7 +440,7 @@ namespace ICE.Ui
                     ImGuiEx.IconButton(FontAwesomeIcon.Leaf);
                     if (ImGui.IsItemHovered())
                     {
-                        ImGui.SetTooltip("Leveling mode mission");
+                        ImGui.SetTooltip("레벨업 모드 미션");
                     }
                 }
 
@@ -451,8 +451,8 @@ namespace ICE.Ui
             {
                 if (ImGui.BeginTable("Exp Rewards", 2, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.Borders))
                 {
-                    ImGui.TableSetupColumn("Class Exp");
-                    ImGui.TableSetupColumn("% of Level");
+                    ImGui.TableSetupColumn("직업 경험치");
+                    ImGui.TableSetupColumn("레벨 %");
 
                     ImGui.TableHeadersRow();
 
@@ -490,10 +490,10 @@ namespace ICE.Ui
                 }
             }
 
-            ImGui.Text("Mission Atributes");
+            ImGui.Text("미션 속성");
             if (mission.Attributes == MissionAttributes.None)
             {
-                ImGui.Text("None");
+                ImGui.Text("없음");
                 return;
             }
             else
@@ -522,7 +522,7 @@ namespace ICE.Ui
 
                 using (ImRaii.Disabled(!allowDelete))
                 {
-                    if (ImGui.Button("Reset Stats"))
+                    if (ImGui.Button("통계 초기화"))
                     {
                         P.MissionTimer.ResetTimers(SelectedMission);
                     }
@@ -530,40 +530,40 @@ namespace ICE.Ui
                 if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
                 {
                     ImGui.BeginTooltip();
-                    ImGui.Text("Hold Shift + Control");
+                    ImGui.Text("Shift + Control 유지");
                     ImGui.EndTooltip();
                 }
 
                 if (config.TurninRecords.Count > 0)
                 {
-                    ImGui.Text($"Best Time: {TimeSpan.FromSeconds(config.BestTimeOverall()):mm\\:ss\\.ff}");
-                    ImGui.Text($"Average Time: {TimeSpan.FromSeconds(config.AverageTime()):mm\\:ss\\.ff}");
+                    ImGui.Text($"최고 기록: {TimeSpan.FromSeconds(config.BestTimeOverall()):mm\\:ss\\.ff}");
+                    ImGui.Text($"평균 기록: {TimeSpan.FromSeconds(config.AverageTime()):mm\\:ss\\.ff}");
                 }
                 else
                 {
-                    ImGui.Text("Best Time: --:--:--");
-                    ImGui.Text("Average Time: --:--:--");
+                    ImGui.Text("최고 기록: --:--:--");
+                    ImGui.Text("평균 기록: --:--:--");
                 }
 
-                ImGui.Text($"Times Completed: {config.TotalCompletions}");
-                ImGui.Text($"Times Attempted: {config.TotalAttempts}");
+                ImGui.Text($"완료 횟수: {config.TotalCompletions}");
+                ImGui.Text($"시도 횟수: {config.TotalAttempts}");
 
                 var baseScore = missionInfo.ClassScore;
                 var comsoCredit = missionInfo.CosmoCredit;
                 var planetCredit = missionInfo.LunarCredit;
 
                 ImGui.Separator();
-                ImGui.Text("Estimated Score Per Hour:");
+                ImGui.Text("시간당 예상 점수:");
                 ImGui.SameLine();
                 ImGui.TextDisabled("?");
                 if (ImGui.IsItemHovered())
                 {
                     ImGui.BeginTooltip();
-                    ImGui.Text("This is ASSUMING:");
-                    ImGui.Text("1: You have immaculate rng of getting the mission you want every time");
-                    ImGui.Text("2: You're hitting the threshold every time");
-                    ImGui.Text("This is based on your average time.\n" +
-                               "So get a good couple of runs to get a good feel for the timing");
+                    ImGui.Text("다음 사항을 가정합니다:");
+                    ImGui.Text("1: 항상 원하는 미션을 받을 수 있는 완벽한 운");
+                    ImGui.Text("2: 매번 기준 시간을 충족");
+                    ImGui.Text("이것은 평균 기록에 기반합니다.\n" +
+                               "따라서 타이밍을 익히기 위해 몇 번 실행해 보세요");
                     ImGui.EndTooltip();
                 }
                 if (ImGui.BeginTable("Score Info: External Details", 5, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.RowBg | ImGuiTableFlags.Borders))
@@ -603,7 +603,7 @@ namespace ICE.Ui
                         if (ImGui.BeginTabBar("Completion Stats"))
                         {
                             // "All" tab always shown if there are any records
-                            if (ImGui.BeginTabItem("All"))
+                            if (ImGui.BeginTabItem("전체"))
                             {
                                 DrawTurninTable(config.TurninRecords);
                                 ImGui.EndTabItem();
@@ -633,21 +633,21 @@ namespace ICE.Ui
             {
                 MissionAttributes.Craft => "Crafting",
                 MissionAttributes.Gather => "Gathering",
-                MissionAttributes.Fish => "Fishing",
-                MissionAttributes.Limited => "Limited Supplies",
-                MissionAttributes.Collectables => "Collectable",
-                MissionAttributes.ReducedItems => "Reducable Items",
-                MissionAttributes.ExpertCraft => "Expert Crafts",
-                MissionAttributes.Score_TimeRemaining => "Timed Scoring",
-                MissionAttributes.Score_Chain => "Chained Gather Scoring",
-                MissionAttributes.Score_Boon => "Gatherer's Boons Scoring",
-                MissionAttributes.Score_LargestSize => "Largest Fish Scored",
-                MissionAttributes.Score_Variety => "Variety of Fish Required",
-                MissionAttributes.Score_MinimumScore => "Mission Score Required",
-                MissionAttributes.Critical => "Critical Mission",
-                MissionAttributes.ProvisionalTimed => "Time Required",
-                MissionAttributes.ProvisionalWeather => "Weather Required",
-                MissionAttributes.ProvisionalSequential => "Sequential Missions Required",
+                MissionAttributes.Fish => "낚시",
+                MissionAttributes.Limited => "제한된 공급품",
+                MissionAttributes.Collectables => "수집품",
+                MissionAttributes.ReducedItems => "감소 가능한 아이템",
+                MissionAttributes.ExpertCraft => "전문 제작",
+                MissionAttributes.Score_TimeRemaining => "시간 제한 점수",
+                MissionAttributes.Score_Chain => "연쇄 채집 점수",
+                MissionAttributes.Score_Boon => "채집 보너스 점수",
+                MissionAttributes.Score_LargestSize => "최대 물고기 점수",
+                MissionAttributes.Score_Variety => "필요 물고기 종류",
+                MissionAttributes.Score_MinimumScore => "필요 미션 점수",
+                MissionAttributes.Critical => "중요 미션",
+                MissionAttributes.ProvisionalTimed => "필요 시간",
+                MissionAttributes.ProvisionalWeather => "필요 날씨",
+                MissionAttributes.ProvisionalSequential => "연속 미션 필요",
                 _ => attribute.ToString()
             };
         }
@@ -657,8 +657,8 @@ namespace ICE.Ui
                 return;
 
             ImGui.TableSetupScrollFreeze(0, 1);
-            ImGui.TableSetupColumn("Time");
-            ImGui.TableSetupColumn("State", ImGuiTableColumnFlags.WidthStretch, 100f);
+            ImGui.TableSetupColumn("시간");
+            ImGui.TableSetupColumn("상태", ImGuiTableColumnFlags.WidthStretch, 100f);
             ImGui.TableHeadersRow();
 
             foreach (var record in records)

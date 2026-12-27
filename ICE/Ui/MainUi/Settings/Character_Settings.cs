@@ -22,7 +22,7 @@ namespace ICE.Ui.MainUi.Settings
 
             if (ImGui.BeginTabBar("CharacterSettingsTabs"))
             {
-                if (ImGui.BeginTabItem("Global"))
+                if (ImGui.BeginTabItem("전역"))
                 {
                     if (ImGui.BeginChild("Global Character Settings"))
                     {
@@ -96,8 +96,8 @@ namespace ICE.Ui.MainUi.Settings
             }
             if (ImGui.IsItemHovered())
                 ImGui.SetTooltip(hasOverride
-                    ? "Override active — click to inherit from Global"
-                    : "Click to override this setting for this character");
+                    ? "오버라이드 활성 — 전역에서 상속하려면 클릭"
+                    : "이 캐릭터에 대해 이 설정을 오버라이드하려면 클릭하세요");
 
             ImGui.SameLine();
 
@@ -118,8 +118,8 @@ namespace ICE.Ui.MainUi.Settings
             }
             if (ImGui.IsItemHovered())
                 ImGui.SetTooltip(hasOverride
-                    ? "Override active — click to inherit from Global"
-                    : "Click to override this setting for this character");
+                    ? "오버라이드 활성 — 전역에서 상속하려면 클릭"
+                    : "이 캐릭터에 대해 이 설정을 오버라이드하려면 클릭하세요");
 
             ImGui.SameLine();
 
@@ -149,24 +149,24 @@ namespace ICE.Ui.MainUi.Settings
         // -------------------------------------------------------------------------
         private static void RepairSettings(CharacterOverride? ov)
         {
-            ImGuiEx.IconWithText(FontAwesomeIcon.Hammer, "Repair Settings");
+            ImGuiEx.IconWithText(FontAwesomeIcon.Hammer, "수리 설정");
             ImGui.Dummy(new Vector2(0, 5));
 
             if (ov == null)
             {
                 // ── Global ──────────────────────────────────────────────────────
                 bool repairAtVendor = C.RepairAtVendor;
-                if (ImGui.Checkbox("Repair at Vendor", ref repairAtVendor))
+                if (ImGui.Checkbox("상인에게 수리", ref repairAtVendor))
                 { C.RepairAtVendor = repairAtVendor; C.Save(); }
 
                 using (ImRaii.Disabled(repairAtVendor))
                 {
                     bool selfRepairGather = C.SelfRepairGather;
-                    if (ImGui.Checkbox("Self Repair Gather", ref selfRepairGather))
+                    if (ImGui.Checkbox("채집 도구 자체 수리", ref selfRepairGather))
                     { C.SelfRepairGather = selfRepairGather; C.Save(); }
 
                     bool selfRepairCrafter = C.SelfRepairCrafter;
-                    if (ImGui.Checkbox("Self Repair Crafter", ref selfRepairCrafter))
+                    if (ImGui.Checkbox("제작 도구 자체 수리", ref selfRepairCrafter))
                     { C.SelfRepairCrafter = selfRepairCrafter; C.Save(); }
                 }
 
@@ -179,16 +179,16 @@ namespace ICE.Ui.MainUi.Settings
                 }
 
                 bool repairAll = C.RepairAllGear;
-                if (ImGui.Checkbox("Repair all gear in bag", ref repairAll))
+                if (ImGui.Checkbox("가방 내 모든 장비 수리", ref repairAll))
                 { C.RepairAllGear = repairAll; C.Save(); }
 
                 bool stopDarkMatter = C.Stop_DarkMatter;
-                if (ImGui.Checkbox("Stop when below x dark matter", ref stopDarkMatter))
+                if (ImGui.Checkbox("암흑 물질이 x 미만일 때 중지", ref stopDarkMatter))
                 { C.Stop_DarkMatter = stopDarkMatter; C.Save(); }
 
                 int minDM = C.Minimum_DarkMatter;
                 ImGui.SetNextItemWidth(200);
-                if (ImGui.InputInt("Minimum Grade 8 Dark Matter", ref minDM, 1, 10))
+                if (ImGui.InputInt("최소 8등급 암흑물질", ref minDM, 1, 10))
                 { C.Minimum_DarkMatter = minDM; C.SaveDebounced(); }
             }
             else
@@ -198,7 +198,7 @@ namespace ICE.Ui.MainUi.Settings
                     v => ov.RepairAtVendor = v,
                     current => {
                         bool v = current;
-                        if (ImGui.Checkbox("Repair at Vendor", ref v) && ov.RepairAtVendor.HasValue)
+                        if (ImGui.Checkbox("상인에게 수리", ref v) && ov.RepairAtVendor.HasValue)
                         { ov.RepairAtVendor = v; C.Save(); }
                     });
 
@@ -209,7 +209,7 @@ namespace ICE.Ui.MainUi.Settings
                         v => ov.SelfRepairGather = v,
                         current => {
                             bool v = current;
-                            if (ImGui.Checkbox("Self Repair Gather", ref v) && ov.SelfRepairGather.HasValue)
+                            if (ImGui.Checkbox("채집 도구 자체 수리", ref v) && ov.SelfRepairGather.HasValue)
                             { ov.SelfRepairGather = v; C.Save(); }
                         });
 
@@ -217,7 +217,7 @@ namespace ICE.Ui.MainUi.Settings
                         v => ov.SelfRepairCrafter = v,
                         current => {
                             bool v = current;
-                            if (ImGui.Checkbox("Self Repair Crafter", ref v) && ov.SelfRepairCrafter.HasValue)
+                            if (ImGui.Checkbox("제작 도구 자체 수리", ref v) && ov.SelfRepairCrafter.HasValue)
                             { ov.SelfRepairCrafter = v; C.Save(); }
                         });
                 }
@@ -235,7 +235,7 @@ namespace ICE.Ui.MainUi.Settings
                     v => ov.RepairAllGear = v,
                     current => {
                         bool v = current;
-                        if (ImGui.Checkbox("Repair all gear in bag", ref v) && ov.RepairAllGear.HasValue)
+                        if (ImGui.Checkbox("가방 내 모든 장비 수리", ref v) && ov.RepairAllGear.HasValue)
                         { ov.RepairAllGear = v; C.Save(); }
                     });
 
@@ -243,23 +243,23 @@ namespace ICE.Ui.MainUi.Settings
                 using (ImRaii.Disabled(true))
                 {
                     bool stopDM = C.Stop_DarkMatter;
-                    ImGui.Checkbox("Stop when below x dark matter (Global)", ref stopDM);
+                    ImGui.Checkbox("암흑물질 x 이하에서 정지 (전역)", ref stopDM);
                 }
                 if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-                    ImGui.SetTooltip("This setting is global and shared across all characters.\nEdit it on the Global tab.");
+                    ImGui.SetTooltip("이 설정은 전역 설정이며 모든 캐릭터에 공유됩니다.\n전역 탭에서 수정하세요.");
 
                 OverrideField("Minimum_DarkMatter", C.Minimum_DarkMatter, ov.Minimum_DarkMatter,
                     v => ov.Minimum_DarkMatter = v,
                     current => {
                         int v = current;
                         ImGui.SetNextItemWidth(200);
-                        if (ImGui.InputInt("Minimum Grade 8 Dark Matter", ref v, 1, 10) && ov.Minimum_DarkMatter.HasValue)
+                        if (ImGui.InputInt("최소 8등급 암흑물질", ref v, 1, 10) && ov.Minimum_DarkMatter.HasValue)
                         { ov.Minimum_DarkMatter = v; C.SaveDebounced(); }
                     });
             }
 
             PlayerHelper.GetItemCount(Utils.DarkMatter_8Id, out var dmCount);
-            ImGui.Text($"Currently have: {dmCount:N0} Grade 8 Dark Matter");
+            ImGui.Text($"현재 보유: 8등급 암흑물질 {dmCount:N0}");
         }
 
         // -------------------------------------------------------------------------
@@ -267,7 +267,7 @@ namespace ICE.Ui.MainUi.Settings
         // -------------------------------------------------------------------------
         private static void ArtisanSettingsV2(CharacterOverride? ov)
         {
-            ImGuiEx.IconWithText(FontAwesomeIcon.Wrench, "Global Artisan Settings");
+            ImGuiEx.IconWithText(FontAwesomeIcon.Wrench, "전역 장인 설정");
             ImGui.Dummy(new Vector2(0, 5));
 
             // Resolve which artisan objects we're actually editing
@@ -295,13 +295,13 @@ namespace ICE.Ui.MainUi.Settings
                 bool hasStandardOverride = ov.Artisan_GlobalStandard != null;
                 bool hasExpertOverride = ov.Artisan_GlobalExpert != null;
 
-                if (ImGui.Checkbox("Override Standard Artisan settings##ovStd", ref hasStandardOverride))
+                if (ImGui.Checkbox("표준 장인 설정 재정의##ovStd", ref hasStandardOverride))
                 {
                     ov.Artisan_GlobalStandard = hasStandardOverride ? CloneRef(C.Artisan_GlobalStandard) : null;
                     C.Save();
                 }
                 ImGui.SameLine();
-                if (ImGui.Checkbox("Override Expert Artisan settings##ovExp", ref hasExpertOverride))
+                if (ImGui.Checkbox("전문 장인 설정 재정의##ovExp", ref hasExpertOverride))
                 {
                     ov.Artisan_GlobalExpert = hasExpertOverride ? CloneRef(C.Artisan_GlobalExpert) : null;
                     C.Save();
@@ -313,17 +313,17 @@ namespace ICE.Ui.MainUi.Settings
 
             string GetSolverLabel(ArtisanCraftType type) => type switch
             {
-                ArtisanCraftType.Default => "Default",
-                ArtisanCraftType.Raphael => "Raphael Solver",
-                ArtisanCraftType.ProgressOnly => "Progress Only Solver",
-                ArtisanCraftType.Standard => "Standard Solver",
-                ArtisanCraftType.Expert => "Expert Recipe Solver",
-                _ => "Unknown"
+                ArtisanCraftType.Default => "기본값",
+                ArtisanCraftType.Raphael => "라파엘 솔버",
+                ArtisanCraftType.ProgressOnly => "진행도 전용 솔버",
+                ArtisanCraftType.Standard => "표준 솔버",
+                ArtisanCraftType.Expert => "전문 레시피 솔버",
+                _ => "알 수 없음"
             };
 
             string GetFoodLabel(uint foodId)
             {
-                if (foodId == 0) return "Default";
+                if (foodId == 0) return "기본값";
                 var item = ConsumableInfo.CrafterFood.FirstOrDefault(x => x.Id == foodId);
                 PlayerHelper.GetItemCount(item.Id, out var nq, includeHq: false, includeNq: true);
                 PlayerHelper.GetItemCount(item.Id, out var hq, includeHq: true, includeNq: false);
@@ -331,7 +331,7 @@ namespace ICE.Ui.MainUi.Settings
             }
             string GetPotionLabel(uint potionId)
             {
-                if (potionId == 0) return "Default";
+                if (potionId == 0) return "기본값";
                 var item = ConsumableInfo.Pots.FirstOrDefault(x => x.Id == potionId);
                 PlayerHelper.GetItemCount(item.Id, out var nq, includeHq: false, includeNq: true);
                 PlayerHelper.GetItemCount(item.Id, out var hq, includeHq: true, includeNq: false);
@@ -339,14 +339,14 @@ namespace ICE.Ui.MainUi.Settings
             }
             string GetManualLabel(uint manualId)
             {
-                if (manualId == 0) return "Default";
+                if (manualId == 0) return "기본값";
                 var item = ConsumableInfo.Manuals.FirstOrDefault(x => x.Id == manualId);
                 PlayerHelper.GetItemCount(item.Id, out var nq, includeHq: false, includeNq: true);
                 return BuildItemLabel(item.Name, nq, 0);
             }
             string GetSquadManualLabel(uint squadManualId)
             {
-                if (squadManualId == 0) return "Default";
+                if (squadManualId == 0) return "기본값";
                 var item = ConsumableInfo.SquadronManuals.FirstOrDefault(x => x.Id == squadManualId);
                 PlayerHelper.GetItemCount(item.Id, out var nq, includeHq: false, includeNq: true);
                 return BuildItemLabel(item.Name, nq, 0);
@@ -390,8 +390,8 @@ namespace ICE.Ui.MainUi.Settings
                     ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.Borders | ImGuiTableFlags.RowBg))
                 {
                     ImGui.TableSetupColumn("");
-                    ImGui.TableSetupColumn("Standard Craft Settings");
-                    ImGui.TableSetupColumn("Expert Craft Settings");
+                    ImGui.TableSetupColumn("표준 제작 설정");
+                    ImGui.TableSetupColumn("전문 제작 설정");
                     ImGui.TableHeadersRow();
 
                     bool stdDisabled = ov != null && ov.Artisan_GlobalStandard == null;
@@ -410,7 +410,7 @@ namespace ICE.Ui.MainUi.Settings
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
                     ImGui.AlignTextToFramePadding();
-                    ImGui.Text("Solver Type");
+                    ImGui.Text("솔버 유형");
 
                     ImGui.TableNextColumn();
                     using (ImRaii.Disabled(stdDisabled))
@@ -461,7 +461,7 @@ namespace ICE.Ui.MainUi.Settings
                         ImGui.TableNextRow();
                         ImGui.TableSetColumnIndex(0);
                         ImGui.AlignTextToFramePadding();
-                        ImGui.Text("Food");
+                        ImGui.Text("음식");
 
                         ImGui.TableNextColumn();
                         using (ImRaii.Disabled(stdDisabled))
@@ -469,7 +469,7 @@ namespace ICE.Ui.MainUi.Settings
                             ImGui.SetNextItemWidth(std_ComboWidth);
                             if (ImGui.BeginCombo("##StandardFood", std_FoodLabel))
                             {
-                                if (ImGui.Selectable("Default", craft_Standard.FoodId == 0))
+                                if (ImGui.Selectable("기본값", craft_Standard.FoodId == 0))
                                 { 
                                     craft_Standard.FoodId = 0; 
                                     craft_Standard.FoodHQ = false; 
@@ -504,7 +504,7 @@ namespace ICE.Ui.MainUi.Settings
                             ImGui.SetNextItemWidth(exp_ComboWidth);
                             if (ImGui.BeginCombo("##ExpertFood", exp_FoodLabel))
                             {
-                                if (ImGui.Selectable("Default", craft_Expert.FoodId == 0))
+                                if (ImGui.Selectable("기본값", craft_Expert.FoodId == 0))
                                 { 
                                     craft_Expert.FoodId = 0; 
                                     craft_Expert.FoodHQ = false; 
@@ -538,7 +538,7 @@ namespace ICE.Ui.MainUi.Settings
                         ImGui.TableNextRow();
                         ImGui.TableSetColumnIndex(0);
                         ImGui.AlignTextToFramePadding();
-                        ImGui.Text("Potions");
+                        ImGui.Text("포션");
 
                         ImGui.TableNextColumn();
                         using (ImRaii.Disabled(stdDisabled))
@@ -546,7 +546,7 @@ namespace ICE.Ui.MainUi.Settings
                             ImGui.SetNextItemWidth(std_ComboWidth);
                             if (ImGui.BeginCombo("##StandardPotion", std_PotionLabel))
                             {
-                                if (ImGui.Selectable("Default", craft_Standard.PotionId == 0))
+                                if (ImGui.Selectable("기본값", craft_Standard.PotionId == 0))
                                 { 
                                     craft_Standard.PotionId = 0; 
                                     craft_Standard.PotionHQ = false; 
@@ -581,7 +581,7 @@ namespace ICE.Ui.MainUi.Settings
                             ImGui.SetNextItemWidth(exp_ComboWidth);
                             if (ImGui.BeginCombo("##ExpertPotion", exp_PotionLabel))
                             {
-                                if (ImGui.Selectable("Default", craft_Expert.PotionId == 0))
+                                if (ImGui.Selectable("기본값", craft_Expert.PotionId == 0))
                                 { 
                                     craft_Expert.PotionId = 0; 
                                     craft_Expert.PotionHQ = false; 
@@ -615,7 +615,7 @@ namespace ICE.Ui.MainUi.Settings
                         ImGui.TableNextRow();
                         ImGui.TableSetColumnIndex(0);
                         ImGui.AlignTextToFramePadding();
-                        ImGui.Text("Manual");
+                        ImGui.Text("수동");
 
                         ImGui.TableNextColumn();
                         using (ImRaii.Disabled(stdDisabled))
@@ -623,7 +623,7 @@ namespace ICE.Ui.MainUi.Settings
                             ImGui.SetNextItemWidth(std_ComboWidth);
                             if (ImGui.BeginCombo("##StandardManual", std_ManualLabel))
                             {
-                                if (ImGui.Selectable("Default", craft_Standard.ManualId == 0))
+                                if (ImGui.Selectable("기본값", craft_Standard.ManualId == 0))
                                 { 
                                     craft_Standard.ManualId = 0; 
                                     SaveArtisan(); 
@@ -654,7 +654,7 @@ namespace ICE.Ui.MainUi.Settings
                             ImGui.SetNextItemWidth(exp_ComboWidth);
                             if (ImGui.BeginCombo("##ExpertManual", exp_ManualLabel))
                             {
-                                if (ImGui.Selectable("Default", craft_Expert.ManualId == 0))
+                                if (ImGui.Selectable("기본값", craft_Expert.ManualId == 0))
                                 { 
                                     craft_Expert.ManualId = 0; 
                                     SaveArtisan(); 
@@ -684,7 +684,7 @@ namespace ICE.Ui.MainUi.Settings
                         ImGui.TableNextRow();
                         ImGui.TableSetColumnIndex(0);
                         ImGui.AlignTextToFramePadding();
-                        ImGui.Text("Squadron Manual");
+                        ImGui.Text("부대 수기");
 
                         ImGui.TableNextColumn();
                         using (ImRaii.Disabled(stdDisabled))
@@ -692,7 +692,7 @@ namespace ICE.Ui.MainUi.Settings
                             ImGui.SetNextItemWidth(std_ComboWidth);
                             if (ImGui.BeginCombo("##StandardSquadManual", std_SquadLabel))
                             {
-                                if (ImGui.Selectable("Default", craft_Standard.SquadronManual == 0))
+                                if (ImGui.Selectable("기본값", craft_Standard.SquadronManual == 0))
                                 { 
                                     craft_Standard.SquadronManual = 0; 
                                     SaveArtisan(); 
@@ -723,7 +723,7 @@ namespace ICE.Ui.MainUi.Settings
                             ImGui.SetNextItemWidth(exp_ComboWidth);
                             if (ImGui.BeginCombo("##ExpertSquadManual", exp_SquadLabel))
                             {
-                                if (ImGui.Selectable("Default", craft_Expert.SquadronManual == 0))
+                                if (ImGui.Selectable("기본값", craft_Expert.SquadronManual == 0))
                                 { 
                                     craft_Expert.SquadronManual = 0; 
                                     SaveArtisan(); 
@@ -768,7 +768,7 @@ namespace ICE.Ui.MainUi.Settings
 
         private static unsafe void MountSelection(CharacterOverride? ov)
         {
-            ImGuiEx.IconWithText(FontAwesomeIcon.Feather, "Mount Settings");
+            ImGuiEx.IconWithText(FontAwesomeIcon.Feather, "탈것 설정");
             ImGui.Dummy(new Vector2(0, 5));
 
             // Resolve effective values for display
@@ -782,11 +782,11 @@ namespace ICE.Ui.MainUi.Settings
             // Mount picker button
             if (ov == null)
             {
-                if (ImGui.Button("Select Mounting Option"))
+                if (ImGui.Button("탈것 옵션 선택"))
                     OpenMountPopup();
                 ImGui.SameLine();
                 ImGui.AlignTextToFramePadding();
-                ImGui.Text($"Mount: {C.MountName}");
+                ImGui.Text($"탈것: {C.MountName}");
             }
             else
             {
@@ -799,24 +799,24 @@ namespace ICE.Ui.MainUi.Settings
                 }
                 if (ImGui.IsItemHovered())
                     ImGui.SetTooltip(hasMountOverride
-                        ? "Override active — click to inherit from Global"
-                        : "Click to override mount for this character");
+                        ? "오버라이드 활성 — 전역에서 상속하려면 클릭"
+                        : "이 캐릭터의 탈것을 오버라이드하려면 클릭");
                 ImGui.SameLine();
 
                 using (ImRaii.Disabled(!hasMountOverride))
                 {
-                    if (ImGui.Button("Select Mounting Option##charMount"))
+                    if (ImGui.Button("탈것 옵션 선택##charMount"))
                         OpenMountPopup();
                     ImGui.SameLine();
                     ImGui.AlignTextToFramePadding();
-                    ImGui.Text($"Mount: {effectiveMountName}");
+                    ImGui.Text($"탈것: {effectiveMountName}");
                 }
             }
 
             // Shared popup — writes to ov if present, else to C directly
             if (ImGui.BeginPopup("Mount Options"))
             {
-                ImGui.InputText("Search", ref _mountSearchText, 100);
+                ImGui.InputText("검색", ref _mountSearchText, 100);
 
                 var filtered = _availableMounts
                     .Where(kvp => string.IsNullOrEmpty(_mountSearchText) ||
@@ -841,12 +841,12 @@ namespace ICE.Ui.MainUi.Settings
                 }
 
                 ImGui.Separator();
-                if (ImGui.Button("Previous") && _mountDisplayOffset > 0)
+                if (ImGui.Button("이전") && _mountDisplayOffset > 0)
                     _mountDisplayOffset = Math.Max(0, _mountDisplayOffset - _mountItemsPerPage);
                 ImGui.SameLine();
-                ImGui.Text($"{_mountDisplayOffset + 1}-{Math.Min(_mountDisplayOffset + _mountItemsPerPage, total)} of {total}");
+                ImGui.Text($"{_mountDisplayOffset + 1}~{Math.Min(_mountDisplayOffset + _mountItemsPerPage, total)} / {total}");
                 ImGui.SameLine();
-                if (ImGui.Button("Next") && _mountDisplayOffset < maxOffset)
+                if (ImGui.Button("다음") && _mountDisplayOffset < maxOffset)
                     _mountDisplayOffset = Math.Min(maxOffset, _mountDisplayOffset + _mountItemsPerPage);
 
                 ImGui.EndPopup();
@@ -856,67 +856,67 @@ namespace ICE.Ui.MainUi.Settings
             if (ov == null)
             {
                 bool mountOutside = C.UseMountOutsideMission;
-                if (ImGui.Checkbox("Use mount outside mission", ref mountOutside))
+                if (ImGui.Checkbox("미션 밖에서 탈것 사용", ref mountOutside))
                 { C.UseMountOutsideMission = mountOutside; C.Save(); }
 
                 bool mountInMission = C.UseMountInMission;
-                if (ImGui.Checkbox("Use mount in mission", ref mountInMission))
+                if (ImGui.Checkbox("미션 안에서 탈것 사용", ref mountInMission))
                 { C.UseMountInMission = mountInMission; C.Save(); }
 
                 float minRange = C.MountRadius;
                 ImGui.SetNextItemWidth(100);
-                if (ImGui.DragFloat("Minimum Mounting Range", ref minRange, 1))
+                if (ImGui.DragFloat("최소 탈것 이동 거리", ref minRange, 1))
                 { C.MountRadius = minRange; C.Save(); }
                 ImGui.SameLine();
-                ImGui.Checkbox("Visualize radius", ref _visualizeRadius);
+                ImGui.Checkbox("반경 시각화", ref _visualizeRadius);
 
                 float dismount = C.DismountRadius;
                 ImGui.SetNextItemWidth(100);
-                if (ImGui.DragFloat("Dismount Target Range", ref dismount, 1))
+                if (ImGui.DragFloat("마운트 해제 대상 범위", ref dismount, 1))
                 { C.DismountRadius = dismount; C.Save(); }
                 ImGui.SameLine();
-                ImGui.Checkbox("Visualize Dismount Radius", ref _visualizeDismountRadius);
+                ImGui.Checkbox("마운트 해제 반경 시각화", ref _visualizeDismountRadius);
             }
             else
             {
                 // These four are global-only — always read/write C regardless of character tab.
                 // Show them as editable but with a tooltip clarifying they affect all characters.
                 bool mountOutside = C.UseMountOutsideMission;
-                if (ImGui.Checkbox("Use mount outside mission##global", ref mountOutside))
+                if (ImGui.Checkbox("미션 밖에서 탈것 사용##global", ref mountOutside))
                 { 
                     C.UseMountOutsideMission = mountOutside; 
                     C.Save(); 
                 }
-                if (ImGui.IsItemHovered()) ImGui.SetTooltip("Global setting — applies to all characters.");
+                if (ImGui.IsItemHovered()) ImGui.SetTooltip("전역 설정 — 모든 캐릭터에 적용됩니다.");
 
                 bool mountInMission = C.UseMountInMission;
-                if (ImGui.Checkbox("Use mount in mission##global", ref mountInMission))
+                if (ImGui.Checkbox("미션 안에서 탈것 사용##global", ref mountInMission))
                 { C.UseMountInMission = mountInMission; C.Save(); }
-                if (ImGui.IsItemHovered()) ImGui.SetTooltip("Global setting — applies to all characters.");
+                if (ImGui.IsItemHovered()) ImGui.SetTooltip("전역 설정 — 모든 캐릭터에 적용됩니다.");
 
                 float minRange = C.MountRadius;
                 ImGui.SetNextItemWidth(100);
-                if (ImGui.DragFloat("Minimum Mounting Range##global", ref minRange, 1))
+                if (ImGui.DragFloat("최소 탈것 이동 거리##global", ref minRange, 1))
                 { 
                     C.MountRadius = minRange; 
                     C.Save(); 
                 }
                 if (ImGui.IsItemHovered()) 
-                    ImGui.SetTooltip("Global setting — applies to all characters.");
+                    ImGui.SetTooltip("전역 설정 — 모든 캐릭터에 적용됩니다.");
                 ImGui.SameLine();
-                ImGui.Checkbox("Visualize radius", ref _visualizeRadius);
+                ImGui.Checkbox("반경 시각화", ref _visualizeRadius);
 
                 float dismount = C.DismountRadius;
                 ImGui.SetNextItemWidth(100);
-                if (ImGui.DragFloat("Dismount Target Range##global", ref dismount, 1))
+                if (ImGui.DragFloat("마운트 해제 대상 범위##global", ref dismount, 1))
                 { 
                     C.DismountRadius = dismount; 
                     C.Save(); 
                 }
                 if (ImGui.IsItemHovered()) 
-                    ImGui.SetTooltip("Global setting — applies to all characters.");
+                    ImGui.SetTooltip("전역 설정 — 모든 캐릭터에 적용됩니다.");
                 ImGui.SameLine();
-                ImGui.Checkbox("Visualize Dismount Radius", ref _visualizeDismountRadius);
+                ImGui.Checkbox("마운트 해제 반경 시각화", ref _visualizeDismountRadius);
             }
 
             // Pictomancy visualisation (always uses resolved values)
@@ -936,7 +936,7 @@ namespace ICE.Ui.MainUi.Settings
         private static unsafe void OpenMountPopup()
         {
             _availableMounts.Clear();
-            _availableMounts[0] = "Mount Roulette";
+            _availableMounts[0] = "탈것 룰렛";
             var mountSheet = Svc.Data.GetExcelSheet<Mount>();
             foreach (var mountItem in mountSheet)
             {
@@ -955,20 +955,20 @@ namespace ICE.Ui.MainUi.Settings
         // -------------------------------------------------------------------------
         private static void RelicJobSwap(CharacterOverride? ov)
         {
-            ImGuiEx.IconWithText(FontAwesomeIcon.Toolbox, "Class Swap");
+            ImGuiEx.IconWithText(FontAwesomeIcon.Toolbox, "직업 전환");
             ImGui.Dummy(new(0, 5));
             if (ov == null)
             {
                 bool swapJobs = C.Relic_SwapJob;
-                if (ImGui.Checkbox("Swap jobs when turning in relic", ref swapJobs))
+                if (ImGui.Checkbox("유물 제출 시 직업 전환", ref swapJobs))
                 { 
                     C.Relic_SwapJob = swapJobs; 
                     C.Save(); 
                 }
 
-                string currentJobName = BattleJobs.FirstOrDefault(x => x.Value == C.Relic_BattleJob).Key ?? "None";
+                string currentJobName = BattleJobs.FirstOrDefault(x => x.Value == C.Relic_BattleJob).Key ?? "없음";
                 ImGui.SetNextItemWidth(200);
-                if (ImGui.BeginCombo("Battle Job##relicJob", currentJobName))
+                if (ImGui.BeginCombo("전투 직업##relicJob", currentJobName))
                 {
                     foreach (var (jobName, jobId) in BattleJobs)
                     {
@@ -985,7 +985,7 @@ namespace ICE.Ui.MainUi.Settings
                 }
 
                 bool useStylist = C.Relic_Stylist;
-                if (ImGui.Checkbox("Use Stylist to re-equip tools", ref useStylist))
+                if (ImGui.Checkbox("스타일리스트로 도구 재장착 사용", ref useStylist))
                 {
                     C.Relic_Stylist = useStylist;
                     C.Save();
@@ -997,7 +997,7 @@ namespace ICE.Ui.MainUi.Settings
                     v => ov.Relic_SwapJob = v,
                     current => {
                         bool v = current;
-                        if (ImGui.Checkbox("Swap jobs when turning in relic", ref v) && ov.Relic_SwapJob.HasValue)
+                        if (ImGui.Checkbox("유물 제출 시 직업 전환", ref v) && ov.Relic_SwapJob.HasValue)
                         { 
                             ov.Relic_SwapJob = v; 
                             C.Save(); 
@@ -1009,7 +1009,7 @@ namespace ICE.Ui.MainUi.Settings
                     current => {
                         string currentJobName = BattleJobs.FirstOrDefault(x => x.Value == current).Key ?? "None";
                         ImGui.SetNextItemWidth(200);
-                        if (ImGui.BeginCombo("Battle Job##relicJobOv", currentJobName))
+                        if (ImGui.BeginCombo("전투 직업##relicJobOv", currentJobName))
                         {
                             foreach (var (jobName, jobId) in BattleJobs)
                             {
@@ -1030,7 +1030,7 @@ namespace ICE.Ui.MainUi.Settings
                     current =>
                     {
                         bool v = current;
-                        if (ImGui.Checkbox("Use Stylist to re-equip tools", ref v) && ov.Relic_Stylist.HasValue)
+                        if (ImGui.Checkbox("스타일리스트로 도구 재장착 사용", ref v) && ov.Relic_Stylist.HasValue)
                         {
                             ov.Relic_Stylist = v;
                             C.Save();
@@ -1045,16 +1045,16 @@ namespace ICE.Ui.MainUi.Settings
         private static readonly Dictionary<string, uint> BattleJobs = new()
         {
             // Tanks
-            { "Paladin",    19 }, { "Warrior",     21 }, { "Dark Knight", 32 }, { "Gunbreaker",  37 },
+            { "나이트",    19 }, { "전사",     21 }, { "암흑기사", 32 }, { "건브레이커",  37 },
             // Healers
-            { "White Mage", 24 }, { "Scholar",     28 }, { "Astrologian", 33 }, { "Sage",        40 },
+            { "백마도사", 24 }, { "학자",     28 }, { "점성술사", 33 }, { "현자",        40 },
             // Melee DPS
-            { "Monk",       20 }, { "Dragoon",     22 }, { "Ninja",       30 }, { "Samurai",     34 },
-            { "Reaper",     39 }, { "Viper",       41 },
+            { "몽크",       20 }, { "용기사",     22 }, { "닌자",       30 }, { "사무라이",     34 },
+            { "리퍼",     39 }, { "바이퍼",       41 },
             // Physical Ranged DPS
-            { "Bard",       23 }, { "Machinist",   31 }, { "Dancer",      38 },
+            { "음유시인",       23 }, { "기공사",   31 }, { "무도가",      38 },
             // Magical Ranged DPS
-            { "Black Mage", 25 }, { "Summoner",    27 }, { "Red Mage",    35 }, { "Pictomancer", 42 },
+            { "흑마도사", 25 }, { "소환사",    27 }, { "적마도사",    35 }, { "픽토맨서", 42 },
         };
     }
 }

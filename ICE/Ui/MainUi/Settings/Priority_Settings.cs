@@ -10,21 +10,21 @@ namespace ICE.Ui.MainUi.Settings
         {
             if (ImGui.BeginTabBar("Mission Priority Settings"))
             {
-                if (ImGui.BeginTabItem("Mission Priority Order"))
+                if (ImGui.BeginTabItem("미션 우선순위 순서"))
                 {
                     MissionTypeOrderUi();
 
                     ImGui.EndTabItem();
                 }
 
-                if (ImGui.BeginTabItem("Provisional: Type Order"))
+                if (ImGui.BeginTabItem("임시: 유형 순서"))
                 {
                     TypePriorityUi();
 
                     ImGui.EndTabItem();
                 }
 
-                if (ImGui.BeginTabItem("Provisional: Job Order"))
+                if (ImGui.BeginTabItem("임시: 직업 순서"))
                 {
                     JobPriorityUi();
 
@@ -49,9 +49,9 @@ namespace ICE.Ui.MainUi.Settings
 
             if (ImGui.BeginTable("Type Priority Table", 3, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.RowBg | ImGuiTableFlags.Borders))
             {
-                ImGui.TableSetupColumn("ReOrder");
-                ImGui.TableSetupColumn("Icon");
-                ImGui.TableSetupColumn("Type");
+                ImGui.TableSetupColumn("순서 변경");
+                ImGui.TableSetupColumn("아이콘");
+                ImGui.TableSetupColumn("유형");
 
                 ImGui.TableHeadersRow();
 
@@ -83,9 +83,9 @@ namespace ICE.Ui.MainUi.Settings
                     ImGui.AlignTextToFramePadding();
                     string type = entry switch
                     {
-                        ProvisionalTypes.ProvisionalTimed => "Timed",
-                        ProvisionalTypes.ProvisionalSequential => "Sequence",
-                        ProvisionalTypes.ProvisionalWeather => "Weather",
+                        ProvisionalTypes.ProvisionalTimed => "시간 제한",
+                        ProvisionalTypes.ProvisionalSequential => "시퀀스",
+                        ProvisionalTypes.ProvisionalWeather => "날씨",
                         _ => entry.ToString()
                     };
                     ImGui.Text($"{type}");
@@ -103,11 +103,11 @@ namespace ICE.Ui.MainUi.Settings
 
         private static void MissionTypeOrderUi()
         {
-            ImGui.Text("Mission Search Priority");
+            ImGui.Text("미션 검색 우선순위");
             ImGui_Ice.IconWithTooltip(
                 FontAwesomeIcon.InfoCircle, 
-                "Order you would like to do the actions. It will work from the top down.\n" +
-                "So if you Have Red Arert -> Drone Search, if a red alert isn't available, it will proceed to use a drone box if it can");
+                "액션을 수행하고 싶은 순서입니다. 위에서 아래로 작동합니다.\n" +
+                "즉, 빨간 경보 -> 드론 검색을 가지고 있다면, 빨간 경보가 사용 불가능하면 드론 박스를 사용할 수 있는지 확인하여 진행합니다");
 
             _dragDrop_MissionType ??= new ImGuiEx.RealtimeDragDrop<MissionTypes>(
                 "MissionTypeDragDrop",
@@ -119,9 +119,9 @@ namespace ICE.Ui.MainUi.Settings
 
             if (ImGui.BeginTable("Mission Type Table", 3, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.RowBg | ImGuiTableFlags.Borders))
             {
-                ImGui.TableSetupColumn("ReOrder");
-                ImGui.TableSetupColumn("Icon");
-                ImGui.TableSetupColumn("Type");
+                ImGui.TableSetupColumn("순서 변경");
+                ImGui.TableSetupColumn("아이콘");
+                ImGui.TableSetupColumn("유형");
 
                 ImGui.TableHeadersRow();
 
@@ -154,10 +154,10 @@ namespace ICE.Ui.MainUi.Settings
                     ImGui.AlignTextToFramePadding();
                     string name = entry switch
                     {
-                        MissionTypes.DroneSearch => "Drone Search",
-                        MissionTypes.Critical => "Red Alert",
-                        MissionTypes.Provisional => "Provisional Missions [Weather/Timed/Sequence]",
-                        MissionTypes.Standard => "Standard Missions [A->D]",
+                        MissionTypes.DroneSearch => "드론 탐색",
+                        MissionTypes.Critical => "적색 경보",
+                        MissionTypes.Provisional => "임시 미션 [날씨/시간/순서]",
+                        MissionTypes.Standard => "표준 미션 [A->D]",
                         _ => $"{entry}"
                     };
                     ImGui.Text($"{name}");
@@ -165,7 +165,7 @@ namespace ICE.Ui.MainUi.Settings
                     {
                         ImGui.SameLine();
                         ImGui_Ice.IconWithTooltip(FontAwesomeIcon.ExclamationTriangle,
-                            "Finding drone locations is turned off, so we're just going to ignore this. If you want to run this, please enable it");
+                            "드론 위치 탐색이 꺼져 있어 무시합니다. 실행하려면 옵션을 켜세요");
                     }
 
                     ImGui.PopID();
@@ -181,12 +181,12 @@ namespace ICE.Ui.MainUi.Settings
 
         private static void JobPriorityUi()
         {
-            ImGui.Text("Provisional Job Priority");
+            ImGui.Text("임시 직업 우선순위");
             ImGui_Ice.IconWithTooltip(FontAwesomeIcon.InfoCircle,
-                "Order you would like to do the provisional mission in, if multiple are selected and the option to do multiple classes is enabled");
+                "여러 직업이 선택되고 다중 클래스 옵션이 활성화된 경우, 임시 미션을 수행할 순서입니다.");
 
             bool provisionalAllJobs = C.GrindAllProvisionals;
-            if (ImGui_Ice.SliderButton("##Provisional_AllJobsToggle", "Allow for all Provisional Jobs", ref provisionalAllJobs))
+            if (ImGui_Ice.SliderButton("##Provisional_AllJobsToggle", "모든 임시 직업 허용", ref provisionalAllJobs))
             {
                 C.GrindAllProvisionals = provisionalAllJobs;
                 C.Save();
@@ -202,9 +202,9 @@ namespace ICE.Ui.MainUi.Settings
 
             if (ImGui.BeginTable("Job Priority Order", 3, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.RowBg | ImGuiTableFlags.Borders))
             {
-                ImGui.TableSetupColumn("ReOrder");
-                ImGui.TableSetupColumn("Icon");
-                ImGui.TableSetupColumn("Type");
+                ImGui.TableSetupColumn("순서 변경");
+                ImGui.TableSetupColumn("아이콘");
+                ImGui.TableSetupColumn("유형");
 
                 ImGui.TableHeadersRow();
 
@@ -244,18 +244,18 @@ namespace ICE.Ui.MainUi.Settings
         {
             return jobId switch
             {
-                8 => "Carpenter",
-                9 => "Blacksmith",
-                10 => "Armorer",
-                11 => "Goldsmith",
-                12 => "Leatherworker",
-                13 => "Weaver",
-                14 => "Alchemist",
-                15 => "Culinarian",
-                16 => "Miner",
-                17 => "Botanist",
-                18 => "Fisher",
-                _ => "Unknown Job"
+                8 => "목수",
+                9 => "대장장이",
+                10 => "갑주제작사",
+                11 => "보석공예가",
+                12 => "가죽공예가",
+                13 => "재봉사",
+                14 => "연금술사",
+                15 => "요리사",
+                16 => "광부",
+                17 => "원예가",
+                18 => "어부",
+                _ => "알 수 없는 직업"
             };
         }
     }

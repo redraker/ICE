@@ -133,7 +133,7 @@ public static partial class SettingsUi
 
         if (_filtered.Count == 0)
         {
-            ImGui.TextDisabled($"No settings match \"{_searchQuery}\".");
+            ImGui.TextDisabled($"\"{_searchQuery}\"와 일치하는 설정이 없습니다.");
             return;
         }
 
@@ -143,14 +143,14 @@ public static partial class SettingsUi
     private static void DrawSearchBar()
     {
         ImGui.SetNextItemWidth(-1);
-        if (ImGui.InputTextWithHint("##settings-search", "Search settings...", ref _searchQuery, 128))
+        if (ImGui.InputTextWithHint("##settings-search", "설정 검색...", ref _searchQuery, 128))
             _filterDirty = true;
 
         if (string.IsNullOrEmpty(_searchQuery))
             return;
 
         ImGui.SameLine();
-        if (ImGui.SmallButton("Clear"))
+        if (ImGui.SmallButton("지우기"))
         {
             _searchQuery = string.Empty;
             _filterDirty = true;

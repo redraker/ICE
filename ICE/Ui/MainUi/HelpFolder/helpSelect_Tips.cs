@@ -22,9 +22,9 @@ namespace ICE.Ui.MainUi.HelpFolder
         {
             return tipSelected switch
             {
-                Help_Selection.Welcome => "Welcome",
-                Help_Selection.ModeSelection => "Mode Selection",
-                Help_Selection.AgendaMode => "Cosmic Agenda",
+                Help_Selection.Welcome => "환영합니다",
+                Help_Selection.ModeSelection => "모드 선택",
+                Help_Selection.AgendaMode => "코스믹 어젠다",
                 _ => tipSelected.ToString()
             };
         }
@@ -64,7 +64,7 @@ namespace ICE.Ui.MainUi.HelpFolder
                 }
                 else
                 {
-                    ImGui.Text("Unknown Tip View");
+                    ImGui.Text("알 수 없는 팁 보기");
                 }
             }
             ImGui.EndChild();
@@ -72,8 +72,8 @@ namespace ICE.Ui.MainUi.HelpFolder
 
         private static void ScoreMax()
         {
-            ImGui.TextWrapped("Each planet has a dedicated set of missions are deemed the most \"Optimal\" when it comes to farming score." +
-                "\nThere's certain missions that are worth grinding more than others. Weather/time also plays a part of it all. Below is what I would recommend on a per class basis.");
+            ImGui.TextWrapped("각 행성은 점수 농사에 가장 \"최적\"으로 간주되는 전용 미션 세트를 가지고 있습니다." +
+                "\n반복 가치가 다른 미션이 있습니다. 날씨/시간도 영향을 미칩니다. 아래는 클래스별 추천 내용입니다.");
             ImGui.TextWrapped("");
         }
     }

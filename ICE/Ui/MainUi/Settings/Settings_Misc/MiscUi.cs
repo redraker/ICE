@@ -7,24 +7,24 @@ namespace ICE.Ui.MainUi.Settings.Settings_Misc;
 
 public static partial class SettingsUi
 {
-    private const string AutoUseCategory = "Auto-Use";
-    private const string PostMissionCategory = "Post Mission Settings";
-    private const string RecordCategory = "Record Settings";
-    private const string PostCommandsCategory = "Post Mission Commands";
-    private const string FunCategory = "Dev Favorites";
-    private const string NotificationCategory = "Notification Master";
+    private const string AutoUseCategory = "자동 사용";
+    private const string PostMissionCategory = "미션 후 설정";
+    private const string RecordCategory = "기록 설정";
+    private const string PostCommandsCategory = "미션 후 명령어";
+    private const string FunCategory = "개발자 즐겨찾기";
+    private const string NotificationCategory = "알림 마스터";
 
     #region Auto Use
 
     private static readonly SettingEntry AutoUse_RemoveStellar = new()
     {
-        Label = "Auto-Remove Stellar Status",
+        Label = "성체 상태 자동 제거",
         Category = AutoUseCategory,
         Keywords = new[] { "Stellar", "Status", "Remove", "Star Contributor", "Glow", "Buff" },
         Draw = () =>
         {
             var removeStellar = C.RemoveStellarStatus;
-            if (ImGui.Checkbox("Auto-Remove Stellar Status", ref removeStellar))
+            if (ImGui.Checkbox("성체 상태 자동 제거", ref removeStellar))
             {
                 C.RemoveStellarStatus = removeStellar;
                 C.Save();
@@ -32,20 +32,20 @@ public static partial class SettingsUi
 
             ImGui.SameLine();
             ImGuiEx.IconWithTooltip(FontAwesomeIcon.InfoCircle,
-                "Automatically removes the Star Contributor visual effect (the glow you get for being a top contributor).\n" +
-                "The buff restores itself when you re-enter the zone.");
+                "성체 기여자 시각 효과(최상위 기여자 광채)를 자동으로 제거합니다.\n" +
+                "영향은 구역에 재진입 시 자동으로 회복됩니다.");
         }
     };
 
     private static readonly SettingEntry AutoUse_StartOnMoon = new()
     {
-        Label = "Auto start upon entering a Cosmic Exploration area",
+        Label = "우주 탐험 구역 진입 시 자동 시작",
         Category = AutoUseCategory,
         Keywords = new[] { "Auto", "Start", "Enter", "Moon", "Cosmic Exploration", "Zone" },
         Draw = () =>
         {
             var startOnMoon = C.StartUponEnterMoon;
-            if (ImGui.Checkbox("Auto start upon entering a Cosmic Exploration area", ref startOnMoon))
+            if (ImGui.Checkbox("우주 탐험 구역 진입 시 자동 시작", ref startOnMoon))
             {
                 C.StartUponEnterMoon = startOnMoon;
                 C.Save();
@@ -53,10 +53,10 @@ public static partial class SettingsUi
 
             ImGui.SameLine();
             ImGuiEx.IconWithTooltip(FontAwesomeIcon.QuestionCircle,
-                "This will check to see if you're on a gathering/crafting class upon first entering the moon.\n" +
-                "If you are, it will automatically start as if you had pressed the start button yourself\n" +
-                "Really useful if you have a tool to auto-log you in/if you just want to enter the moon and go\n" +
-                "This will ONLY run upon first entry.");
+                "달에 처음 진입할 때 채집/제작 직업인지 확인합니다.\n" +
+                "해당 직업이면 시작 버튼을 누른 것처럼 자동으로 시작합니다\n" +
+                "자동 접속 도구를 사용하거나 달에 진입만 하고 바로 진행할 때 매우 유용합니다\n" +
+                "처음 진입할 때만 실행됩니다.");
         }
     };
 
@@ -66,13 +66,13 @@ public static partial class SettingsUi
 
     private static readonly SettingEntry Post_GoldRemover = new()
     {
-        Label = "Remove Mission Upon Gold Completion",
+        Label = "골드 클리어 시 미션 제거",
         Category = PostMissionCategory,
         Keywords = new[] { "Remove", "Mission", "Gold", "Completion", "A Rank", "Keep" },
         Draw = () =>
         {
             var removeGold = C.RemoveAfterGold;
-            if (ImGui.Checkbox("Remove Mission Upon Gold Completion", ref removeGold))
+            if (ImGui.Checkbox("골드 클리어 시 미션 제거", ref removeGold))
             {
                 C.RemoveAfterGold = removeGold;
                 C.Save();
@@ -81,7 +81,7 @@ public static partial class SettingsUi
             using (ImRaii.Disabled(!removeGold))
             {
                 var keepARanks = C.KeepARanks;
-                if (ImGui.Checkbox("Keep \"A Rank\" missions and below", ref keepARanks))
+                if (ImGui.Checkbox("\"A 등급\" 미션 이하 유지", ref keepARanks))
                 {
                     C.KeepARanks = keepARanks;
                     C.Save();
@@ -96,14 +96,14 @@ public static partial class SettingsUi
 
     private static readonly SettingEntry Record_TimeHistory = new()
     {
-        Label = "Average Time History to keep",
+        Label = "평균 시간 기록 유지 기간",
         Category = RecordCategory,
         Keywords = new[] { "Time", "History", "Average", "Records", "Logs", "Limit" },
         Draw = () =>
         {
             var timeHistory = C.TimeHistoryLimit;
             ImGui.SetNextItemWidth(100);
-            if (ImGui.InputInt("Average Time History to keep", ref timeHistory))
+            if (ImGui.InputInt("평균 시간 기록 유지 기간", ref timeHistory))
             {
                 C.TimeHistoryLimit = timeHistory;
                 C.Save();
@@ -113,8 +113,8 @@ public static partial class SettingsUi
             ImGui.TextDisabled("?");
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip("Anything below 0 to keep all logs\n" +
-                                 "Above 0 to keep a set limit");
+                ImGui.SetTooltip("0 미만이면 모든 기록 유지\n" +
+                                 "0 초과이면 설정한 한도까지 유지");
             }
         }
     };
@@ -125,7 +125,7 @@ public static partial class SettingsUi
 
     private static readonly SettingEntry Post_Commands = new()
     {
-        Label = "Post Mission Commands",
+        Label = "미션 후 명령어",
         Category = PostCommandsCategory,
         Keywords = new[] { "Post", "Mission", "Commands", "Script", "Delay", "SND", "Macro" },
         Draw = DrawPostMissionCommands
@@ -133,11 +133,11 @@ public static partial class SettingsUi
 
     private static void DrawPostMissionCommands()
     {
-        ImGui.TextWrapped("Input below a list of commands that you would like to run after a run has been completed. \n" +
-                          "This is kind of my way of letting you somewhat script/set up a sequence of other things that you would like to do that might not be included in the plugin itself. \n" +
-                          "If you want something more complex, just make an SND script at that point. And have this run that script post lol.");
+        ImGui.TextWrapped("실행 완료 후 실행할 명령어 목록을 입력하세요. \n" +
+                          "플러그인에 포함되지 않은 다른 작업 순서를 설정하는 방식입니다. \n" +
+                          "더 복잡한 기능이 필요하면 SND 스크립트를 만들어 실행 후 실행하도록 설정하세요.");
 
-        if (ImGui.Button("Add New Command"))
+        if (ImGui.Button("새 명령어 추가"))
         {
             C.PostMissionCommands.Add(new MissionCommand
             {
@@ -150,9 +150,9 @@ public static partial class SettingsUi
         if (!ImGui.BeginTable("Mission Commands", 3, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.Borders))
             return;
 
-        ImGui.TableSetupColumn("Command");
-        ImGui.TableSetupColumn("Delay");
-        ImGui.TableSetupColumn("Remove");
+        ImGui.TableSetupColumn("명령어");
+        ImGui.TableSetupColumn("지연");
+        ImGui.TableSetupColumn("제거");
         ImGui.TableHeadersRow();
 
         MissionCommand? toRemove = null;
@@ -204,20 +204,20 @@ public static partial class SettingsUi
     #region Dev Favorites
 
     private static readonly SettingEntry Fun_CrazyTaxi = Toggle(
-        "Show Crazy Taxi Arrow when navmeshing", FunCategory,
+        "내비메시 이동 시 크레이지 택시 화살표 표시", FunCategory,
         new[] { "Crazy Taxi", "Arrow", "Navmesh", "Fun" },
         () => C.CrazyTaxiArrow,
         v => C.CrazyTaxiArrow = v);
 
     private static readonly SettingEntry Fun_Placebo = new()
     {
-        Label = "Increase Gathering & Crafting Speed",
+        Label = "채집 및 제작 속도 증가",
         Category = FunCategory,
         Keywords = new[] { "Gathering", "Crafting", "Speed", "Placebo", "Fun" },
         Draw = () =>
         {
             var placebo = C.PlaceboCheckbox;
-            if (ImGui.Checkbox("Increase Gathering & Crafting Speed", ref placebo))
+            if (ImGui.Checkbox("채집 및 제작 속도 증가", ref placebo))
             {
                 C.PlaceboCheckbox = placebo;
                 C.Save();
@@ -225,21 +225,21 @@ public static partial class SettingsUi
 
             ImGui.SameLine();
             ImGui_Ice.IconWithTooltip(FontAwesomeIcon.QuestionCircle,
-                "This does abosolutely nothing\n" +
-                "But I know there's going to be people who enable this and don't read, so it's a tehe.\n" +
-                "Thanks for using my plugin though, it means a lot <3", false);
+                "아무 효과도 없습니다\n" +
+                "읽지 않고 켜는 사람이 있을 테니 장난입니다. tehe.\n" +
+                "플러그인 사용 감사합니다, 정말 기쁩니다 <3", false);
         }
     };
 
     private static readonly SettingEntry Fun_FakeFisher = new()
     {
-        Label = "Increase Fishing Speed",
+        Label = "낚시 속도 증가",
         Category = FunCategory,
         Keywords = new[] { "Fishing", "Speed", "Clown", "Glamourer", "Fun", "Joke" },
         Draw = () =>
         {
             var fakeFishing = C.FakeIncreaseFisher;
-            if (ImGui.Checkbox("Increase Fishing Speed", ref fakeFishing))
+            if (ImGui.Checkbox("낚시 속도 증가", ref fakeFishing))
             {
                 C.FakeIncreaseFisher = fakeFishing;
                 C.SaveDebounced();
@@ -247,8 +247,8 @@ public static partial class SettingsUi
 
             ImGui.SameLine();
             ImGui_Ice.IconWithTooltip(FontAwesomeIcon.QuestionCircle,
-                "This is your warning, this will just apply a clown head to you every minute or so from glamourer.\n" +
-                "100% a joke setting, don't take it seriously. I don't have the technology for this", false);
+                "경고입니다. 글래머에서 약 1분마다 광대 머리를 적용합니다.\n" +
+                "100% 장난 설정입니다. 진지하게 생각하지 마세요. 기술적으로 불가능합니다", false);
         }
     };
 
@@ -258,13 +258,13 @@ public static partial class SettingsUi
 
     private static readonly SettingEntry Notification_Foreground = new()
     {
-        Label = "Notification Master: Foreground",
+        Label = "알림 마스터: 전경",
         Category = NotificationCategory,
         Keywords = new[] { "Notification", "Master", "Notification Master", "Foreground" },
         Draw = () =>
         {
             var v = C.Notification_Foreground;
-            if (ImGui.Checkbox("Bring game to foreground", ref v))
+            if (ImGui.Checkbox("게임을 전면에 표시", ref v))
             {
                 C.Notification_Foreground = v;
                 C.Save();
@@ -272,20 +272,20 @@ public static partial class SettingsUi
             if (!P.NotificationIPC.Installed)
             {
                 ImGui.SameLine();
-                ImGui_Ice.IconWithTooltip(FontAwesomeIcon.ExclamationTriangle, "Need to install Notification Master", false);
+                ImGui_Ice.IconWithTooltip(FontAwesomeIcon.ExclamationTriangle, "Notification Master 설치 필요", false);
             }
         }
     };
 
     private static readonly SettingEntry Notification_Toast = new()
     {
-        Label = "Notification Master: Toast",
+        Label = "알림 마스터: 토스트",
         Category = NotificationCategory,
         Keywords = new[] { "Notification", "Master", "Notification Master", "Toast", "Notification" },
         Draw = () =>
         {
             var v = C.Notification_Toast;
-            if (ImGui.Checkbox("Send a toast message when stopped", ref v))
+            if (ImGui.Checkbox("중단 시 토스트 메시지 전송", ref v))
             {
                 C.Notification_Toast = v;
                 C.Save();
@@ -293,20 +293,20 @@ public static partial class SettingsUi
             if (!P.NotificationIPC.Installed)
             {
                 ImGui.SameLine();
-                ImGui_Ice.IconWithTooltip(FontAwesomeIcon.ExclamationTriangle, "Need to install Notification Master", false);
+                ImGui_Ice.IconWithTooltip(FontAwesomeIcon.ExclamationTriangle, "Notification Master 설치 필요", false);
             }
         }
     };
 
     private static readonly SettingEntry Notification_Flash = new()
     {
-        Label = "Notification Master: Flash",
+        Label = "알림 마스터: 플래시",
         Category = NotificationCategory,
         Keywords = new[] { "Notification", "Master", "Notification Master", "Flash", "Notification" },
         Draw = () =>
         {
             var v = C.Notification_FlashTaskbar;
-            if (ImGui.Checkbox("Flash the icon on your bar", ref v))
+            if (ImGui.Checkbox("바의 아이콘 깜빡임", ref v))
             {
                 C.Notification_FlashTaskbar = v;
                 C.Save();
@@ -314,7 +314,7 @@ public static partial class SettingsUi
             if (!P.NotificationIPC.Installed)
             {
                 ImGui.SameLine();
-                ImGui_Ice.IconWithTooltip(FontAwesomeIcon.ExclamationTriangle, "Need to install Notification Master", false);
+                ImGui_Ice.IconWithTooltip(FontAwesomeIcon.ExclamationTriangle, "Notification Master 설치 필요", false);
             }
         }
     };

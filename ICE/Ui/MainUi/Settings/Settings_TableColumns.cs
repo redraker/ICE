@@ -7,14 +7,14 @@ namespace ICE.Ui.MainUi.Settings;
 public static class Settings_TableColumns
 {
     private static string[] missionSortOptions = 
-        ["Id", "Name", "Cosmo Credits", "Lunar Credits", 
-        "Exp I", "Exp II", "Exp III", "Exp IV", "Exp V", 
-        "Map Location", "Class Score", "Class Exp"];
+        ["Id", "이름", "코스모 크레딧", "루나 크레딧",
+        "경험치 I", "경험치 II", "경험치 3", "경험치 4", "경험치 5",
+        "지도 위치", "클래스 점수", "직업 경험치"];
 
     public static void ColumnSettings()
     {
         int missionSelectedOption = C.TableSortOption;
-        if (ImGui.BeginCombo("Sort By", missionSortOptions[missionSelectedOption]))
+        if (ImGui.BeginCombo("정렬 기준", missionSortOptions[missionSelectedOption]))
         {
             for (int i = 0; i < missionSortOptions.Length; i++)
             {
@@ -37,21 +37,21 @@ public static class Settings_TableColumns
         }
 
         bool hideUnsupported = C.HideUnsupportedMissions;
-        if (ImGui.Checkbox("Hide Unsupported Missions", ref hideUnsupported))
+        if (ImGui.Checkbox("지원되지 않는 미션 숨기기", ref hideUnsupported))
         {
             C.HideUnsupportedMissions = hideUnsupported;
             C.Save();
         }
 
         bool autoShowToken = C.Auto_ShowTokens;
-        if (ImGui.Checkbox("Auto Hide/Show Planet Tokens", ref autoShowToken))
+        if (ImGui.Checkbox("행성 토큰 자동 숨김/표시", ref autoShowToken))
         {
             C.Auto_ShowTokens = autoShowToken;
             C.Save();
         }
 
-        ImGuiEx.HelpMarker("Only enable this if you want plan on doing missions YOURSELF. AND NOT AUTOMATING IT. " +
-                           "Or if you're letting a different plugin do all the automating of turning in, craftings, gathering... and not letting I.C.E. handle interacting with those plugins");
+        ImGuiEx.HelpMarker("미션을 직접 수행하고 자동화를 사용하지 않을 계획인 경우에만 활성화하세요. " +
+                           "또는 제출, 제작, 채집 등의 자동화를 다른 플러그인이 처리하고 I.C.E.가 해당 플러그인과 상호작용하지 않도록 설정한 경우입니다.");
     }
 
     private static bool ApplyToAllClasses = true;
@@ -61,17 +61,17 @@ public static class Settings_TableColumns
 
     private static readonly string[] classOptions = new[]
     {
-        "Carpenter (CRP)",      // 0
-        "Blacksmith (BSM)",     // 1
-        "Armorer (ARM)",        // 2
-        "Goldsmith (GSM)",      // 3
-        "Leatherworker (LTW)",  // 4
-        "Weaver (WVR)",         // 5
-        "Alchemist (ALC)",      // 6
-        "Culinarian (CUL)",     // 7
-        "Miner (MIN)",          // 8
-        "Botanist (BTN)",       // 9
-        "Fisher (FSH)"          // 10
+        "목수 (CRP)",      // 0
+        "대장장이 (BSM)",     // 1
+        "갑주제작사 (ARM)",        // 2
+        "보석공예가 (GSM)",      // 3
+        "가죽공예가 (LTW)",  // 4
+        "재봉사 (WVR)",         // 5
+        "연금술사 (ALC)",      // 6
+        "요리사 (CUL)",     // 7
+        "광부 (MIN)",          // 8
+        "원예가 (BTN)",       // 9
+        "어부 (FSH)"          // 10
     };
 
     private static readonly int[] classIds = new[]
@@ -93,20 +93,20 @@ public static class Settings_TableColumns
 
     public static void GeneralMissionSettings()
     {
-        if (ImGui.Button("Quick Apply Turnins"))
+        if (ImGui.Button("제출 옵션 빠른 적용"))
         {
             ImGui.OpenPopup("Quick Apply_Mission Turnins");
         }
 
         if (ImGui.BeginPopup("Quick Apply_Mission Turnins"))
         {
-            if (ImGui.RadioButton("Apply to all classes", ApplyToAllClasses))
+            if (ImGui.RadioButton("모든 직업에 적용", ApplyToAllClasses))
             {
                 ApplyToAllClasses = true;
                 ApplyToSpecicClass = false;
             }
 
-            if (ImGui.RadioButton("Apply to specific class", ApplyToSpecicClass))
+            if (ImGui.RadioButton("특정 직업에 적용", ApplyToSpecicClass))
             {
                 ApplyToAllClasses = false;
                 ApplyToSpecicClass = true;
@@ -118,25 +118,25 @@ public static class Settings_TableColumns
                 IceLogging.Debug($"Selected class: {classOptions[selectedClassIndex]}, ID: {SpecificClass}");
             }
             ImGui.Separator();
-            ImGui.Text("Select Turnin Options");
+            ImGui.Text("제출 옵션 선택");
             ImGui.Dummy(new Vector2(0, 2));
 
-            if (ImGui.RadioButton("Gold", HighestTurnin is TurninState.Gold))
+            if (ImGui.RadioButton("골드", HighestTurnin is TurninState.Gold))
             {
                 HighestTurnin = TurninState.Gold;
             }
-            if (ImGui.RadioButton("Silver", HighestTurnin is TurninState.Silver))
+            if (ImGui.RadioButton("실버", HighestTurnin is TurninState.Silver))
             {
                 HighestTurnin = TurninState.Silver;
             }
-            if (ImGui.RadioButton("Bronze", HighestTurnin is TurninState.Bronze))
+            if (ImGui.RadioButton("브론즈", HighestTurnin is TurninState.Bronze))
             {
                 HighestTurnin = TurninState.Bronze;
             }
 
             ImGui.Separator();
 
-            if (ImGui.Button("Apply"))
+            if (ImGui.Button("적용"))
             {
                 var amountApplied = 0;
                 foreach (var mission in C.MissionConfig)
@@ -158,7 +158,7 @@ public static class Settings_TableColumns
                 }
                 C.SaveDebounced();
 
-                Notify.Success($"Applied settings to: {amountApplied} missions, just for you buddy.");
+                Notify.Success($"설정을 적용했습니다: {amountApplied} 미션, 당신만을 위해 친구야.");
                 ImGui.CloseCurrentPopup();
             }
 

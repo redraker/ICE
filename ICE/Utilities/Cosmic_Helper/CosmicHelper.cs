@@ -58,18 +58,18 @@ public static unsafe partial class CosmicHelper
     {
         return jobId switch
         {
-            8 => "Carpenter",
-            9 => "Blacksmith",
-            10 => "Armorer",
-            11 => "Goldsmith",
-            12 => "Leatherworker",
-            13 => "Weaver",
-            14 => "Alchemist",
-            15 => "Culinarian",
-            16 => "Miner",
-            17 => "Botanist",
-            18 => "Fisher",
-            _ => "Unknown"
+            8 => "목수",
+            9 => "대장장이",
+            10 => "갑주제작사",
+            11 => "보석공예가",
+            12 => "가죽공예가",
+            13 => "재봉사",
+            14 => "연금술사",
+            15 => "요리사",
+            16 => "광부",
+            17 => "원예가",
+            18 => "어부",
+            _ => "알 수 없음"
         };
     }
 
@@ -150,7 +150,7 @@ public static unsafe partial class CosmicHelper
     public static void CrafterManagement(CosmicHelper.CosmicInfo mission, uint id, ImGuiTreeNodeFlags openDefault = ImGuiTreeNodeFlags.DefaultOpen)
     {
         var job = mission.Jobs.First(x => CosmicHelper.CrafterJobList.Contains(x));
-        ImGui.Text("Recipe Detailed Info");
+        ImGui.Text("레시피 상세 정보");
 
         Dictionary<ushort, CosmicHelper.CraftingInfo> missionCrafts = new();
         foreach (var craft in mission.Crafts_Main)
@@ -160,13 +160,13 @@ public static unsafe partial class CosmicHelper
 
         bool massApplyButton = ImGui.IsKeyDown(ImGuiKey.LeftShift) || ImGui.IsKeyDown(ImGuiKey.RightShift);
 
-        if (ImGui.CollapsingHeader("Craft Item Settings", openDefault))
+        if (ImGui.CollapsingHeader("제작 아이템 설정", openDefault))
         {
             using (ImRaii.Disabled(!massApplyButton))
             {
                 ImGui.PushID(id);
 
-                if (ImGui.Button("Apply to similar missions"))
+                if (ImGui.Button("유사 미션에 적용"))
                 {
                     var currentMission = CosmicHelper.SheetMissionDict[id];
                     var recipeConfig = C.MissionConfig[id];
@@ -243,16 +243,16 @@ public static unsafe partial class CosmicHelper
             }
             if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled) && !massApplyButton)
             {
-                ImGui.SetTooltip("Hold shift to allow applying");
+                ImGui.SetTooltip("Shift 키를 길게 눌러 적용 허용");
             }
 
             foreach (var craft in missionCrafts)
             {
                 if (ImGui.BeginTable($"Main Craft Details_{craft.Key}", 3, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.Borders | ImGuiTableFlags.RowBg | ImGuiTableFlags.Hideable))
                 {
-                    ImGui.TableSetupColumn("Item Details");
-                    ImGui.TableSetupColumn("Dropdown Detail");
-                    ImGui.TableSetupColumn("Dropdown Selection", ImGuiTableColumnFlags.WidthStretch);
+                    ImGui.TableSetupColumn("아이템 상세 정보");
+                    ImGui.TableSetupColumn("드롭다운 상세 정보");
+                    ImGui.TableSetupColumn("드롭다운 선택", ImGuiTableColumnFlags.WidthStretch);
 
                     if (C.MissionConfig[id].CraftSettings.TryGetValue(craft.Key, out var recipeConfig))
                     {
@@ -264,7 +264,7 @@ public static unsafe partial class CosmicHelper
 
                         ImGui.TableNextRow();
                         ImGui.TableSetColumnIndex(0);
-                        if (ImGui.Checkbox("Use Global Artisan Settings", ref globalArtisan))
+                        if (ImGui.Checkbox("전체 장인 설정 사용", ref globalArtisan))
                         {
                             recipeConfig.UseGlobal = globalArtisan;
                             C.Save();
@@ -276,18 +276,18 @@ public static unsafe partial class CosmicHelper
                         {
                             return type switch
                             {
-                                ArtisanCraftType.Default => "Default",
-                                ArtisanCraftType.Raphael => "Raphael Solver",
-                                ArtisanCraftType.ProgressOnly => "Progress Only Solver",
-                                ArtisanCraftType.Standard => "Standard Solver",
-                                ArtisanCraftType.Expert => "Expert Recipe Solver",
-                                ArtisanCraftType.Macro => "Artisan Macro",
-                                _ => "Unknown"
+                                ArtisanCraftType.Default => "기본값",
+                                ArtisanCraftType.Raphael => "라파엘 솔버",
+                                ArtisanCraftType.ProgressOnly => "진행도 전용 솔버",
+                                ArtisanCraftType.Standard => "표준 솔버",
+                                ArtisanCraftType.Expert => "전문 레시피 솔버",
+                                ArtisanCraftType.Macro => "장인 매크로",
+                                _ => "알 수 없음"
                             };
                         }
                         string GetFoodLable(uint foodId)
                         {
-                            if (foodId == 0) return "Default";
+                            if (foodId == 0) return "기본값";
                             var item = ConsumableInfo.CrafterFood.FirstOrDefault(x => x.Id == foodId);
                             PlayerHelper.GetItemCount(item.Id, out var nq, includeHq: false, includeNq: true);
                             PlayerHelper.GetItemCount(item.Id, out var hq, includeHq: true, includeNq: false);
@@ -295,7 +295,7 @@ public static unsafe partial class CosmicHelper
                         }
                         string GetPotionLable(uint potionId)
                         {
-                            if (potionId == 0) return "Default";
+                            if (potionId == 0) return "기본값";
                             var item = ConsumableInfo.Pots.FirstOrDefault(x => x.Id == potionId);
                             PlayerHelper.GetItemCount(item.Id, out var nq, includeHq: false, includeNq: true);
                             PlayerHelper.GetItemCount(item.Id, out var hq, includeHq: true, includeNq: false);
@@ -303,14 +303,14 @@ public static unsafe partial class CosmicHelper
                         }
                         string GetManualLabel(uint manualId)
                         {
-                            if (manualId == 0) return "Default";
+                            if (manualId == 0) return "기본값";
                             var item = ConsumableInfo.Manuals.FirstOrDefault(x => x.Id == manualId);
                             PlayerHelper.GetItemCount(item.Id, out var nq, includeHq: false, includeNq: true);
                             return BuildItemLabel(item.Name, nq, 0);
                         }
                         string GetSquadronManualLabel(uint squadManualId)
                         {
-                            if (squadManualId == 0) return "Default";
+                            if (squadManualId == 0) return "기본값";
                             var item = ConsumableInfo.SquadronManuals.FirstOrDefault(x => x.Id == squadManualId);
                             PlayerHelper.GetItemCount(item.Id, out var nq, includeHq: false, includeNq: true);
                             return BuildItemLabel(item.Name, nq, 0);
@@ -368,8 +368,8 @@ public static unsafe partial class CosmicHelper
                         if (ImGui.IsItemHovered())
                         {
                             ImGui.BeginTooltip();
-                            ImGui.Text($"Key / RecipeId: {craft.Key}");
-                            ImGui.Text($"ItemID: {craft.Value.ItemId}");
+                            ImGui.Text($"키 / 레시피 ID: {craft.Key}");
+                            ImGui.Text($"아이템 ID: {craft.Value.ItemId}");
                             ImGui.EndTooltip();
                         }
                         if (craft.Value.ExpertCraft)
@@ -379,7 +379,7 @@ public static unsafe partial class CosmicHelper
                             ImGuiEx.Icon(new Vector4(1.0f, 0.4f, 0.0f, 1.0f), FontAwesomeIcon.Diamond);
                             if (ImGui.IsItemHovered())
                             {
-                                ImGui.SetTooltip("Expert Craft");
+                                ImGui.SetTooltip("전문 제작");
                             }
                         }
 
@@ -394,7 +394,7 @@ public static unsafe partial class CosmicHelper
                         ImGui.Text($"{craft.Value.ItemName}");
 
                         ImGui.TableNextColumn();
-                        ImGui.Text("Solver");
+                        ImGui.Text("솔버");
 
                         ImGui.TableNextColumn();
                         ImGui.SetNextItemWidth(recipe_ComboWidth);
@@ -441,14 +441,14 @@ public static unsafe partial class CosmicHelper
                             if (ImGui.BeginCombo("##MacroName", macroName, ImGuiComboFlags.HeightLargest))
                             {
                                 ImGui.SetNextItemWidth(200);
-                                if (ImGui.InputText("Macro Name", ref macroName))
+                                if (ImGui.InputText("매크로 이름", ref macroName))
                                 {
                                     recipeConfig.MacroName = macroName;
                                     C.SaveDebounced();
                                 }
 
                                 ImGui.Separator();
-                                if (ImGui.Button("Refresh Artisan Macros"))
+                                if (ImGui.Button("장인 매크로 새로고침"))
                                 {
                                     ArtisanMacros = P.Artisan.MacroList();
                                 }
@@ -496,19 +496,19 @@ public static unsafe partial class CosmicHelper
                         ImGui.TableNextRow();
                         ImGui.TableSetColumnIndex(0);
                         ImGui.AlignTextToFramePadding();
-                        ImGui.Text($"Durability: {craft.Value.RecipeInfo.Durability}");
+                        ImGui.Text($"내구도: {craft.Value.RecipeInfo.Durability}");
 
                         if (supportedArtisan)
                         {
                             ImGui.TableNextColumn();
-                            ImGui.Text("Food");
+                            ImGui.Text("음식");
 
                             ImGui.TableNextColumn();
                             ImGui.SetNextItemWidth(recipe_ComboWidth);
                             if (ImGui.BeginCombo("##FoodSelection", recipe_FoodLabel))
                             {
                                 bool isDefaultSelected = recipeConfig.FoodId == 0;
-                                if (ImGui.Selectable("Default", isDefaultSelected))
+                                if (ImGui.Selectable("기본값", isDefaultSelected))
                                 {
                                     recipeConfig.FoodId = 0;
                                     recipeConfig.FoodHQ = false;
@@ -551,12 +551,12 @@ public static unsafe partial class CosmicHelper
                         ImGui.TableNextRow();
                         ImGui.TableSetColumnIndex(0);
                         ImGui.AlignTextToFramePadding();
-                        ImGui.Text($"Progress: {craft.Value.RecipeInfo.Progress}");
+                        ImGui.Text($"진행도: {craft.Value.RecipeInfo.Progress}");
 
                         if (supportedArtisan)
                         {
                             ImGui.TableNextColumn();
-                            ImGui.Text("Potion");
+                            ImGui.Text("포션");
 
                             ImGui.TableNextColumn();
                             ImGui.SetNextItemWidth(recipe_ComboWidth);
@@ -564,7 +564,7 @@ public static unsafe partial class CosmicHelper
                             {
                                 // Default option
                                 bool isDefaultSelected = recipeConfig.PotionId == 0;
-                                if (ImGui.Selectable("Default", isDefaultSelected))
+                                if (ImGui.Selectable("기본값", isDefaultSelected))
                                 {
                                     recipeConfig.PotionId = 0;
                                     recipeConfig.PotionHQ = false;
@@ -607,13 +607,13 @@ public static unsafe partial class CosmicHelper
                         ImGui.TableNextRow();
                         ImGui.TableSetColumnIndex(0);
                         ImGui.AlignTextToFramePadding();
-                        ImGui.Text($"Quality: {craft.Value.RecipeInfo.Quality}");
+                        ImGui.Text($"품질: {craft.Value.RecipeInfo.Quality}");
 
                         if (supportedArtisan)
                         {
                             ImGui.TableNextColumn();
                             ImGui.AlignTextToFramePadding();
-                            ImGui.Text("Manual");
+                            ImGui.Text("수동");
 
                             ImGui.TableNextColumn();
                             ImGui.SetNextItemWidth(recipe_ComboWidth);
@@ -621,7 +621,7 @@ public static unsafe partial class CosmicHelper
                             {
                                 // Default option
                                 bool isDefaultSelected = recipeConfig.ManualId == 0;
-                                if (ImGui.Selectable("Default", isDefaultSelected))
+                                if (ImGui.Selectable("기본값", isDefaultSelected))
                                 {
                                     recipeConfig.ManualId = 0;
                                     C.Save();
@@ -662,7 +662,7 @@ public static unsafe partial class CosmicHelper
                         {
                             ImGui.TableNextRow();
                             ImGui.TableSetColumnIndex(1);
-                            ImGui.Text("Squadron Manual");
+                            ImGui.Text("부대 수기");
 
                             ImGui.TableNextColumn();
                             ImGui.SetNextItemWidth(recipe_ComboWidth);
@@ -670,7 +670,7 @@ public static unsafe partial class CosmicHelper
                             {
                                 // Default option
                                 bool isDefaultSelected = recipeConfig.SquadronManualId == 0;
-                                if (ImGui.Selectable("Default", isDefaultSelected))
+                                if (ImGui.Selectable("기본값", isDefaultSelected))
                                 {
                                     recipeConfig.SquadronManualId = 0;
                                     C.Save();
@@ -722,7 +722,7 @@ public static unsafe partial class CosmicHelper
                             if (supportedArtisan)
                             {
                                 ImGui.TableNextColumn();
-                                ImGui.Text($"Max use");
+                                ImGui.Text($"최대 사용");
 
                                 ImGui.TableNextColumn();
                                 var maxUsage = recipeConfig.SkillUsageAmount;
@@ -787,7 +787,7 @@ public static unsafe partial class CosmicHelper
                                 if (mission.TemporaryAction.ActionId == 41269 && !globalArtisan)
                                 {
                                     ImGui.TableSetColumnIndex(1);
-                                    ImGui.Text("Use after this many steps");
+                                    ImGui.Text("이 단계 이후 사용");
 
                                     ImGui.TableNextColumn();
                                     var minSteps = recipeConfig.MinStepsForMiracle;

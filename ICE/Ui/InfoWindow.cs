@@ -39,23 +39,23 @@ namespace ICE.Ui
 
         public override void Draw()
         {
-            ImGui.Text("Hi! Welcome to Ice's Cosmic Exploration [Short form, I.C.E.]");
+            ImGui.Text("안녕하세요! 아이스의 우주 탐험(I.C.E.)에 오신 것을 환영합니다.");
             ImGui.Bullet();
-            ImGui.TextWrapped("This plugin is meant to help you with your cosmic exploration needs, " +
-                              "from automating the gathering and crafting process, to the buying of shop items or spending those planetary credits away.");
+            ImGui.TextWrapped("이 플러그인은 우주 탐험에 필요한 다양한 작업을 돕기 위해 만들어졌습니다. " +
+                              "채집과 제작 과정 자동화부터 상점 아이템 구매, 행성 크레딧 사용까지 지원합니다.");
 
             helpSelect_Required.Draw();
 
             ImGui.Separator();
 
-            ImGuiEx.IconWithText(FontAwesomeIcon.Feather, "Gathering Setup");
+            ImGuiEx.IconWithText(FontAwesomeIcon.Feather, "채집 설정");
             ImGui.Dummy(new Vector2(0, 5));
 
-            ImGui.Text("If you would like to auto setup gathering to where all missions have their gathering buffs to what I would recommend");
+            ImGui.Text("모든 미션에 추천하는 채집 버프가 자동 적용되도록 채집을 설정하려면");
 
             if (!HasGatheringSetup)
             {
-                if (ImGui.Button("Setup Gathering Profiles"))
+                if (ImGui.Button("채집 프로필 설정"))
                 {
                     foreach (var profile in C.GatherProfiles)
                     {
@@ -96,7 +96,7 @@ namespace ICE.Ui
             }
             else
             {
-                ImGui.Text("All gathering profile have been updated/automatically applied");
+                ImGui.Text("모든 채집 프로필이 업데이트/자동 적용되었습니다");
             }
         }
     }

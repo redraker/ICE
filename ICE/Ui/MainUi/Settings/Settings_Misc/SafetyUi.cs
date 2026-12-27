@@ -6,26 +6,26 @@ namespace ICE.Ui.MainUi.Settings.Settings_Misc;
 
 public static partial class SettingsUi
 {
-    private const string SafetyCategory = "Safety Settings";
+    private const string SafetyCategory = "안전 설정";
 
     private static readonly SettingEntry Safety_MissionDelay = new()
     {
-        Label = "Add delay to mission menu",
+        Label = "미션 메뉴 지연 추가",
         Category = SafetyCategory,
         Keywords = new[] { "Delay", "Mission", "Menu", "Grab", "Safety", "Animation Lock", "ms" },
         Draw = () =>
         {
             var enabled = C.DelayGrabMission;
-            if (ImGui.Checkbox("Add delay to mission menu", ref enabled))
+            if (ImGui.Checkbox("미션 메뉴 지연 추가", ref enabled))
             {
                 C.DelayGrabMission = enabled;
                 C.Save();
             }
 
             ImGuiEx.HelpMarker(
-                "This is here for safety! If you want to decrease the delay between missions be my guest.\n" +
-                "Safety is around... 250? If you're having animation locks you can absolutely increase it higher\n" +
-                "Or if you're feeling daredevil. Lower it. I'm not your dad (will tell dad jokes though.");
+                "안전을 위해 존재합니다! 미션 간 지연을 줄이고 싶다면 마음대로 하세요. \n" +
+                "안전한 값은 대략 250입니다. 애니메이션 잠금 현상이 발생하면 더 높여도 됩니다. \n" +
+                "혹은 모험을 즐기고 싶다면 낮춰보세요. 나는 당신 아버지가 아니니까요. (다만 아버지의 농담은 할 겁니다.)");
 
             if (!enabled)
                 return;
@@ -43,22 +43,22 @@ public static partial class SettingsUi
 
     private static readonly SettingEntry Safety_CraftDelay = new()
     {
-        Label = "Add delay to crafting menu",
+        Label = "제작 메뉴 지연 추가",
         Category = SafetyCategory,
         Keywords = new[] { "Delay", "Craft", "Crafting", "Menu", "Turnin", "Safety", "Animation Lock", "ms" },
         Draw = () =>
         {
             var enabled = C.DelayCraft;
-            if (ImGui.Checkbox("Add delay to crafting menu", ref enabled))
+            if (ImGui.Checkbox("제작 메뉴 지연 추가", ref enabled))
             {
                 C.DelayCraft = enabled;
                 C.Save();
             }
 
             ImGuiEx.HelpMarker(
-                "This is here for safety! If you want to decrease the delay before turnin be my guest.\n" +
-                "Safety is around... 2500? If you're having animation locks you can absolutely increase it higher\n" +
-                "Or if you're feeling daredevil. Lower it. I'm not your dad (will tell dad jokes though.");
+                "안전을 위해 존재합니다! 제출 전 지연을 줄이고 싶다면 마음대로 하세요. \n" +
+                "안전한 값은 대략 2500입니다. 애니메이션 잠금 현상이 발생하면 더 높여도 됩니다. \n" +
+                "혹은 모험을 즐기고 싶다면 낮춰보세요. 나는 당신 아버지가 아니니까요. (다만 아버지의 농담은 할 겁니다.)");
 
             if (!enabled)
                 return;
@@ -76,14 +76,14 @@ public static partial class SettingsUi
 
     private static readonly SettingEntry Safety_RelicDelay = new()
     {
-        Label = "Delay Post Relic Turnin",
+        Label = "유물 제출 후 지연",
         Category = SafetyCategory,
         Keywords = new[] { "Delay", "Relic", "Turnin", "Post", "Safety", "ms" },
         Draw = () =>
         {
             var delay = C.DelayPostRelic;
             ImGui.SetNextItemWidth(150);
-            if (ImGui.SliderInt("Delay Post Relic Turnin", ref delay, 0, 5000))
+            if (ImGui.SliderInt("유물 제출 후 지연", ref delay, 0, 5000))
             {
                 C.DelayPostRelic = delay;
                 C.SaveDebounced();
@@ -92,13 +92,13 @@ public static partial class SettingsUi
     };
 
     private static readonly SettingEntry Safety_GatherDelay = Toggle(
-        "Add delay to gather", SafetyCategory,
+        "채집 지연 추가", SafetyCategory,
         new[] { "Delay", "Gather", "Gathering", "Safety" },
         () => C.Delay_Gather,
         v => C.Delay_Gather = v);
 
     private static readonly SettingEntry Safety_CloseReward = Toggle(
-        "Auto Close Reward Popups", SafetyCategory,
+        "보상 팝업 자동 닫기", SafetyCategory,
         new[] { "Reward", "Popup", "Close", "Hide", "Window", "Auto" },
         () => C.HideRewardWindow,
         v => C.HideRewardWindow = v);

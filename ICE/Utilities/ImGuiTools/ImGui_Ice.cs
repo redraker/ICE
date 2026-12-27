@@ -1023,10 +1023,10 @@ public static partial class ImGui_Ice
         var ExpInfo = CosmicHelper.Cosmic_ClassInfo();
         if (ExpInfo.TryGetValue(jobId, out var jobInfo))
         {
-            ImGui.Text($"Relic Lv. {jobInfo.Stage_Current} / 20");
+            ImGui.Text($"유물 Lv. {jobInfo.Stage_Current} / 20");
             foreach (var exp in jobInfo.CurrentExp.Values)
             {
-                ImGui.Text($"Exp {exp.Name}: {exp.Current} / {exp.Needed}");
+                ImGui.Text($"경험 {exp.Name}: {exp.Current} / {exp.Needed}");
                 if (Barsize == null)
                     Draw_XPBar(exp.Current, exp.Needed, exp.Max);
                 else
@@ -1035,12 +1035,12 @@ public static partial class ImGui_Ice
                 {
                     using (var expTooltip = ImRaii.Tooltip())
                     {
-                        ImGui.Text($"Type: {exp.Name}");
+                        ImGui.Text($"유형: {exp.Name}");
                         ImGui.Separator();
 
-                        ImGui.Text($"Current: {exp.Current}");
-                        ImGui.Text($"Need: {exp.Needed}");
-                        ImGui.Text($"Max: {exp.Max}");
+                        ImGui.Text($"현재: {exp.Current}");
+                        ImGui.Text($"필요: {exp.Needed}");
+                        ImGui.Text($"최대: {exp.Max}");
                     }
                 }
             }

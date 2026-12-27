@@ -26,7 +26,7 @@ namespace ICE.Ui.MainUi.Settings
 
             bool BuyItems = C.BuyItems;
 
-            if (ImGui.Checkbox("Buy Items", ref BuyItems))
+            if (ImGui.Checkbox("아이템 구매", ref BuyItems))
             {
                 C.BuyItems = BuyItems;
                 C.StopOnceHitCosmoCredits = false;
@@ -37,14 +37,14 @@ namespace ICE.Ui.MainUi.Settings
             if (ImGui.IsItemHovered())
             {
                 ImGui.BeginTooltip();
-                ImGui.Text("This is your personalized shopping list that you can create that it will run when you hit a certain amount of credits.");
-                ImGui.Text("Here's what each of the following does:");
-                ImGui.BulletText("Keep: Will buy up to that many items to make sure that you have in your inventory. This count doesn't go down between runs.\n" +
-                                 "Useful for things like cordials where you want to always have a certain amount on hand");
-                ImGui.BulletText("Buy: Will buy X amount of those items, as it buys it from the vendor, the number will decrease until it hits 0.\n" +
-                                 "Good for one off buys, or something that you only need a particular amount of");
-                ImGui.BulletText("Keep Buying: Once the other 2 have been met (Keep/Buy), it will constantly buy this item if it has the credits to do so.\n" +
-                                 "This can only be set to 1 item, and gererally used for things you want to just spend your credits on");
+                ImGui.Text("특정 크레딧에 도달하면 실행되는, 사용자가 직접 생성할 수 있는 맞춤형 쇼핑 목록입니다.");
+                ImGui.Text("다음 항목들의 기능은 다음과 같습니다:");
+                ImGui.BulletText("보유: 인벤토리에 해당 수량을 항상 유지하도록 구매합니다. 이 수량은 실행 횟수 사이에 감소하지 않습니다. \n" +
+                                 "코디얼과 같이 항상 일정량을 보유해 두는 것이 유용한 아이템에 적합합니다.");
+                ImGui.BulletText("구매: 해당 아이템을 X개 구매합니다. 상점에서 구매하므로 0이 될 때까지 수량이 감소합니다.\n" +
+                                 "일회성 구매나 특정 수량만 필요한 아이템에 적합합니다.");
+                ImGui.BulletText("지속 구매: 다른 두 조건(보유/구매)이 충족된 후, 크레딧이 충분할 경우 해당 아이템을 계속 구매합니다. \n" +
+                                 "이 항목은 1개 아이템만 설정할 수 있으며, 크레딧을 소모하고 싶은 아이템에 일반적으로 사용됩니다.");
                 ImGui.EndTooltip();
             }
             ImGui.NewLine();
@@ -53,14 +53,14 @@ namespace ICE.Ui.MainUi.Settings
             int CosmoKeepAmount = C.CosmoKeepAmount;
 
             ImGui.SetNextItemWidth(150);
-            if (ImGui.SliderInt("Go buy items when you reach", ref buyAtAmount, 0, 30000))
+            if (ImGui.SliderInt("다음 크레딧에 도달 시 아이템 구매", ref buyAtAmount, 0, 30000))
             {
                 C.CosmoBuyAtAmount = buyAtAmount;
                 C.SaveDebounced();
             }
 
             ImGui.SetNextItemWidth(150);
-            if (ImGui.SliderInt("Keep this much Cosmocredits", ref CosmoKeepAmount, 0, buyAtAmount))
+            if (ImGui.SliderInt("이 정도 코스모크레딧 유지", ref CosmoKeepAmount, 0, buyAtAmount))
             {
                 C.CosmoKeepAmount = CosmoKeepAmount;
                 C.SaveDebounced();
@@ -69,28 +69,28 @@ namespace ICE.Ui.MainUi.Settings
             CheckConfigState();
             if (Task_BuyCosmoItems.CanPurchaseAnyItem())
             {
-                ImGui.Text("You can buy cosmocredit items from the list!");
+                ImGui.Text("목록에서 코스모크레딧 아이템을 구매할 수 있습니다!");
             }
             else
             {
-                ImGui.Text("You can't buy any items with your current credit value/items (tis fine, this just a test)");
+                ImGui.Text("현재 크레딧/아이템으로 구매할 수 있는 아이템이 없습니다. (문제없습니다, 이는 테스트일 뿐입니다)");
             }
 
-            if (ImGui.Button("Add Material/Dyes/Items"))
+            if (ImGui.Button("재료/염색/아이템 추가"))
             {
                 ImGui.OpenPopup("CosmocreditMateriaPopup");
             }
 
             ImGui.SameLine();
 
-            if (ImGui.Button("Add Armor/Housing/Mounts"))
+            if (ImGui.Button("방어구/하우징/탈것 추가"))
             {
                 ImGui.OpenPopup("Cosmocredit_MountArmorPopup");
             }
 
             ImGui.SameLine();
             
-            if (ImGui.Button("Clear shopping list"))
+            if (ImGui.Button("쇼핑 목록 지우기"))
             {
                 C.CosmoShopping.Clear();
                 C.CosmoShoppingOrder.Clear();
@@ -104,13 +104,13 @@ namespace ICE.Ui.MainUi.Settings
             ImGui.Separator();
             ImGui.NewLine();
 
-            DrawShoppingTable("Armor/Housing/Mounts", Shop_Cosmocredits.Shop_MountsCards, C.CosmoShoppingOrder_Gear, GearDragDrop);
+            DrawShoppingTable("방어구/하우징/탈것", Shop_Cosmocredits.Shop_MountsCards, C.CosmoShoppingOrder_Gear, GearDragDrop);
 
             // Draw separate tables for each shop type
 
             ImGui.NewLine();
 
-            DrawShoppingTable("Materials/Dyes/Items", Shop_Cosmocredits.Shop_MateriaDye, C.CosmoShoppingOrder, MaterialDragDrop);
+            DrawShoppingTable("재료/염색/아이템", Shop_Cosmocredits.Shop_MateriaDye, C.CosmoShoppingOrder, MaterialDragDrop);
         }
 
         private static void DrawAddItemPopups()
@@ -126,8 +126,8 @@ namespace ICE.Ui.MainUi.Settings
 
                 if (ImGui.BeginTable("Cosmo Materia Shop", 2, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.ScrollY | ImGuiTableFlags.RowBg, new Vector2(0, 250)))
                 {
-                    ImGui.TableSetupColumn("Icons", ImGuiTableColumnFlags.WidthFixed, 20);
-                    ImGui.TableSetupColumn("Names", ImGuiTableColumnFlags.WidthStretch);
+                    ImGui.TableSetupColumn("아이콘", ImGuiTableColumnFlags.WidthFixed, 20);
+                    ImGui.TableSetupColumn("이름", ImGuiTableColumnFlags.WidthStretch);
 
                     foreach (var item in Shop_Cosmocredits.Shop_MateriaDye)
                     {
@@ -148,8 +148,8 @@ namespace ICE.Ui.MainUi.Settings
 
                 if (ImGui.BeginTable("Cosmo Gear Shop", 2, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.ScrollY | ImGuiTableFlags.RowBg, new Vector2(0, 250)))
                 {
-                    ImGui.TableSetupColumn("Icons", ImGuiTableColumnFlags.WidthFixed, 20);
-                    ImGui.TableSetupColumn("Names", ImGuiTableColumnFlags.WidthStretch);
+                    ImGui.TableSetupColumn("아이콘", ImGuiTableColumnFlags.WidthFixed, 20);
+                    ImGui.TableSetupColumn("이름", ImGuiTableColumnFlags.WidthStretch);
 
                     foreach (var item in Shop_Cosmocredits.Shop_MountsCards)
                     {
@@ -199,25 +199,25 @@ namespace ICE.Ui.MainUi.Settings
         {
             if (orderList.Count == 0)
             {
-                ImGui.TextDisabled($"No items in {tableName} shopping list");
+                ImGui.TextDisabled($"{tableName} 쇼핑 목록에 항목이 없습니다");
                 return;
             }
 
-            ImGui.Text($"{tableName} ({orderList.Count} items)");
+            ImGui.Text($"{tableName} ({orderList.Count}개)");
 
             dragDrop.Begin();
 
             if (ImGui.BeginTable($"Shopping_{tableName}", 10, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.RowBg | ImGuiTableFlags.Borders))
             {
-                ImGui.TableSetupColumn("Order", ImGuiTableColumnFlags.WidthFixed);
-                ImGui.TableSetupColumn("Name");
-                ImGui.TableSetupColumn("Have", ImGuiTableColumnFlags.WidthFixed);
-                ImGui.TableSetupColumn("Cost", ImGuiTableColumnFlags.WidthFixed);
-                ImGui.TableSetupColumn("Kind", ImGuiTableColumnFlags.WidthFixed);
-                ImGui.TableSetupColumn("Unlocked", ImGuiTableColumnFlags.WidthFixed);
-                ImGui.TableSetupColumn("Keep", ImGuiTableColumnFlags.WidthFixed);
-                ImGui.TableSetupColumn("Buy", ImGuiTableColumnFlags.WidthFixed);
-                ImGui.TableSetupColumn("Keep Buying", ImGuiTableColumnFlags.WidthFixed);
+                ImGui.TableSetupColumn("주문", ImGuiTableColumnFlags.WidthFixed);
+                ImGui.TableSetupColumn("이름");
+                ImGui.TableSetupColumn("보유", ImGuiTableColumnFlags.WidthFixed);
+                ImGui.TableSetupColumn("비용", ImGuiTableColumnFlags.WidthFixed);
+                ImGui.TableSetupColumn("종류", ImGuiTableColumnFlags.WidthFixed);
+                ImGui.TableSetupColumn("해제됨", ImGuiTableColumnFlags.WidthFixed);
+                ImGui.TableSetupColumn("보관", ImGuiTableColumnFlags.WidthFixed);
+                ImGui.TableSetupColumn("구매", ImGuiTableColumnFlags.WidthFixed);
+                ImGui.TableSetupColumn("계속 구매", ImGuiTableColumnFlags.WidthFixed);
                 ImGui.TableSetupColumn("", ImGuiTableColumnFlags.WidthFixed);
 
                 ImGui.TableHeadersRow();
@@ -277,7 +277,7 @@ namespace ICE.Ui.MainUi.Settings
 
             // Unlocked (for consumable items like mounts, orchestrion rolls, cards, etc.)
             ImGui.TableNextColumn();
-            ImGui.TextUnformatted(UnlockState.IsItemUnlockable(itemInfo) ? UnlockState.IsItemUnlocked(itemInfo) ? "Yes" : "No" : "-");
+            ImGui.TextUnformatted(UnlockState.IsItemUnlockable(itemInfo) ? UnlockState.IsItemUnlocked(itemInfo) ? "예" : "아니요" : "-");
 
             // Keep Amount
             ImGui.TableNextColumn();

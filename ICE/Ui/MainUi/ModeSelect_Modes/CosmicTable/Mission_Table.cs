@@ -31,13 +31,13 @@ public static class CosmicTables
         {
             return item switch
             {
-                ItemFilter.NoItems => "No Items",
-                ItemFilter.Enabled => "Enabled",
-                ItemFilter.Disabled => "Disabled",
+                ItemFilter.NoItems => "항목 없음",
+                ItemFilter.Enabled => "활성화됨",
+                ItemFilter.Disabled => "비활성화됨",
                 // ItemFilter.NotCompleted => "Not Completed",
                 // ItemFilter.Completed => "Completed",
                 // ItemFilter.Gold => "Gold",
-                _ => "Unknown",
+                _ => "알 수 없음",
             };
         }
 
@@ -146,26 +146,26 @@ public static class CosmicTables
         // TODO: Create default width's for all of these...
 
         private readonly EnabledColumn _enabledColumn;
-        private readonly NameColumn _nameColumn = new() { Label = "Name" };
+        private readonly NameColumn _nameColumn = new() { Label = "이름" };
         private readonly IdColumn _idColumn = new() { Label = "ID" };
-        private readonly JobColumn _jobColumn = new() { Label = "Job" };
-        private readonly MissionColumn _missionColumn = new() { Label = "Rank" };
-        private readonly CompletionColumn _completionColumn = new() { Label = "Status" };
-        private readonly ClassScoreColumn _classScoreColumn = new() { Label = "Class" };
-        private readonly CosmocreditColumn _cosmoColumn = new() { Label = "Cosmo" };
-        private readonly LunarCreditColumn _lunarColumn = new() { Label = "Lunar" };
-        private readonly DroneCreditColumn _droneColumn = new() { Label = "Dronebits" };
-        private readonly PlanetTokensColumn _planetTokenColumn = new() { Label = "Mount" };
+        private readonly JobColumn _jobColumn = new() { Label = "직업" };
+        private readonly MissionColumn _missionColumn = new() { Label = "랭크" };
+        private readonly CompletionColumn _completionColumn = new() { Label = "상태" };
+        private readonly ClassScoreColumn _classScoreColumn = new() { Label = "직업" };
+        private readonly CosmocreditColumn _cosmoColumn = new() { Label = "코스모" };
+        private readonly LunarCreditColumn _lunarColumn = new() { Label = "루나" };
+        private readonly DroneCreditColumn _droneColumn = new() { Label = "드론비트" };
+        private readonly PlanetTokensColumn _planetTokenColumn = new() { Label = "탈것" };
         private readonly SPMColumn _spmColumn = new() { Label = "SPM" };
-        private readonly TurninColumn _turninColumn = new() { Label = "Goal" };
-        private readonly PlanetColumn _planetColumn = new() { Label = "Moons" };
-        private readonly ProfileColumn _profileColumn = new() { Label = "Profile" };
-        private readonly NotesColumn _notesColumn = new() { Label = "Notes" };
+        private readonly TurninColumn _turninColumn = new() { Label = "목표" };
+        private readonly PlanetColumn _planetColumn = new() { Label = "위성" };
+        private readonly ProfileColumn _profileColumn = new() { Label = "프로필" };
+        private readonly NotesColumn _notesColumn = new() { Label = "메모" };
         private readonly AllRelicExpColum _allExpColumn = new() { Label = "Exp" };
 
         public Mission_Table(List<MissionInfo> itemList) : base("Item_Table_V2", itemList)
         {
-            _enabledColumn = new EnabledColumn(this) { Label = "Enabled" };
+            _enabledColumn = new EnabledColumn(this) { Label = "활성화됨" };
 
             List<Column<MissionInfo>> headers = [
                 _enabledColumn, _completionColumn, _idColumn, _planetColumn,
@@ -184,7 +184,7 @@ public static class CosmicTables
             foreach (var (tier, flag) in tierFlags)
             {
                 string tierName = tier switch { 1 => "I", 2 => "II", 3 => "III", 4 => "IV", 5 => "V", 6 => "VI", 7 => "VII", _ => "?" };
-                headers.Add(new RelicExpColumn(tier, flag) { Label = $"Exp {tierName}" });
+                headers.Add(new RelicExpColumn(tier, flag) { Label = $"경험치 {tierName}" });
             }
 
             headers.Add(_profileColumn, _notesColumn);
@@ -201,15 +201,15 @@ public static class CosmicTables
     }
     public class Completion_Table : Table<MissionInfo>, IDisposable
     {
-        private readonly EnabledColumn_NF _enabledColumn = new() { Label = "Enabled" };
-        private readonly NameColumn _nameColumn = new() { Label = "Name" };
+        private readonly EnabledColumn_NF _enabledColumn = new() { Label = "활성화됨" };
+        private readonly NameColumn _nameColumn = new() { Label = "이름" };
         private readonly IdColumn_NF _idColumn = new() { Label = "ID" };
-        private readonly JobColumn_NF _jobColumn = new() { Label = "Jobs" };
-        private readonly MissionColumn_NF _missionColumn = new() { Label = "Rank" };
-        private readonly CompletionColumn_NF _completionColumn = new() { Label = "Status" };
-        private readonly TurninColumn_NF _turninColumn = new() { Label = "Goal" };
-        private readonly ProfileColumn_NF _profileColumn = new() { Label = "Profile" };
-        private readonly NotesColumn_NF _notesColumn = new() { Label = "Notes" };
+        private readonly JobColumn_NF _jobColumn = new() { Label = "직업" };
+        private readonly MissionColumn_NF _missionColumn = new() { Label = "랭크" };
+        private readonly CompletionColumn_NF _completionColumn = new() { Label = "상태" };
+        private readonly TurninColumn_NF _turninColumn = new() { Label = "목표" };
+        private readonly ProfileColumn_NF _profileColumn = new() { Label = "프로필" };
+        private readonly NotesColumn_NF _notesColumn = new() { Label = "메모" };
 
         public Completion_Table(List<MissionInfo> itemList) : base("CompletionTable", itemList)
         {
@@ -244,7 +244,7 @@ public static class CosmicTables
             _table = table;
             Flags = ImGuiTableColumnFlags.NoHide | ImGuiTableColumnFlags.NoResize;
             SetFlags(ItemFilter.Enabled, ItemFilter.Disabled);
-            SetNames("Enabled", "Disabled");
+            SetNames("활성화됨", "비활성화됨");
         }
 
         public override int Compare(MissionInfo lhs, MissionInfo rhs)
@@ -315,8 +315,8 @@ public static class CosmicTables
                 if (ImGui.IsItemHovered())
                 {
                     ImGui.BeginTooltip();
-                    ImGui.Text("This mission is currently missing stuff to allow it to work. It might be planet locked, or could be just needs mapped out\n" +
-                        "I'll get to it when my world gets to it o/");
+                    ImGui.Text("이 미션은 작동하려면 누락된 항목이 있습니다. 행성 잠금 상태이거나 지도를 작성해야 할 수도 있습니다\n" +
+                        "내 월드가 해당 미션을 진행할 때 처리하겠습니다 o/");
                     ImGui.EndTooltip();
                 }
             }
@@ -329,7 +329,7 @@ public static class CosmicTables
                 if (ImGui.IsItemHovered())
                 {
                     ImGui.BeginTooltip();
-                    ImGui.Text("This mission doesn't have a fishing preset yet, this is your warning for this.");
+                    ImGui.Text("이 미션에는 아직 낚시 프리셋이 없습니다. 이것이 경고입니다.");
                     ImGui.EndTooltip();
                 }
             }
@@ -342,8 +342,8 @@ public static class CosmicTables
                     {
                         if (tooltip.Alive)
                         {
-                            ImGui.Text("HEY! YOU DON'T HAVE COLLECTABLES UNLOCKED. YOU CAN'T DO THESE MISSIONS");
-                            ImGui.Text("Go to Idyllshire and accept the quest \"Inscrutable Taste\"");
+                            ImGui.Text("주의! 수집품이 잠금 해제되지 않았습니다. 이 미션을 수행할 수 없습니다");
+                            ImGui.Text("아이딜셔로 이동하여 퀘스트 \"알 수 없는 맛\"을 수락하세요");
                         }
                     }
                 }
@@ -358,8 +358,8 @@ public static class CosmicTables
                     {
                         if (tooltip.Alive)
                         {
-                            ImGui.Text("HEY! YOU DON'T HAVE REDUCABLES UNLOCKED. YOU CAN'T DO THESE MISSIONS");
-                            ImGui.Text("Go to Mor Dhona and accept the quest \"No Longer a Collectable\"");
+                            ImGui.Text("정제 기능이 잠금 해제되지 않았습니다. 해당 미션을 수행할 수 없습니다.");
+                            ImGui.Text("모르도나로 이동하여 퀘스트 \"더 이상 수집품이 아니다\"를 수락하세요");
                         }
                     }
                 }
@@ -433,7 +433,7 @@ public static class CosmicTables
         public CompletionColumn()
         {
             SetFlags(ItemFilter.NotCompleted, ItemFilter.Completed, ItemFilter.Gold);
-            SetNames("Not Completed", "Completed", "Gold");
+            SetNames("미완료", "완료", "골드");
         }
         public override float Width => Math.Max(
             ImGui.CalcTextSize(Label + "xxx").X + ImGui.GetStyle().CellPadding.X * 2,
@@ -555,7 +555,7 @@ public static class CosmicTables
         {
             Flags = ImGuiTableColumnFlags.NoResize;
             SetFlags(ItemFilter.HasTokens, ItemFilter.NoTokens);
-            SetNames("Has Tokens", "No Tokens");
+            SetNames("토큰 보유", "토큰 없음");
         }
         public override float Width => Math.Max(
             ImGui.CalcTextSize(Label + "xxx").X + ImGui.GetStyle().CellPadding.X * 2,
@@ -748,7 +748,7 @@ public static class CosmicTables
         {
             Flags = ImGuiTableColumnFlags.NoResize;
             SetFlags(MissionFilter.RedAlert, MissionFilter.Sequence, MissionFilter.Weather, MissionFilter.Timed, MissionFilter.ARank, MissionFilter.BRank, MissionFilter.CRank, MissionFilter.DRank, MissionFilter.Master);
-            SetNames("Red Alert", "Sequence", "Weather", "Timed", "A Rank", "B Rank", "C Rank", "D Rank", "Master");
+            SetNames("적색 경보", "시퀀스", "날씨", "시간 제한", "A 등급", "B 등급", "C 등급", "D 등급", "마스터");
         }
         public override float Width => Math.Max(ImGui.CalcTextSize(Label + "XX").X + ImGui.GetStyle().CellPadding.X * 2, ImGui.GetFrameHeight() + ImGui.GetStyle().CellPadding.X * 2);
 
@@ -794,7 +794,7 @@ public static class CosmicTables
                         if (ImGui.IsItemHovered())
                         {
                             ImGui.BeginTooltip();
-                            ImGui.Text("Time Slot");
+                            ImGui.Text("시간대");
                             ImGui.Text($"{item.SheetInfo.StartTime:D2}:00 - {item.SheetInfo.EndTime:D2}:00");
                             ImGui.EndTooltip();
                         }
@@ -804,11 +804,11 @@ public static class CosmicTables
                         if (ImGui.IsItemHovered())
                         {
                             ImGui.BeginTooltip();
-                            ImGui.Text($"Sequence Missions");
+                            ImGui.Text($"시퀀스 미션");
                             if (item.SheetInfo.SequenceMissions_Previous.Count() > 0)
                             {
                                 ImGui.Separator();
-                                ImGui.Text($"Previous Missions");
+                                ImGui.Text($"이전 미션");
                                 foreach (var mission in item.SheetInfo.SequenceMissions_Previous)
                                 {
                                     ImGuiEx.IconWithText(FontAwesomeIcon.ListOl, $"[{mission}] {CosmicHelper.SheetMissionDict[mission].Name}");
@@ -817,7 +817,7 @@ public static class CosmicTables
                             if (item.SheetInfo.SequenceMissions_Next.Count() > 0)
                             {
                                 ImGui.Separator();
-                                ImGui.Text($"Next Missions");
+                                ImGui.Text($"다음 미션");
                                 foreach (var mission in item.SheetInfo.SequenceMissions_Next)
                                 {
                                     ImGuiEx.IconWithText(FontAwesomeIcon.ListOl, $"[{mission}] {CosmicHelper.SheetMissionDict[mission].Name}");
@@ -885,8 +885,8 @@ public static class CosmicTables
         {
             return state switch
             {
-                TurninState.SequenceGold => "Gold Sequence",
-                TurninState.Master_Score => "Master",
+                TurninState.SequenceGold => "골드 시퀀스",
+                TurninState.Master_Score => "마스터",
                 _ => state.ToString()
             };
         }
@@ -935,20 +935,20 @@ public static class CosmicTables
                 if (ImGui.IsItemHovered())
                 {
                     ImGui.BeginTooltip();
-                    ImGui.Text($"Click button to view external details");
+                    ImGui.Text($"버튼을 클릭하여 외부 세부 정보 보기");
                     ImGui.Separator();
-                    ImGui.Text($"[Average] Rewards per minute");
+                    ImGui.Text($"[평균] 분당 보상");
                     if (C.MissionConfig.TryGetValue(item.Id, out var config))
                     {
-                        ImGui.Text($"Total Completions: {config.TotalCompletions:N0}/{config.TotalAttempts:N0}");
+                        ImGui.Text($"총 완료: {config.TotalCompletions:N0}/{config.TotalAttempts:N0}");
                     }
                     if (ImGui.BeginTable($"Score Info Table_{item.SheetInfo.MissionId}", 5, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.RowBg | ImGuiTableFlags.Borders))
                     {
-                        ImGui.TableSetupColumn("Kind");
-                        ImGui.TableSetupColumn("Score");
-                        ImGui.TableSetupColumn("Credits");
-                        ImGui.TableSetupColumn("Planetary");
-                        ImGui.TableSetupColumn("Tokens");
+                        ImGui.TableSetupColumn("종류");
+                        ImGui.TableSetupColumn("점수");
+                        ImGui.TableSetupColumn("크레딧");
+                        ImGui.TableSetupColumn("행성");
+                        ImGui.TableSetupColumn("토큰");
 
                         ImGui.TableHeadersRow();
 
@@ -995,7 +995,7 @@ public static class CosmicTables
         {
             Flags = ImGuiTableColumnFlags.NoResize;
             SetFlags(ItemFilter.TurninGold, ItemFilter.TurninSilver, ItemFilter.TurninBronze);
-            SetNames("Gold", "Silver", "Bronze");
+            SetNames("골드", "실버", "브론즈");
         }
         public override float Width
         {
@@ -1029,14 +1029,14 @@ public static class CosmicTables
             if (item.SheetInfo.Attributes.HasFlag(MissionAttributes.Score_TimeRemaining) || item.SheetInfo.IsCritical)
             {
 
-                ImGuiUtil.Center("Auto");
+                ImGuiUtil.Center("자동");
             }
             else if (item.SheetInfo.IsMaster)
             {
                 string masterPopup = "Master Settings: Popup";
 
                 ImGui.PushID($"Mission_{item.Id}");
-                if (ImGui.Button("Master Settings"))
+                if (ImGui.Button("마스터 설정"))
                 {
                     ImGui.OpenPopup(masterPopup);
                 }
@@ -1053,31 +1053,31 @@ public static class CosmicTables
                         var itemTurnin = selectedMode == TurninState.Master_Items;
 
 
-                        if (ImGui.RadioButton("Timed Turnin##TurninGoalRadio", timeExpired))
+                        if (ImGui.RadioButton("시간 제한 제출##TurninGoalRadio", timeExpired))
                         {
                             configInfo.TurninGoal = TurninState.TimeExpired;
                             C.SaveDebounced();
                         }
                         if (ImGui.IsItemHovered())
                         {
-                            ImGui.SetTooltip("Will turnin once the timer runs out\n" +
-                                "Currently there isn't a way to stop artisan from crafting, it's been requested\n" +
-                                "Please give it time");
+                            ImGui.SetTooltip("타이머가 끝나면 제출됩니다\n" +
+                                "현재 장인으로부터 제작을 중단할 방법이 없습니다. 요청이 접수되었습니다\n" +
+                                "조금만 기다려 주세요");
                         }
 
                         ImGui.Separator();
-                        if (ImGui.RadioButton("Score Goal##ScoreGoalRadio", scoreMode))
+                        if (ImGui.RadioButton("점수 목표##ScoreGoalRadio", scoreMode))
                         {
                             configInfo.TurninGoal = TurninState.Master_Score;
                             C.SaveDebounced();
                         }
                         if (ImGui.IsItemHovered())
                         {
-                            ImGui.SetTooltip("Will turnin when 1 of the 2 things are met:\n" +
-                                "1: Score that you personally have set has been met\n" +
-                                "2: Timer has ran out\n" +
-                                "You can set your score with this mode yourself, due to not knowing the scoring break points\n" +
-                                "Yet");
+                            ImGui.SetTooltip("다음 중 1가지 조건을 충족하면 제출합니다:\n" +
+                                "1: 개인이 설정한 점수 목표 달성\n" +
+                                "2: 타이머 시간 초과\n" +
+                                "점수 기준을 알 수 없으므로 이 모드에서 직접 점수를 설정할 수 있습니다\n" +
+                                "아직 없음");
                         }
                         ImGui.SameLine();
                         var masterScore = configInfo.Master_Score;
@@ -1091,16 +1091,16 @@ public static class CosmicTables
                         if (item.SheetInfo.Jobs.ContainsAny(CosmicHelper.CrafterJobList))
                         {
                             ImGui.Separator();
-                            if (ImGui.RadioButton("After X Crafts", itemTurnin))
+                            if (ImGui.RadioButton("X회 제작 후", itemTurnin))
                             {
                                 configInfo.TurninGoal = TurninState.Master_Items;
                                 C.SaveDebounced();
                             }
                             if (ImGui.IsItemHovered())
                             {
-                                ImGui.SetTooltip("Will turn in after X amount of crafts have been completed\n" +
-                                    "Good if you're goal is to just craft a certain amount and not worry bout score\n" +
-                                    "DO NOT. SET THIS TO SOME REDICULOUS AMOUNT AND ASK WHY IT DOESN'T WORK");
+                                ImGui.SetTooltip("제작 X회 완료 후 회수합니다\n" +
+                                    "특정 양만 제작하고 점수에 신경 쓰지 않으려는 분들에게 좋습니다\n" +
+                                    "이 값을 터무니없는 수치로 설정하지 마세요. 작동하지 않는 이유를 묻지 마십시오.");
                             }
                             ImGui.SameLine();
                             var itemCount = configInfo.Master_Items;
@@ -1113,16 +1113,16 @@ public static class CosmicTables
                         }
 
                         ImGui.Separator();
-                        if (ImGui.RadioButton("Quick Turnin##QuickTurninRadio", quickTurnin))
+                        if (ImGui.RadioButton("빠른 제출##QuickTurninRadio", quickTurnin))
                         {
                             configInfo.TurninGoal = TurninState.Gold;
                             C.SaveDebounced();
                         }
                         if (ImGui.IsItemHovered())
                         {
-                            ImGui.SetTooltip("Will turnin the mission as soon as it can\n" +
-                                "Very useful for quick score farming, mount tokens.\n" +
-                                "For BTN/MIN, this will gather the non-collectable item");
+                            ImGui.SetTooltip("가능한 한 빨리 미션을 제출합니다\n" +
+                                "빠른 점수 획득, 탈것 토큰에 매우 유용합니다.\n" +
+                                "BTN/MIN의 경우, 수집 불가능한 아이템을 수집합니다");
                         }
                     }
 
@@ -1319,7 +1319,7 @@ public static class CosmicTables
                 var job = item.SheetInfo.Jobs.Where(x => CosmicHelper.CrafterJobList.Contains(x)).First();
                 var icon = CosmicHelper.ClassInfoDict[job].JobIcon;
 
-                if (ImGui_Ice.ImageButtonWithText(icon.GetWrapOrEmpty(), "Crafter Recipies", $"{item.Id}_{item.SheetInfo.Name}_Craft", jobIconSize))
+                if (ImGui_Ice.ImageButtonWithText(icon.GetWrapOrEmpty(), "제작 레시피", $"{item.Id}_{item.SheetInfo.Name}_Craft", jobIconSize))
                 {
                     ImGui.OpenPopup("Craft Settings: Recipies");
                 }
@@ -1328,7 +1328,7 @@ public static class CosmicTables
                 {
                     ImGui.TextDisabled($"{item.Id}");
                     ImGui.SameLine();
-                    ImGui.Text($"Mission: {sheetInfo.Name}");
+                    ImGui.Text($"미션: {sheetInfo.Name}");
 
                     CrafterManagement(sheetInfo, item.Id);
 
@@ -1356,18 +1356,18 @@ public static class CosmicTables
                             profileName = profileSetting.Name;
                         }
 
-                        if (ImGui_Ice.ImageButtonWithText(icon.GetWrapOrEmpty(), "Gather Profile", $"{item.Id}_{item.SheetInfo.Name}_BTN/MIN", jobIconSize, 0.5f, 2))
+                        if (ImGui_Ice.ImageButtonWithText(icon.GetWrapOrEmpty(), "채집 프로필", $"{item.Id}_{item.SheetInfo.Name}_BTN/MIN", jobIconSize, 0.5f, 2))
                         {
                             ImGui.OpenPopup($"Select Gather Profile");
                         }
                         if (ImGui.IsItemHovered())
                         {
-                            ImGui.SetTooltip("Select gathering profile");
+                            ImGui.SetTooltip("채집 프로필 선택");
                         }
                         if (ImGui.BeginPopup($"Select Gather Profile"))
                         {
-                            ImGui.Text($"Mission: [{item.Id}] {item.SheetInfo.Name}");
-                            ImGui.Text($"Currently Selected: {profileName}");
+                            ImGui.Text($"미션: [{item.Id}] {item.SheetInfo.Name}");
+                            ImGui.Text($"현재 선택됨: {profileName}");
                             ImGui.Separator();
 
                             foreach (var profile in C.GatherProfiles)
@@ -1389,7 +1389,7 @@ public static class CosmicTables
                 }
                 else
                 {
-                    ImGui_Ice.ImageButtonWithText(icon.GetWrapOrEmpty(), "Collectable / Auto", $"{item.Id}_{item.SheetInfo.Name}", jobIconSize);
+                    ImGui_Ice.ImageButtonWithText(icon.GetWrapOrEmpty(), "수집품 / 자동", $"{item.Id}_{item.SheetInfo.Name}", jobIconSize);
                 }
             }
             else if (fishProfile)
@@ -1399,42 +1399,42 @@ public static class CosmicTables
                     var job = item.SheetInfo.Jobs.Where(x => CosmicHelper.GatheringJobList.Contains(x)).First();
                     var icon = CosmicHelper.ClassInfoDict[job].JobIcon;
 
-                    if (ImGui_Ice.ImageButtonWithText(icon.GetWrapOrEmpty(), "Fishing Profile", $"{item.Id}_{item.SheetInfo.Name}_FSH", jobIconSize))
+                    if (ImGui_Ice.ImageButtonWithText(icon.GetWrapOrEmpty(), "낚시 프로필", $"{item.Id}_{item.SheetInfo.Name}_FSH", jobIconSize))
                     {
                         ImGui.OpenPopup("Select Fishing Profile");
                     }
                     if (ImGui.BeginPopup("Select Fishing Profile"))
                     {
-                        ImGui.Text($"Fishing profile: {sheetInfo.Name}");
+                        ImGui.Text($"낚시 프로필: {sheetInfo.Name}");
                         ImGui.Separator();
                         bool builtInPreset = config.Use_BuildinPreset;
-                        if (ImGui.Checkbox("Use Built In Preset", ref builtInPreset))
+                        if (ImGui.Checkbox("내장 프리셋 사용", ref builtInPreset))
                         {
                             config.Use_BuildinPreset = builtInPreset;
                             C.Save();
                         }
-                        ImGuiEx.HelpMarker("Having this enabled means it will use the default preset that is included with the plugin for autohook. \n" +
-                                           "If you would like to use one that you already have in autohook, you can un-checkmark this and type the name of it below");
+                        ImGuiEx.HelpMarker("이 옵션을 활성화하면 플러그인에 포함된 기본 프리셋을 자동후크에 사용합니다. \n" +
+                                           "자동후크에 이미 있는 프리셋을 사용하려면 이 옵션을 해제하고 아래에 이름을 입력하세요");
                         using (ImRaii.Disabled(builtInPreset))
                         {
                             string presetName = config.AutoHookPresetName;
                             ImGui.SetNextItemWidth(200);
-                            if (ImGui.InputText("Preset Name", ref presetName))
+                            if (ImGui.InputText("프리셋 이름", ref presetName))
                             {
                                 config.AutoHookPresetName = presetName;
                                 C.SaveDebounced();
                             }
-                            if (ImGui.Button("Try and apply above profile"))
+                            if (ImGui.Button("위 프로필 적용 시도"))
                             {
                                 P.AutoHook.SetPreset(presetName);
                             }
                             if (ImGui.IsItemHovered())
                             {
-                                ImGui.SetTooltip("Allows testing to make sure that you have the preset name\n" +
-                                    "typed in correctly. This is *case* specific so");
+                                ImGui.SetTooltip("프리셋 이름이\n" +
+                                    "정확히 입력되었는지 테스트할 수 있습니다. 대소문자를 구분하므로");
                             }
                             ImGui.SameLine();
-                            if (ImGui.Button("Clear Profile"))
+                            if (ImGui.Button("프로필 초기화"))
                             {
                                 config.AutoHookPresetName = string.Empty;
                                 C.SaveDebounced();
@@ -1453,7 +1453,7 @@ public static class CosmicTables
         {
             Flags = ImGuiTableColumnFlags.NoResize;
             SetFlags(ItemFilter.BestSPM, ItemFilter.Sequence, ItemFilter.Unlock, ItemFilter.NoNotes);
-            SetNames("Best Score Per Minute", "Sequence", "Needs Unlocked", "No Notes");
+            SetNames("분당 최고 점수", "시퀀스", "해제 필요", "메모 없음");
         }
         public override float Width => Math.Max(
             ImGui.CalcTextSize(Label + "xxx").X + ImGui.GetStyle().CellPadding.X * 2,
@@ -1472,7 +1472,7 @@ public static class CosmicTables
                 if (ImGui.IsItemHovered())
                 {
                     ImGui.BeginTooltip();
-                    ImGui.Text($"Average SPM: {sheetInfo.BestSPM.SPM:N2}");
+                    ImGui.Text($"평균 SPM: {sheetInfo.BestSPM.SPM:N2}");
                     ImGui.Text($"{sheetInfo.BestSPM.NoteInfo}");
                     ImGui.EndTooltip();
                 }
@@ -1488,7 +1488,7 @@ public static class CosmicTables
                     ImGui.BeginTooltip();
                     if (sheetInfo.SequenceMissions_Next.Count() > 0)
                     {
-                        ImGui.Text("Next Sequence:");
+                        ImGui.Text("다음 시퀀스:");
                         foreach (var mission in sheetInfo.SequenceMissions_Next)
                         {
                             var seqInfo = CosmicHelper.SheetMissionDict[mission];
@@ -1497,7 +1497,7 @@ public static class CosmicTables
                     }
                     if (sheetInfo.SequenceMissions_Previous.Count() > 0)
                     {
-                        ImGui.Text("Previous Sequence:");
+                        ImGui.Text("이전 시퀀스:");
                         foreach (var mission in sheetInfo.SequenceMissions_Previous)
                         {
                             var seqInfo = CosmicHelper.SheetMissionDict[mission];
@@ -1525,7 +1525,7 @@ public static class CosmicTables
                 if (ImGui.IsItemHovered())
                 {
                     ImGui.BeginTooltip();
-                    ImGui.Text("The following missions are required to have gold before you can do this one");
+                    ImGui.Text("이 미션을 수행하려면 다음 미션에서 골드 등급을 획득해야 합니다");
                     foreach (var mission in sheetInfo.MissionUnlock)
                     {
                         ImGui_Ice.CompletionStatusIcon(CosmicHelper.SheetMissionDict[mission]);
@@ -1631,7 +1631,7 @@ public static class CosmicTables
         public override int Compare(MissionInfo lhs, MissionInfo rhs) => lhs.SheetInfo.Jobs.First().CompareTo(rhs.SheetInfo.Jobs.First());
         public override float Width =>
             Math.Max(
-                ImGui.CalcTextSize("Jobs").X + ImGui.GetStyle().CellPadding.X * 2 + 20f,
+                ImGui.CalcTextSize("직업").X + ImGui.GetStyle().CellPadding.X * 2 + 20f,
                 ImGui.GetFrameHeight()
             );
 
@@ -1673,7 +1673,7 @@ public static class CosmicTables
             // 5 = Ex, 4 = A, 3 = B, 2 = C, 1 = D
             return (int)info.Rank;
         }
-        public override float Width => ImGui.CalcTextSize("Type").X + ImGui.GetStyle().CellPadding.X * 2 + 10f;
+        public override float Width => ImGui.CalcTextSize("유형").X + ImGui.GetStyle().CellPadding.X * 2 + 10f;
 
         public override int Compare(MissionInfo lhs, MissionInfo rhs) =>
             GetMissionPriority(lhs.SheetInfo).CompareTo(GetMissionPriority(rhs.SheetInfo));
@@ -1706,7 +1706,7 @@ public static class CosmicTables
                         if (ImGui.IsItemHovered())
                         {
                             ImGui.BeginTooltip();
-                            ImGui.Text("Time Slot");
+                            ImGui.Text("시간대");
                             ImGui.Text($"{item.SheetInfo.StartTime:D2}:00 - {item.SheetInfo.EndTime:D2}:00");
                             ImGui.EndTooltip();
                         }
@@ -1716,11 +1716,11 @@ public static class CosmicTables
                         if (ImGui.IsItemHovered())
                         {
                             ImGui.BeginTooltip();
-                            ImGui.Text($"Sequence Missions");
+                            ImGui.Text($"시퀀스 미션");
                             if (item.SheetInfo.SequenceMissions_Previous.Count() > 0)
                             {
                                 ImGui.Separator();
-                                ImGui.Text($"Previous Missions");
+                                ImGui.Text($"이전 미션");
                                 foreach (var mission in item.SheetInfo.SequenceMissions_Previous)
                                 {
                                     ImGuiEx.IconWithText(FontAwesomeIcon.ListOl, $"[{mission}] {CosmicHelper.SheetMissionDict[mission].Name}");
@@ -1729,7 +1729,7 @@ public static class CosmicTables
                             if (item.SheetInfo.SequenceMissions_Next.Count() > 0)
                             {
                                 ImGui.Separator();
-                                ImGui.Text($"Next Missions");
+                                ImGui.Text($"다음 미션");
                                 foreach (var mission in item.SheetInfo.SequenceMissions_Next)
                                 {
                                     ImGuiEx.IconWithText(FontAwesomeIcon.ListOl, $"[{mission}] {CosmicHelper.SheetMissionDict[mission].Name}");
@@ -1783,7 +1783,7 @@ public static class CosmicTables
         }
         public override float Width =>
             Math.Max(
-                ImGui.CalcTextSize("Completed").X + ImGui.GetStyle().CellPadding.X * 2 + 20f,
+                ImGui.CalcTextSize("완료").X + ImGui.GetStyle().CellPadding.X * 2 + 20f,
                 ImGui.GetFrameHeight()
             );
         public override int Compare(MissionInfo lhs, MissionInfo rhs) => lhs.SheetInfo.CompletionStatus.CompareTo(rhs.SheetInfo.CompletionStatus);
@@ -1856,14 +1856,14 @@ public static class CosmicTables
             if (item.SheetInfo.Attributes.HasFlag(MissionAttributes.Score_TimeRemaining) || item.SheetInfo.IsCritical)
             {
 
-                ImGuiUtil.Center("Auto");
+                ImGuiUtil.Center("자동");
             }
             else if (item.SheetInfo.IsMaster)
             {
                 string masterPopup = "Master Settings: Popup";
 
                 ImGui.PushID($"Mission_{item.Id}");
-                if (ImGui.Button("Master Settings"))
+                if (ImGui.Button("마스터 설정"))
                 {
                     ImGui.OpenPopup(masterPopup);
                 }
@@ -1880,31 +1880,31 @@ public static class CosmicTables
                         var itemTurnin = selectedMode == TurninState.Master_Items;
 
 
-                        if (ImGui.RadioButton("Timed Turnin##TurninGoalRadio", timeExpired))
+                        if (ImGui.RadioButton("시간 제한 제출##TurninGoalRadio", timeExpired))
                         {
                             configInfo.TurninGoal = TurninState.TimeExpired;
                             C.SaveDebounced();
                         }
                         if (ImGui.IsItemHovered())
                         {
-                            ImGui.SetTooltip("Will turnin once the timer runs out\n" +
-                                "Currently there isn't a way to stop artisan from crafting, it's been requested\n" +
-                                "Please give it time");
+                            ImGui.SetTooltip("타이머가 끝나면 제출됩니다\n" +
+                                "현재 장인으로부터 제작을 중단할 방법이 없습니다. 요청이 접수되었습니다\n" +
+                                "조금만 기다려 주세요");
                         }
 
                         ImGui.Separator();
-                        if (ImGui.RadioButton("Score Goal##ScoreGoalRadio", scoreMode))
+                        if (ImGui.RadioButton("점수 목표##ScoreGoalRadio", scoreMode))
                         {
                             configInfo.TurninGoal = TurninState.Master_Score;
                             C.SaveDebounced();
                         }
                         if (ImGui.IsItemHovered())
                         {
-                            ImGui.SetTooltip("Will turnin when 1 of the 2 things are met:\n" +
-                                "1: Score that you personally have set has been met\n" +
-                                "2: Timer has ran out\n" +
-                                "You can set your score with this mode yourself, due to not knowing the scoring break points\n" +
-                                "Yet");
+                            ImGui.SetTooltip("다음 중 1가지 조건을 충족하면 제출합니다:\n" +
+                                "1: 개인이 설정한 점수 목표 달성\n" +
+                                "2: 타이머 시간 초과\n" +
+                                "점수 기준을 알 수 없으므로 이 모드에서 직접 점수를 설정할 수 있습니다\n" +
+                                "아직 없음");
                         }
                         ImGui.SameLine();
                         var masterScore = configInfo.Master_Score;
@@ -1918,16 +1918,16 @@ public static class CosmicTables
                         if (item.SheetInfo.Jobs.ContainsAny(CosmicHelper.CrafterJobList))
                         {
                             ImGui.Separator();
-                            if (ImGui.RadioButton("After X Crafts", itemTurnin))
+                            if (ImGui.RadioButton("X회 제작 후", itemTurnin))
                             {
                                 configInfo.TurninGoal = TurninState.Master_Items;
                                 C.SaveDebounced();
                             }
                             if (ImGui.IsItemHovered())
                             {
-                                ImGui.SetTooltip("Will turn in after X amount of crafts have been completed\n" +
-                                    "Good if you're goal is to just craft a certain amount and not worry bout score\n" +
-                                    "DO NOT. SET THIS TO SOME REDICULOUS AMOUNT AND ASK WHY IT DOESN'T WORK");
+                                ImGui.SetTooltip("제작 X회 완료 후 회수합니다\n" +
+                                    "특정 양만 제작하고 점수에 신경 쓰지 않으려는 분들에게 좋습니다\n" +
+                                    "이 값을 터무니없는 수치로 설정하지 마세요. 작동하지 않는 이유를 묻지 마십시오.");
                             }
                             ImGui.SameLine();
                             var itemCount = configInfo.Master_Items;
@@ -1940,16 +1940,16 @@ public static class CosmicTables
                         }
 
                         ImGui.Separator();
-                        if (ImGui.RadioButton("Quick Turnin##QuickTurninRadio", quickTurnin))
+                        if (ImGui.RadioButton("빠른 제출##QuickTurninRadio", quickTurnin))
                         {
                             configInfo.TurninGoal = TurninState.Gold;
                             C.SaveDebounced();
                         }
                         if (ImGui.IsItemHovered())
                         {
-                            ImGui.SetTooltip("Will turnin the mission as soon as it can\n" +
-                                "Very useful for quick score farming, mount tokens.\n" +
-                                "For BTN/MIN, this will gather the non-collectable item");
+                            ImGui.SetTooltip("가능한 한 빨리 미션을 제출합니다\n" +
+                                "빠른 점수 획득, 탈것 토큰에 매우 유용합니다.\n" +
+                                "BTN/MIN의 경우, 수집 불가능한 아이템을 수집합니다");
                         }
                     }
 
@@ -2035,7 +2035,7 @@ public static class CosmicTables
                 var job = item.SheetInfo.Jobs.Where(x => CosmicHelper.CrafterJobList.Contains(x)).First();
                 var icon = CosmicHelper.ClassInfoDict[job].JobIcon;
 
-                if (ImGui_Ice.ImageButtonWithText(icon.GetWrapOrEmpty(), "Crafter Recipies", $"{item.Id}_{item.SheetInfo.Name}", jobIconSize))
+                if (ImGui_Ice.ImageButtonWithText(icon.GetWrapOrEmpty(), "제작 레시피", $"{item.Id}_{item.SheetInfo.Name}", jobIconSize))
                 {
                     ImGui.OpenPopup("Craft Settings: Recipies");
                 }
@@ -2044,7 +2044,7 @@ public static class CosmicTables
                 {
                     ImGui.TextDisabled($"{item.Id}");
                     ImGui.SameLine();
-                    ImGui.Text($"Mission: {sheetInfo.Name}");
+                    ImGui.Text($"미션: {sheetInfo.Name}");
 
                     CrafterManagement(sheetInfo, item.Id);
 
@@ -2072,18 +2072,18 @@ public static class CosmicTables
                             profileName = profileSetting.Name;
                         }
 
-                        if (ImGui_Ice.ImageButtonWithText(icon.GetWrapOrEmpty(), "Gather Profile", $"{item.Id}_{item.SheetInfo.Name}", jobIconSize, 0.5f, 2))
+                        if (ImGui_Ice.ImageButtonWithText(icon.GetWrapOrEmpty(), "채집 프로필", $"{item.Id}_{item.SheetInfo.Name}", jobIconSize, 0.5f, 2))
                         {
                             ImGui.OpenPopup($"Select Gather Profile");
                         }
                         if (ImGui.IsItemHovered())
                         {
-                            ImGui.SetTooltip("Select gathering profile");
+                            ImGui.SetTooltip("채집 프로필 선택");
                         }
                         if (ImGui.BeginPopup($"Select Gather Profile"))
                         {
-                            ImGui.Text($"Mission: [{item.Id}] {item.SheetInfo.Name}");
-                            ImGui.Text($"Currently Selected: {profileName}");
+                            ImGui.Text($"미션: [{item.Id}] {item.SheetInfo.Name}");
+                            ImGui.Text($"현재 선택됨: {profileName}");
                             ImGui.Separator();
 
                             foreach (var profile in C.GatherProfiles)
@@ -2105,7 +2105,7 @@ public static class CosmicTables
                 }
                 else
                 {
-                    ImGui_Ice.ImageButtonWithText(icon.GetWrapOrEmpty(), "Collectable / Auto", $"{item.Id}_{item.SheetInfo.Name}", jobIconSize);
+                    ImGui_Ice.ImageButtonWithText(icon.GetWrapOrEmpty(), "수집품 / 자동", $"{item.Id}_{item.SheetInfo.Name}", jobIconSize);
                 }
             }
             else if (fishProfile)
@@ -2115,42 +2115,42 @@ public static class CosmicTables
                     var job = item.SheetInfo.Jobs.Where(x => CosmicHelper.GatheringJobList.Contains(x)).First();
                     var icon = CosmicHelper.ClassInfoDict[job].JobIcon;
 
-                    if (ImGui_Ice.ImageButtonWithText(icon.GetWrapOrEmpty(), "Fishing Profile", $"{item.Id}_{item.SheetInfo.Name}", jobIconSize))
+                    if (ImGui_Ice.ImageButtonWithText(icon.GetWrapOrEmpty(), "낚시 프로필", $"{item.Id}_{item.SheetInfo.Name}", jobIconSize))
                     {
                         ImGui.OpenPopup("Select Fishing Profile");
                     }
                     if (ImGui.BeginPopup("Select Fishing Profile"))
                     {
-                        ImGui.Text($"Fishing profile: {sheetInfo.Name}");
+                        ImGui.Text($"낚시 프로필: {sheetInfo.Name}");
                         ImGui.Separator();
                         bool builtInPreset = config.Use_BuildinPreset;
-                        if (ImGui.Checkbox("Use Built In Preset", ref builtInPreset))
+                        if (ImGui.Checkbox("내장 프리셋 사용", ref builtInPreset))
                         {
                             config.Use_BuildinPreset = builtInPreset;
                             C.Save();
                         }
-                        ImGuiEx.HelpMarker("Having this enabled means it will use the default preset that is included with the plugin for autohook. \n" +
-                                           "If you would like to use one that you already have in autohook, you can un-checkmark this and type the name of it below");
+                        ImGuiEx.HelpMarker("이 옵션을 활성화하면 플러그인에 포함된 기본 프리셋을 자동후크에 사용합니다. \n" +
+                                           "자동후크에 이미 있는 프리셋을 사용하려면 이 옵션을 해제하고 아래에 이름을 입력하세요");
                         using (ImRaii.Disabled(builtInPreset))
                         {
                             string presetName = config.AutoHookPresetName;
                             ImGui.SetNextItemWidth(200);
-                            if (ImGui.InputText("Preset Name", ref presetName))
+                            if (ImGui.InputText("프리셋 이름", ref presetName))
                             {
                                 config.AutoHookPresetName = presetName;
                                 C.SaveDebounced();
                             }
-                            if (ImGui.Button("Try and apply above profile"))
+                            if (ImGui.Button("위 프로필 적용 시도"))
                             {
                                 P.AutoHook.SetPreset(presetName);
                             }
                             if (ImGui.IsItemHovered())
                             {
-                                ImGui.SetTooltip("Allows testing to make sure that you have the preset name\n" +
-                                    "typed in correctly. This is *case* specific so");
+                                ImGui.SetTooltip("프리셋 이름이\n" +
+                                    "정확히 입력되었는지 테스트할 수 있습니다. 대소문자를 구분하므로");
                             }
                             ImGui.SameLine();
-                            if (ImGui.Button("Clear Profile"))
+                            if (ImGui.Button("프로필 초기화"))
                             {
                                 config.AutoHookPresetName = string.Empty;
                                 C.SaveDebounced();
@@ -2186,7 +2186,7 @@ public static class CosmicTables
                 if (ImGui.IsItemHovered())
                 {
                     ImGui.BeginTooltip();
-                    ImGui.Text($"Average SPM: {sheetInfo.BestSPM.SPM:N2}");
+                    ImGui.Text($"평균 SPM: {sheetInfo.BestSPM.SPM:N2}");
                     ImGui.Text($"{sheetInfo.BestSPM.NoteInfo}");
                     ImGui.EndTooltip();
                 }
@@ -2202,7 +2202,7 @@ public static class CosmicTables
                     ImGui.BeginTooltip();
                     if (sheetInfo.SequenceMissions_Next.Count() > 0)
                     {
-                        ImGui.Text("Next Sequence:");
+                        ImGui.Text("다음 시퀀스:");
                         foreach (var mission in sheetInfo.SequenceMissions_Next)
                         {
                             var seqInfo = CosmicHelper.SheetMissionDict[mission];
@@ -2211,7 +2211,7 @@ public static class CosmicTables
                     }
                     if (sheetInfo.SequenceMissions_Previous.Count() > 0)
                     {
-                        ImGui.Text("Previous Sequence:");
+                        ImGui.Text("이전 시퀀스:");
                         foreach (var mission in sheetInfo.SequenceMissions_Previous)
                         {
                             var seqInfo = CosmicHelper.SheetMissionDict[mission];
@@ -2239,7 +2239,7 @@ public static class CosmicTables
                 if (ImGui.IsItemHovered())
                 {
                     ImGui.BeginTooltip();
-                    ImGui.Text("The following missions are required to have gold before you can do this one");
+                    ImGui.Text("이 미션을 수행하려면 다음 미션에서 골드 등급을 획득해야 합니다");
                     foreach (var mission in sheetInfo.MissionUnlock)
                     {
                         ImGui_Ice.CompletionStatusIcon(CosmicHelper.SheetMissionDict[mission]);
