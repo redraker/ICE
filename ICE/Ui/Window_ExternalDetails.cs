@@ -45,7 +45,7 @@ namespace ICE.Ui
             "레터스 인",
 
             "한쪽 눈만 있는 공룡을 뭐라고 부를까요?" +
-            "\"도유씽크히즈미아\"",
+            "원아이 사우루스!",
 
             "그러니까... 새우가 이 밥을 볶았다는 건가요?",
 
@@ -91,7 +91,7 @@ namespace ICE.Ui
         {
             if (CosmicHelper.SheetMissionDict.TryGetValue(SelectedMission, out var sheetInfo))
             {
-                ImGui.Text($"미션:");
+                ImGui.Text($"임무:");
                 ImGui.SameLine(0, 5);
                 ImGui.TextDisabled($"[{SelectedMission}]");
                 ImGui.SameLine(0, 5);
@@ -191,7 +191,7 @@ namespace ICE.Ui
                 {
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
-                    ImGui.Text($"미션 경험치");
+                    ImGui.Text($"임무 경험치");
 
                     ImGui.TableNextColumn();
                     for (int i = 0; i < exps.Count; i++)
@@ -319,7 +319,7 @@ namespace ICE.Ui
                 {
                     ImGui.TableNextRow();
                     ImGui.TableSetColumnIndex(0);
-                    ImGui.Text("미션 스킬");
+                    ImGui.Text("임무 스킬");
 
                     ImGui.TableNextColumn();
                     ImGui_Ice.ImageButtonWithText(mission.TemporaryAction.Icon.GetWrapOrEmpty(), $"{mission.TemporaryAction.Name}", "tempAction", size);
@@ -389,7 +389,7 @@ namespace ICE.Ui
                         ImGui.BeginTooltip();
                         if (mission.SequenceMissions_Next.Count() > 0)
                         {
-                            ImGui.Text("다음 시퀀스:");
+                            ImGui.Text("다음 연속:");
                             foreach (var missionSeq in mission.SequenceMissions_Next)
                             {
                                 var seqInfo = CosmicHelper.SheetMissionDict[missionSeq];
@@ -398,7 +398,7 @@ namespace ICE.Ui
                         }
                         if (mission.SequenceMissions_Previous.Count() > 0)
                         {
-                            ImGui.Text("이전 시퀀스:");
+                            ImGui.Text("이전 연속:");
                             foreach (var missionSeq in mission.SequenceMissions_Previous)
                             {
                                 var seqInfo = CosmicHelper.SheetMissionDict[missionSeq];
@@ -425,7 +425,7 @@ namespace ICE.Ui
                     if (ImGui.IsItemHovered())
                     {
                         ImGui.BeginTooltip();
-                        ImGui.Text("이 미션을 수행하려면 다음 미션에서 골드 등급을 획득해야 합니다");
+                        ImGui.Text("이 임무를 수행하려면 다음 임무에서 골드 등급을 달성해야 합니다");
                         foreach (var missionUnlock in mission.MissionUnlock)
                         {
                             ImGui_Ice.CompletionStatusIcon(CosmicHelper.SheetMissionDict[missionUnlock]);
@@ -440,7 +440,7 @@ namespace ICE.Ui
                     ImGuiEx.IconButton(FontAwesomeIcon.Leaf);
                     if (ImGui.IsItemHovered())
                     {
-                        ImGui.SetTooltip("레벨업 모드 미션");
+                        ImGui.SetTooltip("레벨업 모드 임무");
                     }
                 }
 
@@ -490,7 +490,7 @@ namespace ICE.Ui
                 }
             }
 
-            ImGui.Text("미션 속성");
+            ImGui.Text("임무 속성");
             if (mission.Attributes == MissionAttributes.None)
             {
                 ImGui.Text("없음");
@@ -560,7 +560,7 @@ namespace ICE.Ui
                 {
                     ImGui.BeginTooltip();
                     ImGui.Text("다음 사항을 가정합니다:");
-                    ImGui.Text("1: 항상 원하는 미션을 받을 수 있는 완벽한 운");
+                    ImGui.Text("1: 항상 원하는 임무를 받을 수 있는 완벽한 운");
                     ImGui.Text("2: 매번 기준 시간을 충족");
                     ImGui.Text("이것은 평균 기록에 기반합니다.\n" +
                                "따라서 타이밍을 익히기 위해 몇 번 실행해 보세요");
@@ -640,14 +640,14 @@ namespace ICE.Ui
                 MissionAttributes.ExpertCraft => "전문 제작",
                 MissionAttributes.Score_TimeRemaining => "시간 제한 점수",
                 MissionAttributes.Score_Chain => "연쇄 채집 점수",
-                MissionAttributes.Score_Boon => "채집 보너스 점수",
+                MissionAttributes.Score_Boon => "채집가 보너스 점수",
                 MissionAttributes.Score_LargestSize => "최대 물고기 점수",
                 MissionAttributes.Score_Variety => "필요 물고기 종류",
-                MissionAttributes.Score_MinimumScore => "필요 미션 점수",
-                MissionAttributes.Critical => "중요 미션",
+                MissionAttributes.Score_MinimumScore => "필요 임무 점수",
+                MissionAttributes.Critical => "긴급 임무",
                 MissionAttributes.ProvisionalTimed => "필요 시간",
                 MissionAttributes.ProvisionalWeather => "필요 날씨",
-                MissionAttributes.ProvisionalSequential => "연속 미션 필요",
+                MissionAttributes.ProvisionalSequential => "필요 연속 임무",
                 _ => attribute.ToString()
             };
         }

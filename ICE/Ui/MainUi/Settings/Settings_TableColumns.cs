@@ -7,7 +7,7 @@ namespace ICE.Ui.MainUi.Settings;
 public static class Settings_TableColumns
 {
     private static string[] missionSortOptions = 
-        ["Id", "이름", "코스모 크레딧", "루나 크레딧",
+        ["Id", "이름", "우주 화폐", "달 화폐",
         "경험치 I", "경험치 II", "경험치 3", "경험치 4", "경험치 5",
         "지도 위치", "클래스 점수", "직업 경험치"];
 
@@ -37,7 +37,7 @@ public static class Settings_TableColumns
         }
 
         bool hideUnsupported = C.HideUnsupportedMissions;
-        if (ImGui.Checkbox("지원되지 않는 미션 숨기기", ref hideUnsupported))
+        if (ImGui.Checkbox("지원되지 않는 임무 숨기기", ref hideUnsupported))
         {
             C.HideUnsupportedMissions = hideUnsupported;
             C.Save();
@@ -50,8 +50,8 @@ public static class Settings_TableColumns
             C.Save();
         }
 
-        ImGuiEx.HelpMarker("미션을 직접 수행하고 자동화를 사용하지 않을 계획인 경우에만 활성화하세요. " +
-                           "또는 제출, 제작, 채집 등의 자동화를 다른 플러그인이 처리하고 I.C.E.가 해당 플러그인과 상호작용하지 않도록 설정한 경우입니다.");
+        ImGuiEx.HelpMarker("임무를 직접 수행하고 자동화를 사용하지 않을 계획인 경우에만 활성화하세요. " +
+                           "또는 납품, 제작, 채집 등의 자동화를 다른 플러그인이 처리하고 I.C.E.가 해당 플러그인과 상호작용하지 않도록 설정한 경우입니다.");
     }
 
     private static bool ApplyToAllClasses = true;
@@ -93,7 +93,7 @@ public static class Settings_TableColumns
 
     public static void GeneralMissionSettings()
     {
-        if (ImGui.Button("제출 옵션 빠른 적용"))
+        if (ImGui.Button("납품 옵션 빠른 적용"))
         {
             ImGui.OpenPopup("Quick Apply_Mission Turnins");
         }
@@ -118,7 +118,7 @@ public static class Settings_TableColumns
                 IceLogging.Debug($"Selected class: {classOptions[selectedClassIndex]}, ID: {SpecificClass}");
             }
             ImGui.Separator();
-            ImGui.Text("제출 옵션 선택");
+            ImGui.Text("납품 옵션 선택");
             ImGui.Dummy(new Vector2(0, 2));
 
             if (ImGui.RadioButton("골드", HighestTurnin is TurninState.Gold))
@@ -158,7 +158,7 @@ public static class Settings_TableColumns
                 }
                 C.SaveDebounced();
 
-                Notify.Success($"설정을 적용했습니다: {amountApplied} 미션, 당신만을 위해 친구야.");
+                Notify.Success($"{amountApplied} 임무에 설정을 적용했습니다, 당신만을 위해 친구야.");
                 ImGui.CloseCurrentPopup();
             }
 

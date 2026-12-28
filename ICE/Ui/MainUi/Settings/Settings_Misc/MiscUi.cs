@@ -8,9 +8,9 @@ namespace ICE.Ui.MainUi.Settings.Settings_Misc;
 public static partial class SettingsUi
 {
     private const string AutoUseCategory = "자동 사용";
-    private const string PostMissionCategory = "미션 후 설정";
+    private const string PostMissionCategory = "임무 후 설정";
     private const string RecordCategory = "기록 설정";
-    private const string PostCommandsCategory = "미션 후 명령어";
+    private const string PostCommandsCategory = "임무 후 명령어";
     private const string FunCategory = "개발자 즐겨찾기";
     private const string NotificationCategory = "알림 마스터";
 
@@ -18,13 +18,13 @@ public static partial class SettingsUi
 
     private static readonly SettingEntry AutoUse_RemoveStellar = new()
     {
-        Label = "성체 상태 자동 제거",
+        Label = "최우수 공헌자 효과 자동 제거",
         Category = AutoUseCategory,
         Keywords = new[] { "Stellar", "Status", "Remove", "Star Contributor", "Glow", "Buff" },
         Draw = () =>
         {
             var removeStellar = C.RemoveStellarStatus;
-            if (ImGui.Checkbox("성체 상태 자동 제거", ref removeStellar))
+            if (ImGui.Checkbox("최우수 공헌자 효과 자동 제거", ref removeStellar))
             {
                 C.RemoveStellarStatus = removeStellar;
                 C.Save();
@@ -32,20 +32,20 @@ public static partial class SettingsUi
 
             ImGui.SameLine();
             ImGuiEx.IconWithTooltip(FontAwesomeIcon.InfoCircle,
-                "성체 기여자 시각 효과(최상위 기여자 광채)를 자동으로 제거합니다.\n" +
-                "영향은 구역에 재진입 시 자동으로 회복됩니다.");
+                "최우수 공헌자 광채를 자동으로 제거합니다.\n" +
+                "해당 구역에 다시 진입하면 시각 효과가 복원됩니다.");
         }
     };
 
     private static readonly SettingEntry AutoUse_StartOnMoon = new()
     {
-        Label = "우주 탐험 구역 진입 시 자동 시작",
+        Label = "우주 개척 구역 진입 시 자동 시작",
         Category = AutoUseCategory,
         Keywords = new[] { "Auto", "Start", "Enter", "Moon", "Cosmic Exploration", "Zone" },
         Draw = () =>
         {
             var startOnMoon = C.StartUponEnterMoon;
-            if (ImGui.Checkbox("우주 탐험 구역 진입 시 자동 시작", ref startOnMoon))
+            if (ImGui.Checkbox("우주 개척 구역 진입 시 자동 시작", ref startOnMoon))
             {
                 C.StartUponEnterMoon = startOnMoon;
                 C.Save();
@@ -66,13 +66,13 @@ public static partial class SettingsUi
 
     private static readonly SettingEntry Post_GoldRemover = new()
     {
-        Label = "골드 클리어 시 미션 제거",
+        Label = "골드 등급 달성 시 임무 제거",
         Category = PostMissionCategory,
         Keywords = new[] { "Remove", "Mission", "Gold", "Completion", "A Rank", "Keep" },
         Draw = () =>
         {
             var removeGold = C.RemoveAfterGold;
-            if (ImGui.Checkbox("골드 클리어 시 미션 제거", ref removeGold))
+            if (ImGui.Checkbox("골드 등급 달성 시 임무 제거", ref removeGold))
             {
                 C.RemoveAfterGold = removeGold;
                 C.Save();
@@ -81,7 +81,7 @@ public static partial class SettingsUi
             using (ImRaii.Disabled(!removeGold))
             {
                 var keepARanks = C.KeepARanks;
-                if (ImGui.Checkbox("\"A 등급\" 미션 이하 유지", ref keepARanks))
+                if (ImGui.Checkbox("\"A 등급\" 임무 이하 유지", ref keepARanks))
                 {
                     C.KeepARanks = keepARanks;
                     C.Save();
@@ -125,7 +125,7 @@ public static partial class SettingsUi
 
     private static readonly SettingEntry Post_Commands = new()
     {
-        Label = "미션 후 명령어",
+        Label = "임무 후 명령어",
         Category = PostCommandsCategory,
         Keywords = new[] { "Post", "Mission", "Commands", "Script", "Delay", "SND", "Macro" },
         Draw = DrawPostMissionCommands

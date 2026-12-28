@@ -9,7 +9,7 @@ namespace ICE.Ui.MainUi.HelpFolder.Tips_Folder
         public static void Draw()
         {
             ImGui.TextWrapped($"환영합니다! 이것은 제가 만든 가장 복잡한 플러그인입니다.");
-            ImGui.TextWrapped($"이 플러그인은 우주 탐사 전용으로 설계되었으며 꽤 방대한 규모입니다. 따라서 다양한 팁/트릭을 모두 설명해 드리겠습니다.");
+            ImGui.TextWrapped($"이 플러그인은 우주 개척 전용으로 설계되었으며 꽤 방대한 규모입니다. 따라서 다양한 팁/트릭을 모두 설명해 드리겠습니다.");
 
             ImGui.Dummy(new(0, 5));
 

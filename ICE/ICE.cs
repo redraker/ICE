@@ -163,7 +163,7 @@ public sealed partial class ICE : IDalamudPlugin
         EzCmd.Add("/icecosmic", OnCommand, """
             플러그인 인터페이스 열기
             /ice help - 모든 명령어 표시
-            /ice clear - 모든 미션 제거
+            /ice clear - 모든 임무 제거
             /ice stop - ICE 정지
             /ice start - ICE 시작
             /ice add | remove | toggle | only 
@@ -399,16 +399,16 @@ public sealed partial class ICE : IDalamudPlugin
                                  $"/ice help - 사용 가능한 모든 명령어 표시\n" +
                                  $"/ice -> 주 설정 열기\n" +
                                  $"/ice s -> 설정 메뉴 열기\n" +
-                                 $" - - - 미션 관련 - - -\n" +
+                                 $" - - - 임무 관련 - - -\n" +
                                  $"/ice stop - ICE를 중지합니다\n" +
                                  $"/ice start - ICE를 시작합니다\n" +
                                  $"나머지 명령어는 단일 ID 또는 여러 ID를 연속 입력하여 작동합니다\n" +
                                  $"EX. /ice add 10 155 185\n" +
-                                 $"/ice add (ids) - 선택한 미션을 활성화합니다\n" +
-                                 $"/ice remove (ids) - 선택한 미션을 제거/비활성화합니다\n" +
-                                 $"/ice toggle (ids) - 선택한 미션 ID를 전환합니다\n" +
-                                 $"/ice only (ids) - 선택한 미션만 활성화합니다\n" +
-                                 $"/ice flag (id) - 지도를 열고 미션을 표시합니다(해당하는 경우).\n";
+                                 $"/ice add (ids) - 선택한 임무를 활성화합니다\n" +
+                                 $"/ice remove (ids) - 선택한 임무를 제거/비활성화합니다\n" +
+                                 $"/ice toggle (ids) - 선택한 임무 ID를 전환합니다\n" +
+                                 $"/ice only (ids) - 선택한 임무만 활성화합니다\n" +
+                                 $"/ice flag (id) - 지도를 열고 임무를 표시합니다(해당하는 경우).\n";
             Svc.Chat.Print(helpMessage);
         }
         else if (firstArg.ToLower() == "overlay")

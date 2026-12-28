@@ -10,20 +10,20 @@ public static partial class SettingsUi
 
     private static readonly SettingEntry Safety_MissionDelay = new()
     {
-        Label = "미션 메뉴 지연 추가",
+        Label = "임무 메뉴 지연 추가",
         Category = SafetyCategory,
         Keywords = new[] { "Delay", "Mission", "Menu", "Grab", "Safety", "Animation Lock", "ms" },
         Draw = () =>
         {
             var enabled = C.DelayGrabMission;
-            if (ImGui.Checkbox("미션 메뉴 지연 추가", ref enabled))
+            if (ImGui.Checkbox("임무 메뉴 지연 추가", ref enabled))
             {
                 C.DelayGrabMission = enabled;
                 C.Save();
             }
 
             ImGuiEx.HelpMarker(
-                "안전을 위해 존재합니다! 미션 간 지연을 줄이고 싶다면 마음대로 하세요. \n" +
+                "안전을 위해 존재합니다! 임무와 임무 사이 지연을 줄이고 싶다면 마음대로 하세요.\n" +
                 "안전한 값은 대략 250입니다. 애니메이션 잠금 현상이 발생하면 더 높여도 됩니다. \n" +
                 "혹은 모험을 즐기고 싶다면 낮춰보세요. 나는 당신 아버지가 아니니까요. (다만 아버지의 농담은 할 겁니다.)");
 
@@ -56,7 +56,7 @@ public static partial class SettingsUi
             }
 
             ImGuiEx.HelpMarker(
-                "안전을 위해 존재합니다! 제출 전 지연을 줄이고 싶다면 마음대로 하세요. \n" +
+                "안전을 위해 존재합니다! 납품 전 지연을 줄이고 싶다면 마음대로 하세요.\n" +
                 "안전한 값은 대략 2500입니다. 애니메이션 잠금 현상이 발생하면 더 높여도 됩니다. \n" +
                 "혹은 모험을 즐기고 싶다면 낮춰보세요. 나는 당신 아버지가 아니니까요. (다만 아버지의 농담은 할 겁니다.)");
 
@@ -76,14 +76,14 @@ public static partial class SettingsUi
 
     private static readonly SettingEntry Safety_RelicDelay = new()
     {
-        Label = "유물 제출 후 지연",
+        Label = "우주 도구 납품 후 지연",
         Category = SafetyCategory,
         Keywords = new[] { "Delay", "Relic", "Turnin", "Post", "Safety", "ms" },
         Draw = () =>
         {
             var delay = C.DelayPostRelic;
             ImGui.SetNextItemWidth(150);
-            if (ImGui.SliderInt("유물 제출 후 지연", ref delay, 0, 5000))
+            if (ImGui.SliderInt("우주 도구 납품 후 지연", ref delay, 0, 5000))
             {
                 C.DelayPostRelic = delay;
                 C.SaveDebounced();

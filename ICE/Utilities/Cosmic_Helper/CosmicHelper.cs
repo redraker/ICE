@@ -166,7 +166,7 @@ public static unsafe partial class CosmicHelper
             {
                 ImGui.PushID(id);
 
-                if (ImGui.Button("유사 미션에 적용"))
+                if (ImGui.Button("유사 임무에 적용"))
                 {
                     var currentMission = CosmicHelper.SheetMissionDict[id];
                     var recipeConfig = C.MissionConfig[id];
@@ -264,7 +264,7 @@ public static unsafe partial class CosmicHelper
 
                         ImGui.TableNextRow();
                         ImGui.TableSetColumnIndex(0);
-                        if (ImGui.Checkbox("전체 장인 설정 사용", ref globalArtisan))
+                        if (ImGui.Checkbox("전체 Artisan 설정 사용", ref globalArtisan))
                         {
                             recipeConfig.UseGlobal = globalArtisan;
                             C.Save();
@@ -281,7 +281,7 @@ public static unsafe partial class CosmicHelper
                                 ArtisanCraftType.ProgressOnly => "진행도 전용 솔버",
                                 ArtisanCraftType.Standard => "표준 솔버",
                                 ArtisanCraftType.Expert => "전문 레시피 솔버",
-                                ArtisanCraftType.Macro => "장인 매크로",
+                                ArtisanCraftType.Macro => "Artisan 매크로",
                                 _ => "알 수 없음"
                             };
                         }
@@ -448,7 +448,7 @@ public static unsafe partial class CosmicHelper
                                 }
 
                                 ImGui.Separator();
-                                if (ImGui.Button("장인 매크로 새로고침"))
+                                if (ImGui.Button("Artisan 매크로 새로고침"))
                                 {
                                     ArtisanMacros = P.Artisan.MacroList();
                                 }

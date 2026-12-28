@@ -66,7 +66,7 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                         modeType = "표준";
                     else if (relicMode)
                     {
-                        modeType = "도구 강화 반복";
+                        modeType = "우주 도구 강화";
                         modeIcon = FontAwesomeIcon.ArrowUpRightDots;
                     }
                     else if (xpLeveling)
@@ -76,12 +76,12 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                     }
                     else if (goldMode)
                     {
-                        modeType = "골드 완료 반복";
+                        modeType = "골드 등급 달성 반복";
                         modeIcon = FontAwesomeIcon.Trophy;
                     }
                     else if (agendaMode)
                     {
-                        modeType = "코스믹 어젠다";
+                        modeType = "우주 일정";
                         modeIcon = FontAwesomeIcon.ClipboardList;
                     }
 
@@ -187,7 +187,7 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                     ImGui.SameLine();
                     using (ImRaii.Disabled(SelectedOption == PlaylistOptions.None))
                     {
-                        if (ImGui.Button("코스믹 어젠다에 추가"))
+                        if (ImGui.Button("우주 일정에 추가"))
                         {
                             var mode = ModeSelect.Standard;
                             if (SelectedOption is PlaylistOptions.SelectedRelicLv
@@ -419,11 +419,11 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
             return mode switch
             {
                 ModeSelect.Standard => "표준",
-                ModeSelect.RelicMode => "도구 강화 반복 모드",
+                ModeSelect.RelicMode => "우주 도구 강화 모드",
                 ModeSelect.LevelMode => "레벨업 모드",
                 // ModeSelect.ScoreMode => "Scoring Mode",
-                ModeSelect.MissionGoldMode => "골드 완료 모드",
-                ModeSelect.AgendaMode => "코스믹 어젠다 모드",
+                ModeSelect.MissionGoldMode => "골드 등급 달성 모드",
+                ModeSelect.AgendaMode => "우주 일정 모드",
                 _ => $"??? {mode}"
             };
         }
@@ -670,8 +670,8 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
 
                                 if (standardCount == 0)
                                 {
-                                    var tooltip = "어! 현재 있는 행성/위성에 활성화된 표준 미션이 없습니다. \n" +
-                                        "시간 제한/날씨 미션이 없을 때 진행이 멈추는 것을 원하지 않는다면 이 직업에 대해 반드시 설정해 주세요. \n" +
+                                    var tooltip = "어! 현재 있는 행성/위성에 활성화된 일반 임무가 없습니다.\n" +
+                                        "시간 제한/날씨 임무가 없을 때 진행이 멈추는 것을 원하지 않는다면 이 직업에 대해 반드시 설정해 주세요.\n" +
                                         $"현재 {currentMoon.DisplayName}에서 활성화됨: {standardCount}";
 
                                     ImGui.SameLine();

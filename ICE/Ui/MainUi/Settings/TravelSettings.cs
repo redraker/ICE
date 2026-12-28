@@ -44,7 +44,7 @@ namespace ICE.Ui.MainUi.Settings.Settings_Table
             ImGui.Dummy(new Vector2(0, 5));
 
             bool stellarSprint = C.MoonSprint;
-            if (ImGui.Checkbox("성체 스프린트 자동 사용", ref stellarSprint))
+            if (ImGui.Checkbox("우주 전력 질주 자동 사용", ref stellarSprint))
             {
                 C.MoonSprint = stellarSprint;
                 C.Save();
@@ -58,7 +58,7 @@ namespace ICE.Ui.MainUi.Settings.Settings_Table
             }
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip("고정된 경로 순서를 따르는 대신 가장 가까운 대상 지정 가능 노드로 항상 이동합니다.\n속도가 중요한 시간 제한 EX+ 미션에 유용합니다.");
+                ImGui.SetTooltip("고정된 경로 순서를 따르는 대신 가장 가까운 대상 지정 가능 노드로 항상 이동합니다.\n속도가 중요한 시간 제한 EX+ 임무에 유용합니다.");
             }
 
             bool randomize = C.RandomizeWaypoints;
@@ -110,8 +110,8 @@ namespace ICE.Ui.MainUi.Settings.Settings_Table
             }
             ImGui.SameLine();
             ImGui_Ice.IconWithTooltip(FontAwesomeIcon.QuestionCircle,
-                "미션 진행 중 노드 간 경로 탐색을 비활성화합니다\n" +
-                "미션 간 스킬/채집 행동/분해 자동화는 여전히 허용합니다\n" +
+                "임무 진행 중 노드 간 경로 탐색을 비활성화합니다\n" +
+                "임무와 임무 사이에도 스킬/채집/정제 자동화 허용\n" +
                 "이것은 매우 실험적인 베타 버전이므로 문제가 있을 수 있습니다\n" +
                 "이것을 활성화한 후 \"왜 작동하지 않나요?\"라고 묻는다면 쿠스훌루의 이름으로 맹세합니다" +
                 "그림자 영역에서 BAN 처리됩니다.");
@@ -132,7 +132,7 @@ namespace ICE.Ui.MainUi.Settings.Settings_Table
             }
 
             bool useRedAlertNpc = C.UseRedAlertNpc;
-            if (ImGui.Checkbox("이동을 위해 레드 얼럿 NPC 사용", ref useRedAlertNpc))
+            if (ImGui.Checkbox("이동을 위해 긴급 상황 NPC 사용", ref useRedAlertNpc))
             {
                 C.UseRedAlertNpc = useRedAlertNpc;
                 C.Save();
@@ -141,14 +141,14 @@ namespace ICE.Ui.MainUi.Settings.Settings_Table
             ImGui.TextDisabled("베타, 작동하지 않을 수 있음");
 
             bool avoidStellarReturn = C.AvoidStellarReturn;
-            if (ImGui.Checkbox("경로 탐색에서 성체 복귀 회피", ref avoidStellarReturn))
+            if (ImGui.Checkbox("경로 탐색에 우주 귀환 사용 회피", ref avoidStellarReturn))
             {
                 C.AvoidStellarReturn = avoidStellarReturn;
                 C.Save();
             }
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip("활성화 시, 경로 탐색기가 채집 노드로 이동할 때 성체 복귀를 사용하지 않습니다.\n허브 복귀 및 허브 + 에테르넷 이동 방식 모두에 적용됩니다.");
+                ImGui.SetTooltip("활성화 시, 경로 탐색기는 채집 노드에 이동하기 위해 우주 귀환을 사용하지 않습니다.\n이것은 허브 귀환과 허브 + 에테르넷 이동 방식 모두에 적용됩니다.");
             }
             if (C.AvoidStellarReturn)
             {
@@ -161,7 +161,7 @@ namespace ICE.Ui.MainUi.Settings.Settings_Table
                 }
                 if (ImGui.IsItemHovered())
                 {
-                    ImGui.SetTooltip("활성화 시, 크레딧 구매, 룰렛, 드론 부품, 수리 등의 활동을 위해 허브로 \n Stellar Return을 계속 사용합니다.");
+                    ImGui.SetTooltip("이 옵션을 활성화해도 화폐, 우주 복권, 무인기 칩, 수리 등 구매를 위해 기지로 돌아갈 때는 우주 귀환을 계속 사용하게 됩니다.\n");
                 }
             }
 
@@ -174,14 +174,14 @@ namespace ICE.Ui.MainUi.Settings.Settings_Table
             }
 
             bool DisableRedAlertPathing = C.DisablePathfindingToRedAlert;
-            if (ImGui.Checkbox("레드 얼럿 경로 탐색 비활성화", ref DisableRedAlertPathing))
+            if (ImGui.Checkbox("긴급 상황 경로 탐색 비활성화", ref DisableRedAlertPathing))
             {
                 C.DisablePathfindingToRedAlert = DisableRedAlertPathing;
                 C.Save();
             }
 
             bool DisableHubActivies_RE = C.DisableHub_Critical;
-            if (ImGui.Checkbox("레드 얼럿이 활성 상태일 때 허브 활동 수행 안 함", ref DisableHubActivies_RE))
+            if (ImGui.Checkbox("긴급 상황이 활성 상태일 때 허브 활동 수행 안 함", ref DisableHubActivies_RE))
             {
                 C.DisableHub_Critical = DisableHubActivies_RE;
                 C.Save();
@@ -193,7 +193,7 @@ namespace ICE.Ui.MainUi.Settings.Settings_Table
                 C.Delay_Aethernet = delayAether;
                 C.Save();
             }
-            ImGuiEx.HelpMarker("에테르샤드 / 레드 얼럿 NPC 이동과 상호작용하기 전에 무작위 지연을 추가합니다.\n" +
+            ImGuiEx.HelpMarker("에테르샤드 / 긴급 상황 NPC 이동과 상호작용하기 전에 무작위 지연을 추가합니다.\n" +
                 "지연은 상호작용 전과 메뉴 상호작용 사이에 약간 적용됩니다");
         }
         private static void StuckSettings()

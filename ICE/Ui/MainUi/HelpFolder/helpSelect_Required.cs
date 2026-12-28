@@ -32,7 +32,7 @@ namespace ICE.Ui.MainUi.HelpFolder
             HasPlugin("https://puni.sh/api/repository/veyn", "vnavmesh");
 
             ImGui.Separator();
-            ImGui.TextWrapped("이것은 필수 사항은 아니지만 캐릭터 레벨업에 매우 권장됩니다. 무기고/보유물에서 장비를 자동 장착하고, 레벨업 반복 모드 실행 시 교체합니다");
+            ImGui.TextWrapped("이것은 필수 사항은 아니지만 캐릭터 레벨업에 매우 권장됩니다. 무기고/보유물에서 장비를 자동 장착하고, 레벨업 반복 모드 실행 시 교체합니다.");
             ImGuiEx.IconWithText(FontAwesomeIcon.Leaf, "스타일리스트");
             HasPlugin("https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json", "Stylist");
         }

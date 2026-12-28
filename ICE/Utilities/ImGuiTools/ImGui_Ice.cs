@@ -1023,7 +1023,7 @@ public static partial class ImGui_Ice
         var ExpInfo = CosmicHelper.Cosmic_ClassInfo();
         if (ExpInfo.TryGetValue(jobId, out var jobInfo))
         {
-            ImGui.Text($"유물 Lv. {jobInfo.Stage_Current} / 20");
+            ImGui.Text($"우주 도구 Lv. {jobInfo.Stage_Current} / 20");
             foreach (var exp in jobInfo.CurrentExp.Values)
             {
                 ImGui.Text($"경험 {exp.Name}: {exp.Current} / {exp.Needed}");

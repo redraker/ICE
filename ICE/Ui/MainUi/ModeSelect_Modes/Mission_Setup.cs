@@ -79,7 +79,7 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                     modeType = "표준";
                 else if (relicMode)
                 {
-                    modeType = "도구 강화 반복";
+                    modeType = "우주 도구 강화";
                     modeIcon = FontAwesomeIcon.ArrowUpRightDots;
                 }
                 else if (xpLeveling)
@@ -89,12 +89,12 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                 }
                 else if (goldMode)
                 {
-                    modeType = "골드 완료 반복";
+                    modeType = "골드 등급 달성 반복";
                     modeIcon = FontAwesomeIcon.Trophy;
                 }
                 else if (agendaMode)
                 {
-                    modeType = "코스믹 어젠다";
+                    modeType = "우주 일정";
                     modeIcon = FontAwesomeIcon.ClipboardList;
                 }
 
@@ -139,17 +139,17 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
 
                         ImGui.Text("다음 중 하나가 활성화되어 있습니다");
                         if (C.StopOnceHitCosmicScore)
-                            ImGui.BulletText($"코스믹 점수 [{C.CosmicScoreCap:N0}] 도달 시 정지");
+                            ImGui.BulletText($"우주 점수 [{C.CosmicScoreCap:N0}] 도달 시 정지");
                         if (C.StopWhenLevel)
                             ImGui.BulletText($"레벨 [{C.TargetLevel:N0}] 도달 시 정지");
                         if (C.StopOnceHitCosmoCredits)
-                            ImGui.BulletText($"코스모 크레딧 [{C.CosmoCreditsCap:N0}] 도달 시 정지");
+                            ImGui.BulletText($"우주 화폐 [{C.CosmoCreditsCap:N0}] 도달 시 정지");
                         if (C.StopOnceHitLunarCredits)
-                            ImGui.BulletText($"행성 크레딧 [{C.LunarCreditsCap:N0}] 도달 시 정지");
+                            ImGui.BulletText($"달 화폐 [{C.LunarCreditsCap:N0}] 도달 시 정지");
                         if (C.StopOnceRelicFinished)
-                            ImGui.BulletText($"유물 완료 시 정지");
+                            ImGui.BulletText($"우주 도구 완료 시 정지");
                         if (C.StopOnceStandardMissionsGolded)
-                            ImGui.BulletText("모든 표준 미션 골드 달성 시 정지");
+                            ImGui.BulletText("모든 일반 임무 골드 등급 달성 시 정지");
 
                         ImGui.Text("정지된 후 원인을 알 수 없다면... 이것이 이유일 수 있습니다");
 
@@ -182,7 +182,7 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                     if (ImGui.IsItemHovered())
                     {
                         ImGui.BeginTooltip();
-                        ImGui.Text("이 모드를 사용하려면 아티산을 업데이트해야 합니다. 최소 버전:");
+                        ImGui.Text("이 모드를 사용하려면 Artisan을 업데이트해야 합니다. 최소 버전:");
                         ImGui.Text("4.0.4.29");
                         ImGui.EndTooltip();
                     }
@@ -198,7 +198,7 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                         ImGui.Text($"{unsupportedHub.DisplayName} 은(는) 아직 레벨업에 지원되지 않습니다.");
                         var missing = new List<string>();
                         if (!CosmicMoonRegistry.HasLevelingContent(unsupportedHub))
-                            missing.Add("퀵 레벨 리스트 미션");
+                            missing.Add("퀵 레벨 리스트 임무");
                         if (!CosmicMoonContent.HasGatheringRoutes(unsupportedHub.TerritoryId))
                             missing.Add("채집 루트");
                         if (missing.Count > 0)
@@ -216,7 +216,7 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                         ImGui.BeginTooltip();
                         ImGui.Text($"안녕하세요! 현재 이 행성에서는 사용 중인 autohook 버전을 지원하지 않습니다");
                         ImGui.Text($"현재 자동 어업을 사용하려면 테스트 버전을 사용해야 합니다");
-                        ImGui.Text($"이 상태에서 실행을 계속 시도하면 미션이 선택될 때 추가 경고가 표시됩니다...");
+                        ImGui.Text($"이 상태에서 실행을 계속 시도하면 어부 임무가 선택될 때 추가 경고가 표시됩니다...");
                         ImGui.EndTooltip();
                     }
                 }
@@ -240,7 +240,7 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                 ImGui.SameLine(0, 10 * scale);
                 ImGui.SetCursorPosY(ImGui.GetCursorPosY() + yOffset);
 
-                if (ImGui.Button("미션 설정"))
+                if (ImGui.Button("임무 설정"))
                 {
                     ImGui.OpenPopup("Mission Settings: Popup");
                 }
@@ -253,8 +253,8 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                         C.GrindAllProvisionals = grindAllProvisionals;
                         C.Save();
                     }
-                    ImGuiEx.HelpMarker("이것을 활성화하면 반복할 수 있는 모든 날씨/시간/시퀀스 미션이 표시됩니다.\n" +
-                                       "현재 시작 직업을 기준으로 일반 미션을 수행하는 것 위에 추가됩니다.\n" +
+                    ImGuiEx.HelpMarker("이것을 활성화하면 반복할 수 있는 모든 날씨/시간 제한/연속 임무가 표시됩니다.\n" +
+                                       "현재 시작 직업을 기준으로 일반 임무를 수행하는 것 위에 추가됩니다.\n" +
                                        "특정 직업에만 집중하려면 이 설정을 비활성화하세요");
 
                     bool allowCriticalsAllClass = C.GrindOffClassRedAlert;
@@ -263,11 +263,11 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                         C.GrindOffClassRedAlert = allowCriticalsAllClass;
                         C.Save();
                     }
-                    ImGuiEx.HelpMarker($"이것을 통해 크리티컬/레드 얼럿을 위해 다른 클래스를 반복할 수 있습니다. " +
-                        $"(예: 현재 직장이지만, 봉장 레드 얼럿이 발생했을 때)");
+                    ImGuiEx.HelpMarker($"긴급 임무를 위해 다른 직업으로 전환을 허용합니다. " +
+                        $"예: 목수(CRP)를 플레이 중일 때 대장장이(BSM) 긴급 임무가 나타나는 경우.");
 
                     bool removeGold = C.RemoveAfterGold;
-                    if (ImGui.Checkbox("골드 클리어 시 미션 제거", ref removeGold))
+                    if (ImGui.Checkbox("골드 등급 달성 시 임무 제거", ref removeGold))
                     {
                         C.RemoveAfterGold = removeGold;
                         C.Save();
@@ -275,16 +275,16 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                     using (ImRaii.Disabled(!removeGold))
                     {
                         bool keepARanks = C.KeepARanks;
-                        if (ImGui.Checkbox("\"A 등급\" 미션 이하 유지", ref keepARanks))
+                        if (ImGui.Checkbox("\"A 등급\" 임무 이하 유지", ref keepARanks))
                         {
                             C.KeepARanks = keepARanks;
                             C.Save();
                         }
                     }
 
-                    ImGui.Checkbox("현재 미션 완료 후 중지", ref Mission_Settings.StopAfterCurrent);
+                    ImGui.Checkbox("현재 임무 완료 후 중지", ref Mission_Settings.StopAfterCurrent);
                     bool relicTurnin = C.TurninRelic;
-                    if (ImGui.Checkbox($"유물 완료 시 제출##RelicTurnin_GeneralSetting", ref relicTurnin))
+                    if (ImGui.Checkbox($"우주 도구 완료 시 납품##RelicTurnin_GeneralSetting", ref relicTurnin))
                     {
                         C.TurninRelic = relicTurnin;
                         C.Save();
@@ -294,24 +294,24 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                     if (ImGui.IsItemHovered())
                     {
                         ImGui.SetTooltip("이 기능의 작동 방식에 대한 안내입니다. 향후 변경 시 이 툴팁도 함께 변경됩니다.\n" +
-                                         "1: 유물 제출을 위해 현재 직업 [메뉴 직업이 아닌, 실제 현재 직업]을 확인합니다.\n" +
+                                         "1: 우주 도구 납품을 위해 현재 직업 [메뉴 직업이 아닌, 실제 현재 직업]을 확인합니다.\n" +
                                          "2: 완전 자동 실행을 위해 도구가 장착되어 있지 않아야 합니다. \n" +
                                          "\t- 현재 이 기능을 코딩할 시간이 없어서입니다. (향후 변경될 수 있습니다 *어깨 으쓱*)\n" +
-                                         "3: \"유물 제출 시 중지\"보다 우선순위가 높습니다. 두 기능이 모두 활성화되어 있으면 중지가 아닌 제출을 수행하고 계속 진행합니다.\n" +
-                                         "4: 제작 직업인 경우, 제출 후 제작 중이던 작업대로 복귀합니다. \n" +
+                                         "3: \"우주 도구 납품 시 중지\"보다 우선순위가 높습니다. 두 기능이 모두 활성화되어 있으면 중지가 아닌 납품을 수행하고 계속 진행합니다.\n" +
+                                         "4: 제작 직업인 경우, 납품 후 제작 중이던 작업대로 복귀합니다.\n" +
                                          "\t- 이 기능은 선택 사항이며, 원치 않을 경우 비활성화할 수 있습니다. 저는 원하는 고립된 지역으로 복귀할 수 있어 이 기능을 좋아합니다.");
                     }
 
                     ImGui.Separator();
                     bool relic_AllowRedAlert = C.Relic_IncludeCriticals;
-                    if (ImGui.Checkbox("유물 모드: 레드 얼럿 허용", ref relic_AllowRedAlert))
+                    if (ImGui.Checkbox("우주 도구 모드: 긴급 상황 허용", ref relic_AllowRedAlert))
                     {
                         C.Relic_IncludeCriticals = relic_AllowRedAlert;
                         C.Save();
                     }
 
                     bool OnlySelected = C.XPRelicOnlyEnabled;
-                    if (ImGui.Checkbox("유물 모드: 활성화만", ref OnlySelected))
+                    if (ImGui.Checkbox("우주 도구 모드: 활성화만", ref OnlySelected))
                     {
                         C.XPRelicOnlyEnabled = OnlySelected;
                         C.Save();
@@ -321,7 +321,7 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                         C.SelectedTab = WindowSelection.CharacterSettings;
                     }
 
-                    if (ImGui.Button("현재 미션 프리셋 저장"))
+                    if (ImGui.Button("현재 임무 프리셋 저장"))
                     {
                         ImGui.OpenPopup("Preset Save Editor");
                     }
@@ -363,7 +363,7 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
 
                         if (ImGui.BeginPopup("Preset: List Viewer"))
                         {
-                            ImGui.Text($"미션 프리셋 불러오기");
+                            ImGui.Text($"임무 프리셋 불러오기");
 
                             if (ImGui.BeginTable($"Preset: TableViewer", 3, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.RowBg | ImGuiTableFlags.Borders))
                             {
@@ -408,7 +408,7 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                                     }
                                     if (ImGui.IsItemHovered())
                                     {
-                                        ImGui.SetTooltip("미션 가져오기");
+                                        ImGui.SetTooltip("임무 가져오기");
                                     }
 
                                     ImGui.TableNextColumn();
@@ -451,8 +451,8 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                     if (!missionButtons.Success)
                         return;
 
-                    ImGui_Ice.DrawRankButton("적색 경보", MissionFilter.RedAlert, MissionTable);
-                    ImGui_Ice.DrawRankButton("시퀀스", MissionFilter.Sequence, MissionTable);
+                    ImGui_Ice.DrawRankButton("긴급 상황", MissionFilter.RedAlert, MissionTable);
+                    ImGui_Ice.DrawRankButton("연속", MissionFilter.Sequence, MissionTable);
                     ImGui_Ice.DrawRankButton("날씨", MissionFilter.Weather, MissionTable);
                     ImGui_Ice.DrawRankButton("시간 제한", MissionFilter.Timed, MissionTable);
                     ImGui_Ice.DrawRankButton("마스터", MissionFilter.Master, MissionTable);

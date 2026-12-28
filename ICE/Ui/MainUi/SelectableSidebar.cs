@@ -34,10 +34,10 @@ namespace ICE.Ui.MainUi
                 bool autoSelectedJob = C.AutoPickCurrentJob;
                 AutoSelectClass(autoSelectedJob);
 
-                if (ImGui_Ice.Sidebar_CollaspableHeader("코스믹 헬퍼", SidebarTabs.CosmicHelper, icon: FontAwesomeIcon.ListAlt))
+                if (ImGui_Ice.Sidebar_CollaspableHeader("우주 헬퍼", SidebarTabs.CosmicHelper, icon: FontAwesomeIcon.ListAlt))
                 {
-                    ImGui_Ice.DrawSelectable_Icon(FontAwesomeIcon.List, "미션 설정", WindowSelection.MissionSetup);
-                    ImGui_Ice.DrawSelectable_Icon(FontAwesomeIcon.ClipboardList, "코스믹 어젠다", WindowSelection.CosmicAgenda);
+                    ImGui_Ice.DrawSelectable_Icon(FontAwesomeIcon.List, "임무 설정", WindowSelection.MissionSetup);
+                    ImGui_Ice.DrawSelectable_Icon(FontAwesomeIcon.ClipboardList, "우주 일정", WindowSelection.CosmicAgenda);
                     ImGui_Ice.DrawSelectable_Icon(FontAwesomeIcon.Trophy, "탐험 기록", WindowSelection.ExpeditionLogs);
                 }
                 if (ImGui_Ice.Sidebar_CollaspableHeader("행성 선택", SidebarTabs.PlanetSelection, FontAwesomeIcon.Moon))
@@ -57,7 +57,7 @@ namespace ICE.Ui.MainUi
                     if (ImGui.IsItemHovered())
                     {
                         ImGui.BeginTooltip();
-                        ImGui.Text("미션 목록과 오버레이에 표시할 행성을 필터링합니다.\n");
+                        ImGui.Text("임무 목록과 오버레이에\n표시할 행성을 필터링합니다.");
                         ImGui.EndTooltip();
                     }
                     ImGui.Dummy(new(0, 3));
@@ -97,11 +97,11 @@ namespace ICE.Ui.MainUi
                 }
                 if (ImGui_Ice.Sidebar_CollaspableHeader("허브 활동", SidebarTabs.HubActivites, icon: FontAwesomeIcon.Home))
                 {
-                    ImGui_Ice.DrawSelectable_Image(65112, "크레딧 쇼핑", WindowSelection.CreditShopping);
-                    ImGui_Ice.DrawSelectable_Image(65127, "룰렛 설정", WindowSelection.GambaShopping);
+                    ImGui_Ice.DrawSelectable_Image(65112, "화폐 쇼핑", WindowSelection.CreditShopping);
+                    ImGui_Ice.DrawSelectable_Image(65127, "우주 복권 설정", WindowSelection.GambaShopping);
 
                     if (ShowDronebitSettings())
-                        ImGui_Ice.DrawSelectable_Image(65138, "드론비트 설정", WindowSelection.DroneShopping);
+                        ImGui_Ice.DrawSelectable_Image(65138, "무인기 칩 설정", WindowSelection.DroneShopping);
 
                     ImGui_Ice.DrawSelectable_Image(26176, "탈것 토큰", WindowSelection.MountShopping);
                 }
@@ -109,7 +109,7 @@ namespace ICE.Ui.MainUi
                 {
                     ImGui_Ice.DrawSelectable_Icon(FontAwesomeIcon.Stop, "중단 조건...", WindowSelection.StopWhen);
                     ImGui_Ice.DrawSelectable_Icon(FontAwesomeIcon.Leaf, "채집 프로필", WindowSelection.GatheringProfiles);
-                    ImGui_Ice.DrawSelectable_Icon(FontAwesomeIcon.SortAmountUp, "미션 우선순위", WindowSelection.MissionPriority);
+                    ImGui_Ice.DrawSelectable_Icon(FontAwesomeIcon.SortAmountUp, "임무 우선순위", WindowSelection.MissionPriority);
                     ImGui_Ice.DrawSelectable_Icon(FontAwesomeIcon.Route, "이동 및 경로 탐색", WindowSelection.TravelSettings);
                     ImGui_Ice.DrawSelectable_Icon(FontAwesomeIcon.PersonBurst, "캐릭터 설정", WindowSelection.CharacterSettings);
                     ImGui_Ice.DrawSelectable_Icon(FontAwesomeIcon.UserCog, "기타 설정", WindowSelection.MiscSettings);

@@ -128,7 +128,7 @@ public static partial class SettingsUi
         v => C.Overlay_HighlightTokenWeather = v);
 
     private static readonly SettingEntry Overlay_WeatherSelected = Toggle(
-        "날씨 호버 시 활성화된 미션 표시", OverlayCategory,
+        "날씨 호버 시 활성화된 임무 표시", OverlayCategory,
         new[] { "Overlay", "Weather", "Hover", "Missions", "Enabled", "Selected" },
         () => C.Overlay_WeatherSelected,
         v => C.Overlay_WeatherSelected = v);

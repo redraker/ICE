@@ -183,7 +183,7 @@ namespace ICE.Ui.MainUi.Settings
                 { C.RepairAllGear = repairAll; C.Save(); }
 
                 bool stopDarkMatter = C.Stop_DarkMatter;
-                if (ImGui.Checkbox("암흑 물질이 x 미만일 때 중지", ref stopDarkMatter))
+                if (ImGui.Checkbox("암흑물질이 x 미만일 때 중단", ref stopDarkMatter))
                 { C.Stop_DarkMatter = stopDarkMatter; C.Save(); }
 
                 int minDM = C.Minimum_DarkMatter;
@@ -243,7 +243,7 @@ namespace ICE.Ui.MainUi.Settings
                 using (ImRaii.Disabled(true))
                 {
                     bool stopDM = C.Stop_DarkMatter;
-                    ImGui.Checkbox("암흑물질 x 이하에서 정지 (전역)", ref stopDM);
+                    ImGui.Checkbox("암흑물질이 x 미만일 때 중단(전역)", ref stopDM);
                 }
                 if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
                     ImGui.SetTooltip("이 설정은 전역 설정이며 모든 캐릭터에 공유됩니다.\n전역 탭에서 수정하세요.");
@@ -259,7 +259,7 @@ namespace ICE.Ui.MainUi.Settings
             }
 
             PlayerHelper.GetItemCount(Utils.DarkMatter_8Id, out var dmCount);
-            ImGui.Text($"현재 보유: 8등급 암흑물질 {dmCount:N0}");
+            ImGui.Text($"현재 보유: {dmCount:N0} 8등급 암흑물질");
         }
 
         // -------------------------------------------------------------------------
@@ -267,7 +267,7 @@ namespace ICE.Ui.MainUi.Settings
         // -------------------------------------------------------------------------
         private static void ArtisanSettingsV2(CharacterOverride? ov)
         {
-            ImGuiEx.IconWithText(FontAwesomeIcon.Wrench, "전역 장인 설정");
+            ImGuiEx.IconWithText(FontAwesomeIcon.Wrench, "전역 Artisan 설정");
             ImGui.Dummy(new Vector2(0, 5));
 
             // Resolve which artisan objects we're actually editing
@@ -295,13 +295,13 @@ namespace ICE.Ui.MainUi.Settings
                 bool hasStandardOverride = ov.Artisan_GlobalStandard != null;
                 bool hasExpertOverride = ov.Artisan_GlobalExpert != null;
 
-                if (ImGui.Checkbox("표준 장인 설정 재정의##ovStd", ref hasStandardOverride))
+                if (ImGui.Checkbox("일반 Artisan 설정 재정의##ovStd", ref hasStandardOverride))
                 {
                     ov.Artisan_GlobalStandard = hasStandardOverride ? CloneRef(C.Artisan_GlobalStandard) : null;
                     C.Save();
                 }
                 ImGui.SameLine();
-                if (ImGui.Checkbox("전문 장인 설정 재정의##ovExp", ref hasExpertOverride))
+                if (ImGui.Checkbox("명인 Artisan 설정 재정의##ovExp", ref hasExpertOverride))
                 {
                     ov.Artisan_GlobalExpert = hasExpertOverride ? CloneRef(C.Artisan_GlobalExpert) : null;
                     C.Save();
@@ -856,16 +856,16 @@ namespace ICE.Ui.MainUi.Settings
             if (ov == null)
             {
                 bool mountOutside = C.UseMountOutsideMission;
-                if (ImGui.Checkbox("미션 밖에서 탈것 사용", ref mountOutside))
+                if (ImGui.Checkbox("임무 밖에서 탈것 사용", ref mountOutside))
                 { C.UseMountOutsideMission = mountOutside; C.Save(); }
 
                 bool mountInMission = C.UseMountInMission;
-                if (ImGui.Checkbox("미션 안에서 탈것 사용", ref mountInMission))
+                if (ImGui.Checkbox("임무 안에서 탈것 사용", ref mountInMission))
                 { C.UseMountInMission = mountInMission; C.Save(); }
 
                 float minRange = C.MountRadius;
                 ImGui.SetNextItemWidth(100);
-                if (ImGui.DragFloat("최소 탈것 이동 거리", ref minRange, 1))
+                if (ImGui.DragFloat("최소 탈것 탑승 거리", ref minRange, 1))
                 { C.MountRadius = minRange; C.Save(); }
                 ImGui.SameLine();
                 ImGui.Checkbox("반경 시각화", ref _visualizeRadius);
@@ -882,7 +882,7 @@ namespace ICE.Ui.MainUi.Settings
                 // These four are global-only — always read/write C regardless of character tab.
                 // Show them as editable but with a tooltip clarifying they affect all characters.
                 bool mountOutside = C.UseMountOutsideMission;
-                if (ImGui.Checkbox("미션 밖에서 탈것 사용##global", ref mountOutside))
+                if (ImGui.Checkbox("임무 밖에서 탈것 사용##global", ref mountOutside))
                 { 
                     C.UseMountOutsideMission = mountOutside; 
                     C.Save(); 
@@ -890,13 +890,13 @@ namespace ICE.Ui.MainUi.Settings
                 if (ImGui.IsItemHovered()) ImGui.SetTooltip("전역 설정 — 모든 캐릭터에 적용됩니다.");
 
                 bool mountInMission = C.UseMountInMission;
-                if (ImGui.Checkbox("미션 안에서 탈것 사용##global", ref mountInMission))
+                if (ImGui.Checkbox("임무 안에서 탈것 사용##global", ref mountInMission))
                 { C.UseMountInMission = mountInMission; C.Save(); }
                 if (ImGui.IsItemHovered()) ImGui.SetTooltip("전역 설정 — 모든 캐릭터에 적용됩니다.");
 
                 float minRange = C.MountRadius;
                 ImGui.SetNextItemWidth(100);
-                if (ImGui.DragFloat("최소 탈것 이동 거리##global", ref minRange, 1))
+                if (ImGui.DragFloat("최소 탈것 탑승 거리##global", ref minRange, 1))
                 { 
                     C.MountRadius = minRange; 
                     C.Save(); 
@@ -960,7 +960,7 @@ namespace ICE.Ui.MainUi.Settings
             if (ov == null)
             {
                 bool swapJobs = C.Relic_SwapJob;
-                if (ImGui.Checkbox("유물 제출 시 직업 전환", ref swapJobs))
+                if (ImGui.Checkbox("우주 도구 납품 시 직업 전환", ref swapJobs))
                 { 
                     C.Relic_SwapJob = swapJobs; 
                     C.Save(); 
@@ -997,7 +997,7 @@ namespace ICE.Ui.MainUi.Settings
                     v => ov.Relic_SwapJob = v,
                     current => {
                         bool v = current;
-                        if (ImGui.Checkbox("유물 제출 시 직업 전환", ref v) && ov.Relic_SwapJob.HasValue)
+                        if (ImGui.Checkbox("우주 도구 납품 시 직업 전환", ref v) && ov.Relic_SwapJob.HasValue)
                         { 
                             ov.Relic_SwapJob = v; 
                             C.Save(); 

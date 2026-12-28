@@ -39,10 +39,10 @@ namespace ICE.Ui
 
         public override void Draw()
         {
-            ImGui.Text("안녕하세요! 아이스의 우주 탐험(I.C.E.)에 오신 것을 환영합니다.");
+            ImGui.Text("안녕하세요! ICE의 우주 개척에 오신 것을 환영합니다.");
             ImGui.Bullet();
-            ImGui.TextWrapped("이 플러그인은 우주 탐험에 필요한 다양한 작업을 돕기 위해 만들어졌습니다. " +
-                              "채집과 제작 과정 자동화부터 상점 아이템 구매, 행성 크레딧 사용까지 지원합니다.");
+            ImGui.TextWrapped("이 플러그인은 우주 개척에 필요한 다양한 작업을 돕기 위해 만들어졌습니다. " +
+                              "채집과 제작 과정의 자동화부터 상점 아이템 구매, 행성 화폐 사용까지.");
 
             helpSelect_Required.Draw();
 
@@ -51,7 +51,7 @@ namespace ICE.Ui
             ImGuiEx.IconWithText(FontAwesomeIcon.Feather, "채집 설정");
             ImGui.Dummy(new Vector2(0, 5));
 
-            ImGui.Text("모든 미션에 추천하는 채집 버프가 자동 적용되도록 채집을 설정하려면");
+            ImGui.Text("모든 임무에 추천하는 채집 버프가 자동 적용되도록 채집을 설정하려면");
 
             if (!HasGatheringSetup)
             {

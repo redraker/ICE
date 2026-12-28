@@ -20,12 +20,12 @@ namespace ICE.Ui.MainUi.Settings
 
         public static void Draw()
         {
-            ImGui.Checkbox("현재 미션 완료 후 중지", ref Mission_Settings.StopAfterCurrent);
+            ImGui.Checkbox("현재 임무 완료 후 중지", ref Mission_Settings.StopAfterCurrent);
 
             #region CosmoCredits
 
             bool stopCosmic = C.StopOnceHitCosmoCredits;
-            if (ImGui.Checkbox($"코스믹 크레딧 기준 중단", ref stopCosmic))
+            if (ImGui.Checkbox($"우주 화폐 기준 중단", ref stopCosmic))
             {
                 C.StopOnceHitCosmoCredits = stopCosmic;
                 C.Save();
@@ -50,7 +50,7 @@ namespace ICE.Ui.MainUi.Settings
             #region Planet Credits
 
             bool stopLunar = C.StopOnceHitLunarCredits;
-            if (ImGui.Checkbox($"행성 크레딧 수량 도달 시 중단", ref stopLunar))
+            if (ImGui.Checkbox($"행성 화폐 금액에서 정지", ref stopLunar))
             {
                 C.StopOnceHitLunarCredits = stopLunar;
                 C.Save();
@@ -114,7 +114,7 @@ namespace ICE.Ui.MainUi.Settings
             #region Relic Completed
 
             bool relicStop = C.StopOnceRelicFinished;
-            if (ImGui.Checkbox($"@ 유물 완료 시 중단", ref relicStop))
+            if (ImGui.Checkbox($"@ 우주 도구 완료 시 중단", ref relicStop))
             {
                 C.StopOnceRelicFinished = relicStop;
                 C.Save();
@@ -125,7 +125,7 @@ namespace ICE.Ui.MainUi.Settings
             #region Relic Level
 
             bool stopWhen = C.StopAtRelicLv;
-            if (ImGui.Checkbox("유물 레벨 기준 중단", ref stopWhen))
+            if (ImGui.Checkbox("우주 도구 레벨 기준 중단", ref stopWhen))
             {
                 C.StopAtRelicLv = stopWhen;
                 C.Save();
@@ -164,14 +164,14 @@ namespace ICE.Ui.MainUi.Settings
             #region Standard Missions Golded
 
             bool standardGoldStop = C.StopOnceStandardMissionsGolded;
-            if (ImGui.Checkbox("모든 표준 미션 골드 달성 시 정지", ref standardGoldStop))
+            if (ImGui.Checkbox("모든 일반 임무 골드 등급 달성 시 정지", ref standardGoldStop))
             {
                 C.StopOnceStandardMissionsGolded = standardGoldStop;
                 C.Save();
             }
             ImGuiEx.HelpMarker(
-                "현재 달에서 선택한 직업의 모든 비임시, 비긴급 미션이 골드 클리어가 될 때까지 중단합니다.\n" +
-                "시간 제한, 날씨, 시퀀스, 적색 경보 미션은 계산에 포함되지 않습니다.");
+                "선택된 직업의 이 행성 일반 임무가 모두 골드 등급 달성이면 정지합니다.\n" +
+                "시간 제한, 날씨, 연속, 긴급 임무를 제외합니다.");
 
             #endregion
 

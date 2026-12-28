@@ -15,14 +15,14 @@ namespace ICE.Ui.MainUi.Settings
 
         public static unsafe void Draw_Old()
         {
-            if (ImGui.Checkbox("자동 간바 활성화", ref gambaEnabled))
+            if (ImGui.Checkbox("자동 우주 복권 활성화", ref gambaEnabled))
             {
                 C.GambaEnabled = gambaEnabled;
                 C.Save();
             }
-            ImGuiEx.HelpMarker("바퀴와 간바를 자동 선택하게 하려면 이 기능을 활성화하세요. 간바 바퀴를 돌릴 때 자동 실행을 원하지 않으면 비활성화하세요.");
+            ImGuiEx.HelpMarker("바퀴와 우주 복권을 자동 선택하려면 활성화하세요. 복권 바퀴를 돌릴 때 자동 실행을 원하지 않으면 비활성화하세요.");
             ImGui.SetNextItemWidth(150);
-            if (ImGui.SliderInt("유지할 최소 크레딧", ref gambaCreditsMinimum, 0, 10000))
+            if (ImGui.SliderInt("유지할 최소 화폐", ref gambaCreditsMinimum, 0, 10000))
             {
                 C.GambaCreditsMinimum = gambaCreditsMinimum;
                 C.SaveDebounced();
@@ -36,7 +36,7 @@ namespace ICE.Ui.MainUi.Settings
             ImGui.SameLine();
             GambaSlider();
             ImGui.SetNextItemWidth(150);
-            if (ImGui.SliderInt("간바 지연", ref gambaDelay, 50, 2000))
+            if (ImGui.SliderInt("우주 복권 지연", ref gambaDelay, 50, 2000))
             {
                 C.GambaDelay = gambaDelay;
                 C.SaveDebounced();
@@ -47,7 +47,7 @@ namespace ICE.Ui.MainUi.Settings
                 C.GambaPreferSmallerWheel = gambaPreferSmallerWheel;
                 C.Save();
             }
-            ImGuiEx.HelpMarker("이 설정은 간바가 아이템이 적은 바퀴를 선호하게 합니다.");
+            ImGuiEx.HelpMarker("이 설정은 우주 복권이 아이템이 적은 바퀴를 선호하게 합니다.");
 
             if (PlayerHelper.IsInCosmicZone())
             {
@@ -60,7 +60,7 @@ namespace ICE.Ui.MainUi.Settings
             }
 
             ImGui.Separator();
-            ImGui.TextUnformatted("간바의 각 아이템 가중치를 설정하세요. 가중치가 높을수록 선호도가 높아집니다.");
+            ImGui.TextUnformatted("우주 복권의 각 아이템 가중치를 설정하세요. 가중치가 높을수록 선호도가 높아집니다.");
             ImGui.Spacing();
             foreach (GambaType type in Enum.GetValues(typeof(GambaType)))
             {
@@ -93,14 +93,14 @@ namespace ICE.Ui.MainUi.Settings
         public static unsafe void Draw()
         {
             bool gambaEnabled = C.GambaEnabled;
-            if (ImGui.Checkbox("자동 감바 휠 사용", ref gambaEnabled))
+            if (ImGui.Checkbox("자동 우주 복권 바퀴 사용", ref gambaEnabled))
             {
                 C.GambaEnabled = gambaEnabled;
                 C.Save();
             }
-            ImGuiEx.HelpMarker("바퀴와 간바를 자동 선택하게 하려면 이 기능을 활성화하세요. 간바 바퀴를 돌릴 때 자동 실행을 원하지 않으면 비활성화하세요.");
+            ImGuiEx.HelpMarker("바퀴와 우주 복권을 자동 선택하려면 활성화하세요. 복권 바퀴를 돌릴 때 자동 실행을 원하지 않으면 비활성화하세요.");
             ImGui.SetNextItemWidth(150);
-            if (ImGui.SliderInt("유지할 최소 크레딧", ref gambaCreditsMinimum, 0, 10000))
+            if (ImGui.SliderInt("유지할 최소 화폐", ref gambaCreditsMinimum, 0, 10000))
             {
                 C.GambaCreditsMinimum = gambaCreditsMinimum;
                 C.SaveDebounced();
@@ -113,7 +113,7 @@ namespace ICE.Ui.MainUi.Settings
             }
             GambaSlider();
             ImGui.SetNextItemWidth(150);
-            if (ImGui.SliderInt("간바 지연", ref gambaDelay, 50, 2000))
+            if (ImGui.SliderInt("우주 복권 지연", ref gambaDelay, 50, 2000))
             {
                 C.GambaDelay = gambaDelay;
                 C.SaveDebounced();
@@ -124,7 +124,7 @@ namespace ICE.Ui.MainUi.Settings
                 C.GambaPreferSmallerWheel = gambaPreferSmallerWheel;
                 C.Save();
             }
-            ImGuiEx.HelpMarker("이 설정은 간바가 아이템이 적은 바퀴를 선호하게 합니다.");
+            ImGuiEx.HelpMarker("이 설정은 우주 복권이 아이템이 적은 바퀴를 선호하게 합니다.");
 
             if (PlayerHelper.IsInCosmicZone())
             {
@@ -137,7 +137,7 @@ namespace ICE.Ui.MainUi.Settings
             }
 
             ImGui.Separator();
-            ImGui.TextUnformatted("간바의 각 아이템 가중치를 설정하세요. 가중치가 높을수록 선호도가 높아집니다.");
+            ImGui.TextUnformatted("우주 복권의 각 아이템 가중치를 설정하세요. 가중치가 높을수록 선호도가 높아집니다.");
 
             if (ImGui.Button("가중치 초기화"))
             {
@@ -225,7 +225,7 @@ namespace ICE.Ui.MainUi.Settings
             }
 
             ImGui.SetNextItemWidth(150);
-            if (ImGui.SliderInt("룰렛 시작 @", ref currentIndex, 0, allowedValues.Length - 1,
+            if (ImGui.SliderInt("우주 복권을 시작할 화폐 임계값", ref currentIndex, 0, allowedValues.Length - 1,
                 allowedValues[currentIndex].ToString()))
             {
                 C.GambaAtAmount = allowedValues[currentIndex];

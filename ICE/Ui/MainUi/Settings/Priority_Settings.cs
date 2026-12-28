@@ -10,7 +10,7 @@ namespace ICE.Ui.MainUi.Settings
         {
             if (ImGui.BeginTabBar("Mission Priority Settings"))
             {
-                if (ImGui.BeginTabItem("미션 우선순위 순서"))
+                if (ImGui.BeginTabItem("임무 우선순위 순서"))
                 {
                     MissionTypeOrderUi();
 
@@ -84,7 +84,7 @@ namespace ICE.Ui.MainUi.Settings
                     string type = entry switch
                     {
                         ProvisionalTypes.ProvisionalTimed => "시간 제한",
-                        ProvisionalTypes.ProvisionalSequential => "시퀀스",
+                        ProvisionalTypes.ProvisionalSequential => "연속",
                         ProvisionalTypes.ProvisionalWeather => "날씨",
                         _ => entry.ToString()
                     };
@@ -103,11 +103,11 @@ namespace ICE.Ui.MainUi.Settings
 
         private static void MissionTypeOrderUi()
         {
-            ImGui.Text("미션 검색 우선순위");
+            ImGui.Text("임무 검색 우선순위");
             ImGui_Ice.IconWithTooltip(
                 FontAwesomeIcon.InfoCircle, 
                 "액션을 수행하고 싶은 순서입니다. 위에서 아래로 작동합니다.\n" +
-                "즉, 빨간 경보 -> 드론 검색을 가지고 있다면, 빨간 경보가 사용 불가능하면 드론 박스를 사용할 수 있는지 확인하여 진행합니다");
+                "예를 들어, 긴급 상황이 무인기 탐색보다 우선시되면 플러그인은 긴급 상황이 없을 때만 사용 가능한 무인기 상자를 확인합니다.");
 
             _dragDrop_MissionType ??= new ImGuiEx.RealtimeDragDrop<MissionTypes>(
                 "MissionTypeDragDrop",
@@ -154,10 +154,10 @@ namespace ICE.Ui.MainUi.Settings
                     ImGui.AlignTextToFramePadding();
                     string name = entry switch
                     {
-                        MissionTypes.DroneSearch => "드론 탐색",
-                        MissionTypes.Critical => "적색 경보",
-                        MissionTypes.Provisional => "임시 미션 [날씨/시간/순서]",
-                        MissionTypes.Standard => "표준 미션 [A->D]",
+                        MissionTypes.DroneSearch => "무인기 탐색",
+                        MissionTypes.Critical => "긴급 상황",
+                        MissionTypes.Provisional => "임시 임무 [날씨/시간 제한/연속]",
+                        MissionTypes.Standard => "일반 임무 [A->D]",
                         _ => $"{entry}"
                     };
                     ImGui.Text($"{name}");
@@ -165,7 +165,7 @@ namespace ICE.Ui.MainUi.Settings
                     {
                         ImGui.SameLine();
                         ImGui_Ice.IconWithTooltip(FontAwesomeIcon.ExclamationTriangle,
-                            "드론 위치 탐색이 꺼져 있어 무시합니다. 실행하려면 옵션을 켜세요");
+                            "무인기 위치 탐색이 꺼져 있어 무시합니다. 실행하려면 옵션을 켜세요");
                     }
 
                     ImGui.PopID();
@@ -183,7 +183,7 @@ namespace ICE.Ui.MainUi.Settings
         {
             ImGui.Text("임시 직업 우선순위");
             ImGui_Ice.IconWithTooltip(FontAwesomeIcon.InfoCircle,
-                "여러 직업이 선택되고 다중 클래스 옵션이 활성화된 경우, 임시 미션을 수행할 순서입니다.");
+                "여러 직업이 선택되고 다중 클래스 옵션이 활성화된 경우, 임시 임무를 수행할 순서입니다.");
 
             bool provisionalAllJobs = C.GrindAllProvisionals;
             if (ImGui_Ice.SliderButton("##Provisional_AllJobsToggle", "모든 임시 직업 허용", ref provisionalAllJobs))

@@ -37,14 +37,14 @@ namespace ICE.Ui.MainUi.Settings
             if (ImGui.IsItemHovered())
             {
                 ImGui.BeginTooltip();
-                ImGui.Text("특정 크레딧에 도달하면 실행되는, 사용자가 직접 생성할 수 있는 맞춤형 쇼핑 목록입니다.");
+                ImGui.Text("특정 화폐 금액에 도달하면 실행되는, 사용자가 생성할 수 있는 개인 맞춤 쇼핑 목록입니다.");
                 ImGui.Text("다음 항목들의 기능은 다음과 같습니다:");
                 ImGui.BulletText("보유: 인벤토리에 해당 수량을 항상 유지하도록 구매합니다. 이 수량은 실행 횟수 사이에 감소하지 않습니다. \n" +
                                  "코디얼과 같이 항상 일정량을 보유해 두는 것이 유용한 아이템에 적합합니다.");
                 ImGui.BulletText("구매: 해당 아이템을 X개 구매합니다. 상점에서 구매하므로 0이 될 때까지 수량이 감소합니다.\n" +
                                  "일회성 구매나 특정 수량만 필요한 아이템에 적합합니다.");
-                ImGui.BulletText("지속 구매: 다른 두 조건(보유/구매)이 충족된 후, 크레딧이 충분할 경우 해당 아이템을 계속 구매합니다. \n" +
-                                 "이 항목은 1개 아이템만 설정할 수 있으며, 크레딧을 소모하고 싶은 아이템에 일반적으로 사용됩니다.");
+                ImGui.BulletText("계속 구매: 다른 2개 조건(계속/구매)이 충족되면, 화폐가 충분할 경우 이 아이템을 계속 구매합니다.\n" +
+                                 "이것은 1개 아이템으로만 설정할 수 있으며, 화폐를 소모하고 싶은 것에 일반적으로 사용됩니다.");
                 ImGui.EndTooltip();
             }
             ImGui.NewLine();
@@ -53,14 +53,14 @@ namespace ICE.Ui.MainUi.Settings
             int CosmoKeepAmount = C.CosmoKeepAmount;
 
             ImGui.SetNextItemWidth(150);
-            if (ImGui.SliderInt("다음 크레딧에 도달 시 아이템 구매", ref buyAtAmount, 0, 30000))
+            if (ImGui.SliderInt("다음 금액에 도달하면 아이템을 구매하러 갑니다.", ref buyAtAmount, 0, 30000))
             {
                 C.CosmoBuyAtAmount = buyAtAmount;
                 C.SaveDebounced();
             }
 
             ImGui.SetNextItemWidth(150);
-            if (ImGui.SliderInt("이 정도 코스모크레딧 유지", ref CosmoKeepAmount, 0, buyAtAmount))
+            if (ImGui.SliderInt("이 정도 우주 화폐 유지", ref CosmoKeepAmount, 0, buyAtAmount))
             {
                 C.CosmoKeepAmount = CosmoKeepAmount;
                 C.SaveDebounced();
@@ -69,11 +69,11 @@ namespace ICE.Ui.MainUi.Settings
             CheckConfigState();
             if (Task_BuyCosmoItems.CanPurchaseAnyItem())
             {
-                ImGui.Text("목록에서 코스모크레딧 아이템을 구매할 수 있습니다!");
+                ImGui.Text("목록에서 우주 화폐 아이템을 구매할 수 있습니다!");
             }
             else
             {
-                ImGui.Text("현재 크레딧/아이템으로 구매할 수 있는 아이템이 없습니다. (문제없습니다, 이는 테스트일 뿐입니다)");
+                ImGui.Text("현재 화폐 가치/아이템으로 아이템을 구매할 수 없습니다(이것은 괜찮습니다, 이것은 단지 테스트입니다)");
             }
 
             if (ImGui.Button("재료/염색/아이템 추가"))

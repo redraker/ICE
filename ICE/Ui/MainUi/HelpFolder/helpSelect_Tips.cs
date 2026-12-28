@@ -24,7 +24,7 @@ namespace ICE.Ui.MainUi.HelpFolder
             {
                 Help_Selection.Welcome => "환영합니다",
                 Help_Selection.ModeSelection => "모드 선택",
-                Help_Selection.AgendaMode => "코스믹 어젠다",
+                Help_Selection.AgendaMode => "우주 일정",
                 _ => tipSelected.ToString()
             };
         }
@@ -72,8 +72,8 @@ namespace ICE.Ui.MainUi.HelpFolder
 
         private static void ScoreMax()
         {
-            ImGui.TextWrapped("각 행성은 점수 농사에 가장 \"최적\"으로 간주되는 전용 미션 세트를 가지고 있습니다." +
-                "\n반복 가치가 다른 미션이 있습니다. 날씨/시간도 영향을 미칩니다. 아래는 클래스별 추천 내용입니다.");
+            ImGui.TextWrapped("각 행성은 점수 획득에 가장 \"최적\"으로 간주되는 전용 임무 세트를 가지고 있습니다." +
+                "\n반복 가치가 다른 임무가 있습니다. 날씨/시간도 영향을 미칩니다. 아래는 직업별 추천 내용입니다.");
             ImGui.TextWrapped("");
         }
     }

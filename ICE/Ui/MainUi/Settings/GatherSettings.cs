@@ -35,15 +35,15 @@ namespace ICE.Ui.MainUi.Settings
             "채집 x 수량",
             "타임 어택",
             "체인 스코어링",
-            "추가 획득 점수",
-            "체인 + 추가 획득 점수",
+            "보너스 점수",
+            "체인 + 보너스 점수",
             "듀얼 클래스",
             "그레이트 리치 [채집 X]",
-            "확장 범위 [추가 획득]",
+            "확장 범위 [보너스]",
             "그레이트 리치 [체인]",
-            "확장 범위 [추가 획득 + 체인]",
+            "확장 범위 [보너스 + 체인]",
         ];
-        private static readonly string[] RankLabels = ["전체 미션", "D 이상", "C 이상", "B 이상", "A 이상", "EX 이상", "EX+ 전용"];
+        private static readonly string[] RankLabels = ["전체 임무", "D 이상", "C 이상", "B 이상", "A 이상", "EX 이상", "EX+ 전용"];
         private static MissionKinds _selectedMission = MissionKinds.LimitedNodes;
 
         private static readonly string PROFILE_PREFIX = "IceGatherProfile_";
@@ -199,7 +199,7 @@ namespace ICE.Ui.MainUi.Settings
             {
                 int cordialMinRank = C.CordialMinRank;
                 ImGui.SetNextItemWidth(150);
-                if (ImGui.Combo("코디알 사용 최소 미션 랭크", ref cordialMinRank, RankLabels, RankLabels.Length))
+                if (ImGui.Combo("코디알 사용 최소 임무 랭크", ref cordialMinRank, RankLabels, RankLabels.Length))
                 {
                     C.CordialMinRank = cordialMinRank;
                     C.Save();
@@ -234,14 +234,14 @@ namespace ICE.Ui.MainUi.Settings
             {
                 int foodMinRank = C.FoodMinRank;
                 ImGui.SetNextItemWidth(150);
-                if (ImGui.Combo("음식 사용 최소 미션 랭크", ref foodMinRank, RankLabels, RankLabels.Length))
+                if (ImGui.Combo("음식 사용 최소 임무 랭크", ref foodMinRank, RankLabels, RankLabels.Length))
                 {
                     C.FoodMinRank = foodMinRank;
                     C.Save();
                 }
 
                 bool useFood = C.UseGatheringFood;
-                if (ImGui.Checkbox("채집 미션에서 음식 사용", ref useFood))
+                if (ImGui.Checkbox("채집 임무에서 음식 사용", ref useFood))
                 {
                     C.UseGatheringFood = useFood;
                     C.Save();
@@ -325,8 +325,8 @@ namespace ICE.Ui.MainUi.Settings
             }
             ImGui.SameLine();
             ImGui_Ice.IconWithTooltip(FontAwesomeIcon.QuestionCircle,
-                "미션 진행 중 노드 간 경로 탐색을 비활성화합니다\n" +
-                "미션 간 스킬/채집 행동/분해 자동화는 여전히 허용합니다\n" +
+                "임무 진행 중 노드 간 경로 탐색을 비활성화합니다\n" +
+                "임무와 임무 사이에도 스킬/채집/정제 자동화 허용\n" +
                 "이것은 매우 실험적인 베타 버전이므로 문제가 있을 수 있습니다\n" +
                 "이것을 활성화한 후 \"왜 작동하지 않나요?\"라고 묻는다면 쿠스훌루의 이름으로 맹세합니다" +
                 "그림자 영역에서 BAN 처리됩니다.");
@@ -423,9 +423,9 @@ namespace ICE.Ui.MainUi.Settings
                 }
 
                 var missionIndex = (int)_selectedMission;
-                if (ImGui.Combo("미션 유형", ref missionIndex, MissionTypes, MissionTypes.Length))
+                if (ImGui.Combo("임무 유형", ref missionIndex, MissionTypes, MissionTypes.Length))
                     _selectedMission = (MissionKinds)missionIndex;
-                if (ImGui.Button("미션 유형에 적용"))
+                if (ImGui.Button("임무 유형에 적용"))
                 {
                     foreach (var mission in C.MissionConfig)
                     {
@@ -454,7 +454,7 @@ namespace ICE.Ui.MainUi.Settings
 
                 int minGP = entry.MinimumGp;
                 ImGui.SetNextItemWidth(100);
-                if (ImGui.SliderInt("미션 시작 최소 GP", ref minGP, -1, maxGp))
+                if (ImGui.SliderInt("임무 시작 최소 GP", ref minGP, -1, maxGp))
                 {
                     entry.MinimumGp = minGP;
                     C.SaveDebounced();
@@ -471,12 +471,12 @@ namespace ICE.Ui.MainUi.Settings
                     ImGui.BeginTooltip();
 
                     ImGui.TextWrapped("짧은 답: 이제 내장되어 있습니다\n" +
-                     "긴 답: 솔직히 이 시스템 자체가 번거로웠습니다. 그리고 2번째 달로 넘어가면서 듀얼 크래프트 미션을 더 이상 진행하지 않기로 결정한 스쿼어에이스를 고려해, 점수 시스템에 통합하는 것이 더 낫다고 생각했습니다. 실제로 필요한 것은:\n" +
+                     "긴 답: 솔직히 이 시스템 자체가 번거로웠습니다. 그리고 2번째 달로 넘어가면서 듀얼 크래프트 임무를 더 이상 진행하지 않기로 결정한 스쿼어에이스를 고려해, 점수 시스템에 통합하는 것이 더 낫다고 생각했습니다. 실제로 필요한 것은:\n" +
                      "금: 3개\n" +
                      "은: 2개\n" +
                      "동: 1개\n" +
-                     "이 기준을 충족할 수 있도록 합니다. 그리고 첫 시도에 실패하더라도 계속 수집됩니다. 또한, 이로 인해 ... 4개의 미션에 대해 어선 프로파일 관리를 걱정할 필요가 없게 되었습니다. 제 눈에는 약간 중복되어 보였습니다.\n" +
-                     "이제 이렇게 작동합니다. 제출 옵션(금/모두 동일하게 작동)을 선택하면 필요한 양까지 수집한 뒤 준비가 되면 제출됩니다. \n" +
+                     "이 기준을 충족할 수 있도록 합니다. 그리고 첫 시도에 실패하더라도 계속 채집됩니다. 또한, 이로 인해 ... 4개의 임무에 대해 어선 프로파일 관리를 걱정할 필요가 없게 되었습니다. 제 눈에는 약간 중복되어 보였습니다.\n" +
+                     "이제 이렇게 작동합니다. 납품 옵션(골드/모두 동일하게 작동)을 선택하면 필요한 양까지 채집한 뒤 준비가 되면 납품됩니다.\n" +
                      "이제 아무도 27개를 제작하라고 말하지 마세요. 그만하세요. 제작이라고 했잖아요 (╯°Д°)╯︵/(.□ . \\\\)");
                     ImGui.EndTooltip();
                 }
@@ -495,7 +495,7 @@ namespace ICE.Ui.MainUi.Settings
                     int minUseGp = entry.GatherBuffs.Buffs[buffName].MinGp;
                     int minActionGp = GatheringUtil.GathActionDict[buffName].RequiredGp;
                     int maxActionUsage = entry.GatherBuffs.Buffs[buffName].MaxUse;
-                    string ActionInfo = "추가 획득 확률에 30% 버프를 적용합니다.";
+                    string ActionInfo = "보너스 확률에 30% 버프를 적용합니다.";
 
                     ImGui.Text($"액션 정보: ");
                     ImGuiEx.HelpMarker(ActionInfo);
@@ -537,7 +537,7 @@ namespace ICE.Ui.MainUi.Settings
                     int minUseGp = entry.GatherBuffs.Buffs[buffName].MinGp;
                     int minActionGp = GatheringUtil.GathActionDict[buffName].RequiredGp;
                     int maxActionUsage = entry.GatherBuffs.Buffs[buffName].MaxUse;
-                    string ActionInfo = "추가 획득 확률에 10% 버프를 적용합니다.";
+                    string ActionInfo = "보너스 확률에 10% 버프를 적용합니다.";
 
                     ImGui.Text($"액션 정보: ");
                     ImGuiEx.HelpMarker(ActionInfo);
@@ -562,7 +562,7 @@ namespace ICE.Ui.MainUi.Settings
                         C.SaveDebounced();
                     }
                     ImGuiEx.HelpMarker("무한 사용을 허용하려면 -1로 설정하세요 \n" +
-                                       "1-> X로 미션당 최대 사용 횟수 설정");
+                                       "1-> X로 임무당 최대 사용 횟수 설정");
 
                     ImGui.PopID();
                 }
@@ -581,7 +581,7 @@ namespace ICE.Ui.MainUi.Settings
                     int minUseGp = entry.GatherBuffs.Buffs[buffName].MinGp;
                     int minActionGp = GatheringUtil.GathActionDict[buffName].RequiredGp;
                     int maxActionUsage = entry.GatherBuffs.Buffs[buffName].MaxUse;
-                    string ActionInfo = "수집가의 추가 획득에서 아이템 획득량을 1 증가시킵니다";
+                    string ActionInfo = "채집가 보너스의 아이템 획득량을 1 증가시킵니다";
 
                     ImGui.Text($"액션 정보: ");
                     ImGuiEx.HelpMarker(ActionInfo);
@@ -606,7 +606,7 @@ namespace ICE.Ui.MainUi.Settings
                         C.SaveDebounced();
                     }
                     ImGuiEx.HelpMarker("무한 사용을 허용하려면 -1로 설정하세요 \n" +
-                                       "1-> X로 미션당 최대 사용 횟수 설정");
+                                       "1-> X로 임무당 최대 사용 횟수 설정");
 
                     ImGui.PopID();
                 }
@@ -653,7 +653,7 @@ namespace ICE.Ui.MainUi.Settings
                     }
                     ImGui_Ice.IconWithTooltip(Dalamud.Interface.FontAwesomeIcon.InfoCircle,
                         "이 액션이 활성화되기 전 노드가 가질 수 있는 최소 내구도는 얼마인가요?\n" +
-                        "주로 내구도 회복을 연쇄적으로 사용할 수 있는 미션에 사용됩니다");
+                        "주로 내구도 회복을 연쇄적으로 사용할 수 있는 임무에 사용됩니다");
 
                     ImGui.SetNextItemWidth(200);
                     if (ImGui.InputInt("최대 사용 횟수", ref maxActionUsage))
@@ -662,7 +662,7 @@ namespace ICE.Ui.MainUi.Settings
                         C.SaveDebounced();
                     }
                     ImGuiEx.HelpMarker("무한 사용을 허용하려면 -1로 설정하세요 \n" +
-                                       "1-> X로 미션당 최대 사용 횟수 설정");
+                                       "1-> X로 임무당 최대 사용 횟수 설정");
 
                     ImGui.PopID();
                 }
@@ -709,7 +709,7 @@ namespace ICE.Ui.MainUi.Settings
                     }
                     ImGui_Ice.IconWithTooltip(Dalamud.Interface.FontAwesomeIcon.InfoCircle,
                         "이 액션이 활성화되기 전 노드가 가질 수 있는 최소 내구도는 얼마인가요?\n" +
-                        "주로 내구도 회복을 연쇄적으로 사용할 수 있는 미션에 사용됩니다");
+                        "주로 내구도 회복을 연쇄적으로 사용할 수 있는 임무에 사용됩니다");
 
                     ImGui.SetNextItemWidth(200);
                     if (ImGui.InputInt("최대 사용 횟수", ref maxActionUsage))
@@ -718,7 +718,7 @@ namespace ICE.Ui.MainUi.Settings
                         C.SaveDebounced();
                     }
                     ImGuiEx.HelpMarker("무한 사용을 허용하려면 -1로 설정하세요 \n" +
-                                       "1-> X로 미션당 최대 사용 횟수 설정");
+                                       "1-> X로 임무당 최대 사용 횟수 설정");
 
                     ImGui.PopID();
                 }
@@ -771,7 +771,7 @@ namespace ICE.Ui.MainUi.Settings
                         C.SaveDebounced();
                     }
                     ImGuiEx.HelpMarker("무한 사용을 허용하려면 -1로 설정하세요 \n" +
-                                       "1-> X로 미션당 최대 사용 횟수 설정");
+                                       "1-> X로 임무당 최대 사용 횟수 설정");
 
                     ImGui.PopID();
                 }
@@ -816,7 +816,7 @@ namespace ICE.Ui.MainUi.Settings
                         C.SaveDebounced();
                     }
                     ImGuiEx.HelpMarker("무한 사용을 허용하려면 -1로 설정하세요 \n" +
-                                       "1-> X로 미션당 최대 사용 횟수 설정");
+                                       "1-> X로 임무당 최대 사용 횟수 설정");
 
                     ImGui.Text("최소 수집 아이템 수");
                     ImGui.SameLine();
@@ -873,7 +873,7 @@ namespace ICE.Ui.MainUi.Settings
                         C.SaveDebounced();
                     }
                     ImGuiEx.HelpMarker("무한 사용을 허용하려면 -1로 설정하세요 \n" +
-                                       "1-> X로 미션당 최대 사용 횟수 설정");
+                                       "1-> X로 임무당 최대 사용 횟수 설정");
 
                     ImGui.PopID();
                 }
@@ -919,7 +919,7 @@ namespace ICE.Ui.MainUi.Settings
                         C.SaveDebounced();
                     }
                     ImGuiEx.HelpMarker("무한 사용을 허용하려면 -1로 설정하세요 \n" +
-                                       "1-> X로 미션당 최대 사용 횟수 설정");
+                                       "1-> X로 임무당 최대 사용 횟수 설정");
 
                     ImGui.PopID();
                 }
@@ -965,7 +965,7 @@ namespace ICE.Ui.MainUi.Settings
                         C.SaveDebounced();
                     }
                     ImGuiEx.HelpMarker("무한 사용을 허용하려면 -1로 설정하세요 \n" +
-                                       "1-> X로 미션당 최대 사용 횟수 설정");
+                                       "1-> X로 임무당 최대 사용 횟수 설정");
 
                     ImGui.PopID();
                 }
@@ -1010,7 +1010,7 @@ namespace ICE.Ui.MainUi.Settings
                         C.SaveDebounced();
                     }
                     ImGuiEx.HelpMarker("무한 사용을 허용하려면 -1로 설정하세요 \n" +
-                                       "1-> X로 미션당 최대 사용 횟수 설정");
+                                       "1-> X로 임무당 최대 사용 횟수 설정");
 
                     ImGui.PopID();
                 }

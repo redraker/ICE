@@ -319,7 +319,7 @@ namespace ICE.Ui.MainUi.ModeSelect_Modes
                 if (ImGui.BeginTable("Class Progress: All", 7, ImGuiTableFlags.RowBg | ImGuiTableFlags.Borders | ImGuiTableFlags.SizingFixedFit))
                 {
                     ImGui.TableSetupColumn("직업");
-                    ImGui.TableSetupColumn("유물");
+                    ImGui.TableSetupColumn("우주 도구");
                     ImGui.TableSetupColumn("##Relic_XPBar");
                     ImGui.TableSetupColumn("점수");
                     ImGui.TableSetupColumn("##Score_XPBar");

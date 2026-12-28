@@ -146,7 +146,7 @@ namespace ICE.Ui
                 if (ImGui.IsItemHovered())
                 {
                     ImGui.BeginTooltip();
-                    ImGui.Text(droneActive ? "드론 파인더 정지" : "드론 탐색 실행");
+                    ImGui.Text(droneActive ? "무인기 탐색 정지" : "무인기 탐색 실행");
                     ImGui.EndTooltip();
                 }
             }
@@ -197,7 +197,7 @@ namespace ICE.Ui
             if (ImGui.IsItemHovered())
             {
                 ImGui.BeginTooltip();
-                ImGui.Text(Mission_Settings.StopAfterCurrent ? "현재 미션 완료 후 정지: 켬" : "현재 미션 완료 후 정지: 끔");
+                ImGui.Text(Mission_Settings.StopAfterCurrent ? "현재 임무 완료 후 정지: 켬" : "현재 임무 완료 후 정지: 끔");
                 ImGui.EndTooltip();
             }
 
@@ -216,12 +216,12 @@ namespace ICE.Ui
                 {
                     PlayerHelper.GetItemCount(dronebit.boxId, out var count);
 
-                    ImGui.Text($"드론박스 수량: {count:N0}");
+                    ImGui.Text($"무인기 박스 수량: {count:N0}");
                 }
             }
             else
             {
-                ImGui.Text("미션 없음");
+                ImGui.Text("임무 없음");
             }
 #if DEBUG
             if (C.ShowDebugGatherInfo)
@@ -324,7 +324,7 @@ namespace ICE.Ui
                         if (ImGui.BeginTable($"Enabled Mission Table", 3, ImGuiTableFlags.RowBg | ImGuiTableFlags.Borders | ImGuiTableFlags.SizingFixedFit))
                         {
                             ImGui.TableSetupColumn("아이콘");
-                            ImGui.TableSetupColumn("미션");
+                            ImGui.TableSetupColumn("임무");
                             ImGui.TableSetupColumn("이름");
                             foreach (var mission in enabledWeathers)
                             {
@@ -661,7 +661,7 @@ namespace ICE.Ui
             {
                 var currentJobId = (uint)Player.Job;
                 var flags = C.Overlay_RelicXpExpanded ? ImGuiTreeNodeFlags.DefaultOpen : ImGuiTreeNodeFlags.None;
-                var open = ImGui.CollapsingHeader("유물 도구 경험치", flags);
+                var open = ImGui.CollapsingHeader("우주 도구 경험치", flags);
                 if (open != C.Overlay_RelicXpExpanded)
                 {
                     C.Overlay_RelicXpExpanded = open;
@@ -670,7 +670,7 @@ namespace ICE.Ui
                 if (open)
                 {
                     bool stopWhen = C.StopAtRelicLv;
-                    if (ImGui.Checkbox("유물 레벨 기준 중단", ref stopWhen))
+                    if (ImGui.Checkbox("우주 도구 레벨 기준 중단", ref stopWhen))
                     {
                         C.StopAtRelicLv = stopWhen;
                         C.Save();
