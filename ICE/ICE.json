@@ -1,12 +1,20 @@
 {
   "Author": "Ice",
-  "Name": "Ice's Cosmic Exploration",
+  "Name": "Ice's Cosmic Exploration (KR)",
   "Punchline": "우리 모두 필요했던 채집 동반자.",
   "Description": "마음껏 채집할 수 있게 도와주는 작은 도우미.",
   "ApplicableVersion": "any",
   "Tags": [
-    "Gatherers"
+    "Gatherers",
+    "ICE",
+    "한국어",
+    "우주 개척",
+    "채집",
+    "아이스"
   ],
-  "RepoUrl": "https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration",
-  "IconUrl": "https://puni.sh/api/plugins/icon/70"
+  "RepoUrl": "https://github.com/redraker/ICE",
+  "IconUrl": "https://puni.sh/api/plugins/icon/70",
+  "InternalName": "ICE",
+  "Changelog": "한국어 UI, 설정, 도움말, 직업명 및 임계값 용어를 개선했습니다.",
+  "AcceptsFeedback": false
 }
